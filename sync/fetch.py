@@ -12,9 +12,14 @@ ENA_PORTAL = "https://www.ebi.ac.uk/ena/portal/api/search"
 ENA_FIELDS = (
     "run_accession,study_accession,secondary_sample_accession,base_count,"
     "read_count,first_public,instrument_platform,instrument_model,"
-    "library_strategy,library_source,scientific_name,center_name,"
-    "last_updated"
+    "library_strategy,library_source,scientific_name,center_name"
 )
+
+# The portal 500s when `last_updated` appears in `fields` on a full-size
+# result set (verified 2026-12-21: small windows and queries without the
+# field both work at full slice size). Stamp lookups therefore run as a
+# separate lean query — always with a bounded `since` filter.
+STAMP_FIELDS = "run_accession,last_updated"
 
 
 def fetch_ncbi(http=requests, term='"Saudi Arabia"[Country]', chunk: int = 10000):
@@ -87,22 +92,39 @@ def _ncbi_row(rec: dict) -> dict:
     )
 
 
-def _ena_records(query, http=requests):
-    """Fetch raw ENA read_run TSV records for `query`."""
-    resp = http.get(
-        ENA_PORTAL,
-        params={
-            "result": "read_run",
-            "query": query,
-            "fields": ENA_FIELDS,
-            "format": "tsv",
-            "limit": 0,
-        },
-        timeout=300,
-    )
-    resp.raise_for_status()
-    df = pd.read_csv(io.StringIO(resp.text), sep="\t")
-    return df.to_dict("records")
+def _ena_records(query, http=requests, fields=ENA_FIELDS, attempts=3,
+                 backoff=5.0):
+    """Fetch raw ENA read_run TSV records for `query`.
+
+    The portal is intermittently flaky (500s and premature chunk
+    terminations under load — observed live 2026-12-21), and a nightly
+    sync that dies on one hiccup serves stale data for a day. Retry
+    transient failures with a short backoff before giving up.
+    """
+    last = None
+    for attempt in range(attempts):
+        try:
+            resp = http.get(
+                ENA_PORTAL,
+                params={
+                    "result": "read_run",
+                    "query": query,
+                    "fields": fields,
+                    "format": "tsv",
+                    "limit": 0,
+                },
+                timeout=300,
+            )
+            resp.raise_for_status()
+            df = pd.read_csv(io.StringIO(resp.text), sep="\t")
+            return df.to_dict("records")
+        except Exception as e:  # transient network/portal/parse failure
+            last = e
+            if attempt < attempts - 1:
+                time.sleep(backoff * (attempt + 1))
+    if last is None:  # pragma: no cover — attempts >= 1 always sets it
+        raise RuntimeError("_ena_records: no attempt made")
+    raise last
 
 
 def fetch_ena(http=requests, query='country="Saudi Arabia"'):
@@ -111,26 +133,31 @@ def fetch_ena(http=requests, query='country="Saudi Arabia"'):
 
 
 def fetch_ena_changed(since=None, http=requests):
-    """Incremental Saudi ENA slice for refresh-v1: (rows, max_last_updated).
+    """Two-phase incremental Saudi ENA slice: (rows, max_last_updated).
 
-    Same fields and _ena_row mapping as fetch_ena, so the pushed rows are
-    identical to what the full nightly pull produces for the same records.
-    `since` filters server-side on the portal's last_updated column; the
-    returned watermark is the newest last_updated seen, to be stored after
-    a successful push. D1 meters row writes, not statements — re-pushing
-    only changed rows is what keeps the nightly sync inside the free-tier
-    budget.
+    Phase 1 (stamps): a lean run_accession,last_updated query computes the
+    watermark. Phase 2 (payload): the canonical ENA_FIELDS query maps
+    through _ena_row — identical to fetch_ena for the same records, so
+    pushed rows are byte-identical to what the full pull produces.
+
+    Both phases carry the same server-side `since` filter: the portal 500s
+    on last_updated in `fields` at full-slice size, so callers must pass a
+    bounded window (the CLI bootstraps a missing watermark with a 90-day
+    lookback; the weekly full pull covers anything older). D1 meters row
+    writes, not statements — re-pushing only changed rows is what keeps
+    the nightly sync inside the free-tier budget.
     """
     query = 'country="Saudi Arabia"'
     if since:
         query += f' AND last_updated>="{since}"'
-    records = _ena_records(query, http=http)
-    rows = [_ena_row(rec) for rec in records]
+    stamp_records = _ena_records(query, http=http, fields=STAMP_FIELDS)
     stamps = []
-    for rec in records:
+    for rec in stamp_records:
         v = rec.get("last_updated")
         if v is not None and not pd.isna(v):
             stamps.append(str(v))
+    payload_records = _ena_records(query, http=http)
+    rows = [_ena_row(rec) for rec in payload_records]
     return rows, (max(stamps) if stamps else None)
 
 

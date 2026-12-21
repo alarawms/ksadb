@@ -18,6 +18,11 @@ V2_WATERMARK_KEY = "v2_last_sync"
 # Watermark for the nightly incremental v1 refresh (refresh-v1 command).
 V1_REFRESH_WATERMARK_KEY = "v1_last_refresh"
 
+# First-run bootstrap window: the portal 500s on last_updated in `fields`
+# at full-slice size, so a missing watermark starts from a bounded lookback
+# instead of a full re-push; the weekly full pull covers anything older.
+V1_BOOTSTRAP_LOOKBACK_DAYS = 90
+
 # D1 credentials from the environment, shaped for _d1_query(**creds).
 _D1_CRED_ENV = {
     "account_id": "D1_ACCOUNT_ID",
@@ -193,8 +198,22 @@ def cmd_refresh_v1(args):
     if not args.dry_run and not out_dir:
         creds = _d1_creds()
         since = _read_meta_watermark(V1_REFRESH_WATERMARK_KEY, creds)
+    if since is None:
+        # First run: bootstrap the watermark with a bounded lookback
+        # instead of pushing the whole slice — the portal 500s when
+        # last_updated is requested in `fields` at full-slice size, and
+        # unchanged rows don't need re-pushing anyway. Anything older
+        # than the lookback is covered by the weekly full pull.
+        from datetime import date, timedelta
+        since = (
+            date.today() - timedelta(days=V1_BOOTSTRAP_LOOKBACK_DAYS)
+        ).isoformat()
+        print(
+            f"no {V1_REFRESH_WATERMARK_KEY} watermark — bootstrapping with a "
+            f"{V1_BOOTSTRAP_LOOKBACK_DAYS}-day lookback (since {since})"
+        )
     rows, newest = fetch_ena_changed(since=since)
-    label = since or "the beginning"
+    label = since
     if args.dry_run:
         print(f"{len(rows)} ENA runs changed since {label}")
         return
