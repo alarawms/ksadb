@@ -224,3 +224,147 @@ def test_cmd_embed_no_pending(monkeypatch, capsys):
 
     embed_mod.cmd_embed()
     assert capsys.readouterr().out.strip() == "nothing to embed"
+
+
+# --- content-hash re-embedding (FR-7.4) ---------------------------------------
+
+def test_content_hash_is_stable_short_and_null_safe():
+    from sync.embed import content_hash
+
+    h1 = content_hash("Camel study\nGut metagenome")
+    h2 = content_hash("Camel study\nGut metagenome")
+    assert h1 == h2 and len(h1) == 16
+    assert content_hash("") == content_hash(None)
+    assert content_hash("other") != h1
+
+
+def test_statements_to_mark_embedded_appends_content_hash_rows():
+    from sync.embed import statements_to_mark_embedded
+
+    stmts = statements_to_mark_embedded(
+        "study", ["PRJEB1"], {"PRJEB1": "abc123def4567890"})
+    assert stmts == [
+        "INSERT OR IGNORE INTO embedded_entities (type, accession) "
+        "VALUES ('study', 'PRJEB1')",
+        "INSERT OR REPLACE INTO embedded_content (type, accession, content_hash) "
+        "VALUES ('study', 'PRJEB1', 'abc123def4567890')",
+    ]
+    # hashes=None keeps the legacy two-arg behavior byte-identical
+    legacy = statements_to_mark_embedded("study", ["PRJEB1"])
+    assert len(legacy) == 1 and "embedded_entities" in legacy[0]
+
+
+def test_pending_sql_selects_stored_hash_and_join_content():
+    from sync.embed import ENTITY_TYPES
+
+    for spec in ENTITY_TYPES:
+        assert "ec.content_hash AS stored_hash" in spec["sql"]
+        assert "LEFT JOIN embedded_content ec" in spec["sql"]
+        assert "e.accession IS NULL OR ec.accession IS NOT NULL" in spec["sql"]
+
+
+def _study_rows(stored_hash):
+    row = {"accession": "PRJEB1", "title": "Camel study",
+           "abstract": "Gut metagenome"}
+    if stored_hash is not None:
+        row["stored_hash"] = stored_hash
+    return row
+
+
+def _patch_embed(monkeypatch, embed_mod, d1_http, calls):
+    monkeypatch.setattr(embed_mod, "requests", d1_http)
+
+    def fake_embed_texts(texts, account_id, api_token, **kw):
+        calls["embed"].append(texts)
+        return [[0.1] * 384] * len(texts)
+
+    monkeypatch.setattr(embed_mod, "embed_texts", fake_embed_texts)
+    monkeypatch.setattr(embed_mod, "vectorize_upsert",
+                        lambda *a, **kw: calls["upsert"].append(a))
+
+
+def test_cmd_embed_skips_entities_with_matching_content_hash(monkeypatch, capsys):
+    from sync.embed import content_hash, study_text
+
+    embed_mod = _env(monkeypatch)
+    stable = content_hash(study_text(_study_rows(None)))
+    d1_http = RoutingHttp({
+        "FROM studies st": {"result": [{"results": [_study_rows(stable)]}]},
+        "FROM samples s": {"result": [{"results": []}]},
+        "FROM ena_runs r": {"result": [{"results": []}]},
+    })
+    calls = {"embed": [], "upsert": []}
+    _patch_embed(monkeypatch, embed_mod, d1_http, calls)
+
+    embed_mod.cmd_embed()
+    out = capsys.readouterr().out
+    assert "1 study entities unchanged (content hash match)" in out
+    assert calls["embed"] == []          # no AI call for unchanged content
+    assert calls["upsert"] == []
+    # no mark/hash writes at all when nothing changed
+    assert not any(
+        "INSERT" in s["sql"]
+        for _, j, _ in d1_http.calls
+        if j and j.get("batch")
+        for s in j["batch"]
+    )
+
+
+def test_cmd_embed_reembeds_changed_content_and_stores_new_hash(monkeypatch, capsys):
+    from sync.embed import content_hash, study_text
+
+    embed_mod = _env(monkeypatch)
+    row = _study_rows("deadbeefdeadbeef")   # stale stored hash
+    d1_http = RoutingHttp({
+        "FROM studies st": {"result": [{"results": [row]}]},
+        "FROM samples s": {"result": [{"results": []}]},
+        "FROM ena_runs r": {"result": [{"results": []}]},
+    })
+    calls = {"embed": [], "upsert": []}
+    _patch_embed(monkeypatch, embed_mod, d1_http, calls)
+
+    embed_mod.cmd_embed()
+    out = capsys.readouterr().out
+    assert "embedded 1 study entities" in out
+    assert calls["embed"] == [["Camel study\nGut metagenome"]]
+    # the mark batch stores the NEW content hash alongside the embed marker
+    all_sql = [s["sql"] for _, j, _ in d1_http.calls
+               if j and j.get("batch") for s in j["batch"]]
+    marker = [s for s in all_sql if "INSERT OR IGNORE INTO embedded_entities" in s]
+    content = [s for s in all_sql if "INSERT OR REPLACE INTO embedded_content" in s]
+    assert marker == [
+        "INSERT OR IGNORE INTO embedded_entities (type, accession) "
+        "VALUES ('study', 'PRJEB1')"]
+    new_hash = content_hash(study_text(row))
+    assert content == [
+        "INSERT OR REPLACE INTO embedded_content (type, accession, content_hash) "
+        f"VALUES ('study', 'PRJEB1', '{new_hash}')"]
+
+
+def test_cmd_embed_mixes_changed_and_unchanged_in_one_type(monkeypatch, capsys):
+    from sync.embed import content_hash, study_text
+
+    embed_mod = _env(monkeypatch)
+    same = _study_rows(None)
+    same["stored_hash"] = content_hash(study_text(same))
+    changed = _study_rows("stalestale0000")
+    changed["accession"] = "PRJEB2"
+    changed["title"] = "Edited study"
+    d1_http = RoutingHttp({
+        "FROM studies st": {"result": [{"results": [same, changed]}]},
+        "FROM samples s": {"result": [{"results": []}]},
+        "FROM ena_runs r": {"result": [{"results": []}]},
+    })
+    calls = {"embed": [], "upsert": []}
+    _patch_embed(monkeypatch, embed_mod, d1_http, calls)
+
+    embed_mod.cmd_embed()
+    out = capsys.readouterr().out
+    assert "embedded 1 study entities (1 unchanged by content hash)" in out
+    assert calls["embed"] == [["Edited study\nGut metagenome"]]
+    all_sql = [s["sql"] for _, j, _ in d1_http.calls
+               if j and j.get("batch") for s in j["batch"]]
+    marked = [s for s in all_sql if "INSERT OR IGNORE INTO embedded_entities" in s]
+    assert marked == [
+        "INSERT OR IGNORE INTO embedded_entities (type, accession) "
+        "VALUES ('study', 'PRJEB2')"]

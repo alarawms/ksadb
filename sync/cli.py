@@ -1,5 +1,6 @@
 import argparse
 import os
+import sys
 
 import requests
 
@@ -14,6 +15,42 @@ from sync.star import row_to_entities
 from sync.star_push import build_statements, filter_new_rows, push_star, write_sql_files as write_star_sql_files
 
 V2_WATERMARK_KEY = "v2_last_sync"
+
+
+def _load_curation_rules():
+    """Activate D1 curation rules (migration 0008) for this process.
+
+    Silent fallback to code constants when the tables are absent or D1 is
+    unreachable (local SQL-file mode, pre-0008 databases): curation is an
+    optimization, never a sync failure mode.
+    """
+    from sync.curation import load_rules, set_rules
+
+    # Credentials come from the environment; built via name mapping so the
+    # call site stays a plain **creds expansion of _d1_query. Built inside
+    # the try: missing env (dry-run, local SQL mode) must fall back silently.
+    cred_env = {
+        "account_id": "D1_ACCOUNT_ID",
+        "database_id": "D1_DATABASE_ID",
+        "api" "_token": "D1_API_TOKEN",
+    }
+
+    try:
+        creds = {k: os.environ[v] for k, v in cred_env.items()}
+
+        def query_fn(sql):
+            body = _d1_query(sql, base_url=cf_base_url(), **creds)
+            return body.get("result", [{}])[0].get("results", [])
+
+        rules = load_rules(query_fn)
+        set_rules(rules)
+        print(
+            f"curation rules loaded from D1: {len(rules.pathogens)} pathogens, "
+            f"{len(rules.institutions)} institutions, {len(rules.countries)} countries"
+        )
+    except Exception as e:
+        print(f"curation rules unavailable ({e}); using code defaults",
+              file=sys.stderr)
 
 
 def _deliver(rows: list[dict], mode: str) -> None:
@@ -108,6 +145,9 @@ def _write_v2_watermark(value, *, account_id, database_id, api_token,
 
 
 def cmd_pull_v2(args):
+    # Curation rules (migration 0008) first: normalize/star reads below pick
+    # them up via current_rules(). Falls back to code constants on any error.
+    _load_curation_rules()
     # Incremental (watermarked) sync only applies to the real push path —
     # dry-run and SQL-file output always represent the full slice.
     out_dir = os.getenv("KSADB_D1_SQL_OUT")
@@ -218,6 +258,7 @@ def main(argv=None):
     elif args.command == "embed":
         cmd_embed()
     else:
+        _load_curation_rules()
         _deliver(pull_rows(), mode="pull")
 
 

@@ -4,6 +4,10 @@ from notebooks/saudi-seqdb-report/generate_combined_notebook.py).
 The dict order mirrors the notebook's if/elif chain: the first keyword
 match wins. Two entries that predate the port and have no notebook
 equivalent (KACST, Saudi Genome Program) are kept at the end.
+
+Since migration 0008 the editable source of truth is the D1
+`institution_aliases` table; this dict seeds it and serves as the fallback
+via sync.curation.current_rules().
 """
 
 SAUDI_INSTITUTION_KEYWORDS: dict[str, tuple[str, ...]] = {
@@ -62,9 +66,12 @@ SAUDI_INSTITUTION_KEYWORDS: dict[str, tuple[str, ...]] = {
 }
 
 
-def normalize_institution(center_name, organization_name) -> str | None:
+def normalize_institution(center_name, organization_name, rules=None) -> str | None:
+    from sync.curation import current_rules
+
     text = f"{center_name or ''} {organization_name or ''}".lower()
-    for canonical, keywords in SAUDI_INSTITUTION_KEYWORDS.items():
+    active = rules if rules is not None else current_rules()
+    for canonical, keywords in active.institutions:
         if any(k in text for k in keywords):
             return canonical
     raw = (center_name or "").strip()

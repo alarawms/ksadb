@@ -26,27 +26,28 @@ Kanban goal card: board `ksadb` (persistent record; executed by Sanad in-session
 - [x] Preview deploy succeeds on branch (CI run on push)
 - [x] Commit to `improve/free-tier-resilience`
 
-## Task 3: Curation tables (FR-7.2) — M
+## Task 3: Curation tables (FR-7.2) — M ✅ 2026-12-21
 **Description:** Move pathogen keywords, institution aliases, country aliases into D1 tables editable without a deploy.
 **Acceptance criteria:**
-- [ ] Migration `0008_curation_tables.sql`: `pathogen_taxa(pattern TEXT PK)`, `institution_aliases(alias TEXT PK, canonical TEXT NOT NULL)`, `country_aliases(alias TEXT PK, iso2 TEXT, region TEXT)` — all `IF NOT EXISTS` + `INSERT OR IGNORE` seeds matching current Python constants exactly
-- [ ] `sync/curation.py`: `load_rules(d1_query_fn) -> CurationRules` with code-constant fallback when tables empty/unavailable
-- [ ] `sync/normalize.py` + `sync/star.py` consume rules (no behavior change when tables absent)
-- [ ] pytest: seed-parity test (migration file seeds == constants), fallback test, custom-row test via fake D1
-**Verification:** `.venv/bin/python -m pytest tests/ -q`, podman fixture smoke if time allows
-**Dependencies:** Checkpoint A · **Files:** `migrations/0008_curation_tables.sql`, `sync/curation.py`, `sync/normalize.py`, `sync/star.py`, `tests/test_curation.py`
+- [x] Migration `0008_curation_tables.sql`: `pathogen_taxa(pattern TEXT PK)`, `institution_aliases(alias TEXT PK, canonical TEXT NOT NULL)`, `country_aliases(alias TEXT PK, iso2 TEXT, region TEXT)` — all `IF NOT EXISTS` + `INSERT OR IGNORE` seeds matching current Python constants exactly (generated from the constants themselves)
+- [x] `sync/curation.py`: `load_rules(query_fn) -> CurationRules` with code-constant fallback when tables empty/unavailable
+- [x] `sync/normalize.py` + `sync/institutions.py` + `sync/star.py` consume rules (no behavior change when tables absent); `sync/cli.py` loads rules at the start of `pull` and `pull-v2`
+- [x] pytest: seed-parity tests (migration seeds == constants, all three tables), fallback test, custom-row test, canonical-order grouping test
+**Verification:** `.venv/bin/python -m pytest tests/ -q` (84 passed)
+**Dependencies:** Checkpoint A · **Files:** `migrations/0008_curation_tables.sql`, `sync/curation.py`, `sync/normalize.py`, `sync/institutions.py`, `sync/star.py`, `sync/cli.py`, `tests/test_curation.py`
 
-## Task 4: Re-embed on content hash (FR-7.4) — M
+## Task 4: Re-embed on content hash (FR-7.4) — M ✅ 2026-12-21
 **Description:** Studies whose title/abstract changed after first embedding get re-embedded; unchanged ones are skipped.
 **Acceptance criteria:**
-- [ ] Migration `0009_embedded_content_hash.sql`: `ALTER TABLE embedded_entities ADD COLUMN content_hash TEXT` (SQLite supports ADD COLUMN; guard for existing tables)
-- [ ] `sync/embed.py` stores `sha256(text)[:16]` per entity; pending query excludes rows whose stored hash matches current text hash
-- [ ] pytest: changed-hash → re-embed; same-hash → skip; fake HTTP for AI/Vectorize
-**Verification:** `.venv/bin/python -m pytest tests/test_embed.py tests/test_curation.py -q` + full suite
-**Dependencies:** Checkpoint A (parallel with Task 3 OK — disjoint files) · **Files:** `migrations/0009_embedded_content_hash.sql`, `sync/embed.py`, `tests/test_embed.py`
+- [x] Migration `0009_embedded_content.sql`: `embedded_content(type, accession, content_hash, embedded_at)` — separate table (not ALTER) so it stays idempotent under re-application
+- [x] `sync/embed.py`: pending selects carry `stored_hash`; `content_hash()` = sha256(text)[:16]; rows whose stored hash matches are skipped (no AI call, no writes); changed rows re-embed + store new hash via `INSERT OR REPLACE`
+- [x] pytest: hash stability/null-safety, skip-on-match, re-embed-on-change, mixed batch, legacy two-arg behavior byte-identical
+**Verification:** `.venv/bin/python -m pytest tests/test_embed.py -q` + full suite (84 passed)
+**Dependencies:** Checkpoint A (parallel with Task 3 — disjoint files) · **Files:** `migrations/0009_embedded_content.sql`, `sync/embed.py`, `tests/test_embed.py`
 
-## Checkpoint B (after Tasks 3–4)
-- [ ] Full suite green; owner reviews seed data (pathogen list, institution map) before prod migration apply
+## Checkpoint B (after Tasks 3–4) ✅ 2026-12-21 (local gates)
+- [x] Full suite green; pytest 84 + vitest 107 + tsc + build
+- [ ] Owner reviews seed data (pathogen list, institution map) before prod migration apply
 
 ## Task 5: v1 in-D1 rebuild (FR-7.1) — L
 **Description:** Rebuild v1 `runs` ENA-covered rows inside D1 from the star schema; nightly write cost ~47k → ~3 statements. NCBI-only rows keep the weekly full pull.
