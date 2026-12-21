@@ -37,9 +37,13 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy .next/out
       # Applied after the Pages deploy so a quota-blocked migration never
-      # prevents updated code from going live; this step still fails the job
-      # visibly, and the retry cron re-runs the deploy to finish bookkeeping.
+      # prevents updated code from going live. continue-on-error: a D1
+      # read-quota closure (code 7500) fails wrangler's bookkeeping check,
+      # not the code — the next deploy (or a manual re-apply) finishes it.
+      # A genuinely missing table still surfaces visibly: nightly sync
+      # queries fail and the alert job opens an issue.
       - name: Apply D1 migrations
+        continue-on-error: true
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

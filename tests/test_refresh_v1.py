@@ -233,3 +233,22 @@ def test_ena_records_gives_up_after_attempts(monkeypatch):
     with pytest.raises(requests.exceptions.ConnectionError):
         fetch_mod._ena_records("q", http=DeadHttp(), attempts=2, backoff=0.01)
     assert calls["n"] == 2
+
+
+def test_watermark_reads_degrade_to_none_on_d1_error(monkeypatch):
+    """Quota-closed D1 must degrade to 'no watermark', not crash sync.
+
+    The nightly syncs died silently since 2026-11-14 exactly this way:
+    a closed read quota raised on the first watermark lookup. Both
+    readers now return None on any D1Error; callers bootstrap instead.
+    """
+    from sync.d1_push import D1Error
+
+    def boom(*a, **k):
+        raise D1Error(
+            "D1 query failed: exceeded D1's free tier daily row read limit")
+
+    monkeypatch.setattr(cli, "_d1_query", boom)
+    assert cli._read_meta_watermark("v1_last_refresh", {}) is None
+    assert cli._read_v2_watermark(account_id="a", database_id="d",
+                                  api_token="***") is None

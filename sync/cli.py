@@ -138,10 +138,13 @@ def _read_v2_watermark(*, account_id, database_id, api_token,
             f"{sql_literal(V2_WATERMARK_KEY)}",
             account_id=account_id, database_id=database_id,
             api_token=api_token, base_url=base_url)
-    except D1Error as e:
-        if "no such table" in str(e):
-            return None
-        raise
+    except D1Error:
+        # A missing sync_meta table (migration not applied) and an
+        # unavailable D1 (e.g. the free-tier read quota closed — the
+        # nightly syncs died this way since 2026-11-14) both degrade to
+        # "no watermark": the caller bootstraps (bounded lookback / full
+        # slice) instead of crashing the run.
+        return None
     results = body.get("result", [{}])[0].get("results", [])
     return results[0]["value"] if results else None
 
@@ -165,10 +168,13 @@ def _read_meta_watermark(key, creds):
         body = _d1_query(
             f"SELECT value FROM sync_meta WHERE key = {sql_literal(key)}",
             **creds)
-    except D1Error as e:
-        if "no such table" in str(e):
-            return None
-        raise
+    except D1Error:
+        # A missing sync_meta table (migration not applied) and an
+        # unavailable D1 (e.g. the free-tier read quota closed — the
+        # nightly syncs died this way since 2026-11-14) both degrade to
+        # "no watermark": the caller bootstraps (bounded lookback / full
+        # slice) instead of crashing the run.
+        return None
     results = body.get("result", [{}])[0].get("results", [])
     return results[0]["value"] if results else None
 
