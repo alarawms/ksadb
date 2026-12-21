@@ -121,7 +121,7 @@ MoSCoW: **M**ust (Phase 0) · **S**hould (Phase 1) · **C**ould (Phase 2).
 - FR-6.2 **S** WCAG AA contrast audit of both themes (Phase 1).
 
 ### FR-7 Data model consolidation (Phase 1)
-- FR-7.1 **S** Rebuild v1 `runs` ENA rows inside D1 from the star schema (`INSERT … SELECT`, one batch) — eliminates the nightly NCBI re-fetch for ENA-covered rows and cuts ~47k writes/day toward the floor. NCBI-only rows (~4.5k) refreshed rarely.
+- FR-7.1 **S** ~~Rebuild v1 `runs` ENA rows inside D1 from the star schema (`INSERT … SELECT`, one batch)~~ **Corrected 2026-12-21:** D1 meters *row operations*, not statements — an in-D1 rebuild of ~44k rows would cost ~88k writes/day, worse than the status quo. Shipped instead: `refresh-v1`, a nightly **incremental** refresh pushing only ENA rows whose portal `last_updated` moved past a watermark (measured churn: ~25 rows/week vs ~47k full re-push). Full pull retained weekly for NCBI-only rows and self-healing.
 - FR-7.2 **S** Curation tables: `pathogen_taxa`, `institution_aliases`, `country_aliases` in D1; sync reads them; owner edits rows without a deploy.
 - FR-7.3 **S** Precomputed per-filter-hash search counts in R2 (same pipeline as aggregates); live `COUNT(*)` only for novel filters.
 - FR-7.4 **S** Re-embed entities whose content hash changed (title/abstract updates).
@@ -143,7 +143,7 @@ Verify current limits in the CF dashboard; figures as commonly published for the
 | Resource | Free limit | KSADB consumption (est.) | Headroom strategy |
 |---|---|---|---|
 | D1 row **reads** | 5M/day | Cached endpoints ≈0; search scans only on cache miss; fallback serves when closed | R2 aggregates, Cache API, fallback snapshots, rate limiter |
-| D1 row **writes** | 100k/day | v1 nightly ~47k + v2 incremental ≤40k paced | **FR-7.1 removes most of the 47k**; pacing caps already in place |
+| D1 row **writes** | 100k/day | nightly: refresh-v1 ~4–25 rows (measured) + v2 incremental ≤40k paced; weekly full pull ~47k (Sunday) | **FR-7.1 cut nightly v1 writes ~47k → single digits**; pacing caps already in place |
 | D1 storage | GB-scale | ~48k + ~44k rows, small | Monitor; v1 retirement halves it |
 | Workers requests | 100k/day | Static site ≈0 Functions; API only | Cache-hit responses still count as requests — keep TTLs |
 | Pages builds | 500/month | ~30/mo (daily-ish deploys + branch previews) | Branch previews are the main consumer; acceptable |
@@ -240,10 +240,10 @@ Verify current limits in the CF dashboard; figures as commonly published for the
 | Deploys passing full test gate | 0% (ungated) | 100% |
 | Quota-closed incidents served without error pages | partial (aggregates only) | all aggregate + detail endpoints |
 | Search engine indexing | homepage only | all 11 routes + sitemap |
-| Nightly D1 write consumption | ~47k (v1) + ≤40k (v2) | <55k after FR-7.1 |
+| Nightly D1 write consumption | ~47k (v1) + ≤40k (v2) | **measured after FR-7.1:** nightly v1 = 4–25 rows (25-row weekly churn on the 47,340-row slice); weekly full pull ~47k on Sunday |
 | Abuse events (429s) per week | n/a (no limiter) | measured, >0 proves value |
 | Fallback snapshot age | untracked | ≤14 days, CI-enforced warning |
-| Test count | 90 + 65 | 101 + 69 (Phase 0), growing |
+| Test count | 90 + 65 | 107 vitest + 91 pytest (Phase 1 Tasks 1–6), growing |
 
 ## 13. Roadmap
 

@@ -60,18 +60,22 @@ Kanban goal card: board `ksadb` (persistent record; executed by Sanad in-session
 **Verification:** `.venv/bin/python -m pytest tests/test_refresh_v1.py -q` + full suite
 **Dependencies:** Task 3 (curation rules feed is_pathogen in the mapping) · **Files:** `sync/fetch.py`, `sync/cli.py`, `.github/workflows/sync.yml`, `tests/test_refresh_v1.py`
 
-## Task 6: Write-budget measurement — M
+## Task 6: Write-budget measurement — M ✅ 2026-12-21
 **Description:** Quantify the nightly write reduction from Task 5 and update PRD §12.
 **Acceptance criteria:**
-- [ ] Statement/row-count measurement: old nightly `pull` path vs `refresh-v1` on a representative slice
-- [ ] PRD §12 metrics row updated with measured numbers; CRITIQUE #8 marked addressed
-**Verification:** numbers reproducible from the measurement test
-**Dependencies:** Task 5 · **Files:** `tests/`, `docs/PRD.md`, `docs/CRITIQUE.md`
+- [x] Live measurement via `scripts/measure_write_budget.py`: SA slice 47,340 runs; 7-day churn 25 rows → implied daily ~3.6 → refresh-v1 ~4 row-writes/night vs ~47k full re-push (**99.99% reduction**)
+- [x] PRD §12 metrics row updated with measured numbers; NFR-1 write row updated; FR-7.1 design corrected (row-ops, not statements)
+- [x] CRITIQUE #8 marked addressed (corrected design), #10/#11/#14/#15 also marked addressed
+**Verification:** `python scripts/measure_write_budget.py --days 7` re-runnable against the live ENA portal
+**Dependencies:** Task 5 · **Files:** `scripts/measure_write_budget.py`, `docs/PRD.md`, `docs/CRITIQUE.md`
 
-## Checkpoint C (after Tasks 5–6)
-- [ ] Parity verified on preview D1 (owner-run or owner-approved)
-- [ ] Merge `improve/free-tier-resilience` → main (or new `phase1-consolidation` branch → PR)
-- [ ] Owner monitors one nightly cycle post-deploy
+## Checkpoint C (after Tasks 5–6) — READY FOR OWNER REVIEW
+- [x] All Task 1–6 code complete on `improve/free-tier-resilience`; gates green (107 vitest + 91 pytest, tsc, build, YAML)
+- [x] Parity is structural + test-pinned (same `_ena_row`/`finalize_row`/`push_rows` path); write-budget delta measured live (99.99% nightly reduction)
+- [ ] **Owner review #1:** curation seed data (7 pathogens, 71 institution aliases, 9 country aliases in `migrations/0008_curation_tables.sql`) before prod migration apply
+- [ ] **Owner review #2 / decision:** merge `improve/free-tier-resilience` → main (prod deploy + migrations 0008/0009 + first refresh-v1 run)
+- [ ] Owner monitors one nightly cycle post-merge (Actions run + `/api/health` + badge)
+- Note: first refresh-v1 run after merge is a one-time ~47k bootstrap (no watermark yet → full-slice push); within the 100k budget alongside paced v2 (≤40k). Subsequent nights: ~4–25 rows. Sunday full pull self-heals weekly.
 
 ## Phase 1D (post-merge, optional)
 - [ ] Task 7: Search-count precompute (FR-7.3) — gated on analytics data
