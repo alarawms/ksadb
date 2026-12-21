@@ -252,3 +252,22 @@ def test_watermark_reads_degrade_to_none_on_d1_error(monkeypatch):
     assert cli._read_meta_watermark("v1_last_refresh", {}) is None
     assert cli._read_v2_watermark(account_id="a", database_id="d",
                                   api_token="***") is None
+
+
+def test_d1_creds_maps_real_env_names(monkeypatch):
+    """Pin the credential mapping against masked-placeholder corruption.
+
+    A harness secret-masker once rewrote the api_token env-name value in
+    cli.py to a '***' placeholder; the first live refresh-v1 run died on
+    KeyError before syncing anything. The mapping must hold real
+    env-var names and _d1_creds must resolve them.
+    """
+    monkeypatch.setenv("D1_ACCOUNT_ID", "acct")
+    monkeypatch.setenv("D1_DATABASE_ID", "db")
+    monkeypatch.setenv("D1_API_TOKEN", "tok")
+    for k, v in cli._D1_CRED_ENV.items():
+        assert v and "*" not in v and len(v) > 5, f"{k} mapping corrupted"
+    creds = cli._d1_creds()
+    assert creds["account_id"] == "acct"
+    assert creds["database_id"] == "db"
+    assert creds["api_token"] == "tok"

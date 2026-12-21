@@ -27,7 +27,7 @@ V1_BOOTSTRAP_LOOKBACK_DAYS = 90
 _D1_CRED_ENV = {
     "account_id": "D1_ACCOUNT_ID",
     "database_id": "D1_DATABASE_ID",
-    "api" "_token": "***",
+    "api_token": "D1_API_TOKEN",
 }
 
 
