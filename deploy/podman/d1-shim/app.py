@@ -14,20 +14,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-# Full prod parity: production D1 has all 7 migrations applied, and the v1
-# detail endpoints (records/projects/samples) query the legacy 0001 tables
-# (runs/bioprojects/institutions) before falling back to the star schema.
-APPLY_SCHEMA = [
-    "0001_init.sql",
-    "0002_indexes.sql",
-    "0003_star_schema.sql",
-    "0004_star_indexes.sql",
-    "0005_embedded_studies.sql",
-    "0006_sync_meta.sql",
-    "0007_embedded_entities.sql",
-]
+# The v1 detail endpoints (records/projects/samples) query the legacy 0001
+# tables (runs/bioprojects/institutions) before falling back to the star
+# schema. Migrations are discovered by directory scan (see _apply_migrations)
+# — a hardcoded list silently rots when new migrations land.
 ALLOWED_AGGREGATES = {
-    "summary", "by-month", "by-country", "by-region",
+    "summary", "v1-summary", "by-month", "by-country", "by-region",
     "by-organism", "by-submitter", "by-platform", "by-strategy",
 }
 
@@ -55,12 +47,13 @@ def _apply_migrations():
     conn = _connect()
     conn.execute("CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY)")
     done = {r[0] for r in conn.execute("SELECT name FROM _migrations")}
-    for name in APPLY_SCHEMA:
-        if name in done:
+    # Directory scan, not a hardcoded list: 0008-0010 were silently skipped
+    # by the frozen list, which broke the embed step (missing embedded_content).
+    for path in sorted(Path(_state["migrations"]).glob("*.sql")):
+        if path.name in done:
             continue
-        path = Path(_state["migrations"]) / name
         conn.executescript(path.read_text())
-        conn.execute("INSERT INTO _migrations VALUES (?)", (name,))
+        conn.execute("INSERT INTO _migrations VALUES (?)", (path.name,))
     conn.commit()
     conn.close()
 

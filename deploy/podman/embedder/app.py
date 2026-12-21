@@ -38,7 +38,10 @@ async def ai_run(model_name: str, request: Request):
 
 @app.post("/accounts/{acct}/vectorize/v2/indexes/{index}/upsert")
 async def upsert(request: Request):
-    rows = await request.json()
+    body = await request.json()
+    # Cloudflare's Vectorize REST shape wraps rows in {"vectors": [...]}
+    # (that is what sync/embed.py sends); accept a bare list for direct probes.
+    rows = body["vectors"] if isinstance(body, dict) else body
     with _conn:
         for row in rows:
             meta = row.get("metadata") or {}
