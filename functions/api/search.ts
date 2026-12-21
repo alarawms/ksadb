@@ -2,11 +2,16 @@ import { cachedJson, SEARCH_TTL } from "./_lib/cache";
 import { Env, json, parsePage } from "./_lib/db";
 import { RUN_COLUMNS } from "./_lib/columns";
 import { buildWhere, parseFilters } from "./_lib/filters";
+import { DEFAULT_LIMIT, rateLimit, rateLimitedResponse } from "./_lib/ratelimit";
 
 // Search results are cached briefly: the count query scans the runs table,
 // and explorer-style filtering can generate many requests per minute.
+// The rate limiter guards the same table against scripted abuse.
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  const rl = await rateLimit(request, "search", DEFAULT_LIMIT);
+  if (!rl.allowed) return rateLimitedResponse("search", rl.retryAfterSec);
+
   const url = new URL(request.url);
   const { clause, params } = buildWhere(parseFilters(url));
   const { page, pageSize } = parsePage(url);

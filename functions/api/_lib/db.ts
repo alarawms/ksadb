@@ -11,10 +11,10 @@ export interface Env {
   AGGREGATES_BASE_URL?: string;
 }
 
-export function json(data: unknown, status = 200): Response {
+export function json(data: unknown, status = 200, headers?: HeadersInit): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...(headers ?? {}) },
   });
 }
 

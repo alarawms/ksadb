@@ -34,18 +34,23 @@ def compute_is_wgs(library_strategy, library_source, organism) -> bool:
     )
 
 
-def compute_is_pathogen(organism) -> bool:
+def compute_is_pathogen(organism, rules=None) -> bool:
+    from sync.curation import current_rules
+
     org = (organism or "").lower()
-    return any(k in org for k in PATHOGEN_KEYWORDS)
+    keywords = (rules if rules is not None else current_rules()).pathogens
+    return any(k in org for k in keywords)
 
 
-def finalize_row(raw: dict) -> dict:
+def finalize_row(raw: dict, rules=None) -> dict:
     """Return a copy of raw with institution and flag columns computed."""
     row = dict(raw)
-    institution = normalize_institution(row.get("center_name"), row.get("organization_name"))
+    institution = normalize_institution(
+        row.get("center_name"), row.get("organization_name"), rules
+    )
     row["institution_name"] = institution
     row["is_saudi_submitter"] = is_saudi_institution(institution)
-    row["is_pathogen"] = compute_is_pathogen(row.get("organism"))
+    row["is_pathogen"] = compute_is_pathogen(row.get("organism"), rules)
     row["is_wgs"] = compute_is_wgs(
         row.get("library_strategy"), row.get("library_source"), row.get("organism")
     )

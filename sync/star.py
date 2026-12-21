@@ -9,14 +9,17 @@ _COUNTRY_ALIASES = {
     "bahrain": "BH", "kuwait": "KW", "oman": "OM", "yemen": "YE",
 }
 
-def normalize_country(ena_country):
+def normalize_country(ena_country, rules=None):
+    from sync.curation import current_rules
+
     if not ena_country:
         return (None, None)
     base = re.split(r"[:;,]", ena_country.strip().lower())[0].strip()
-    iso = _COUNTRY_ALIASES.get(base)
-    if not iso:
+    active = rules if rules is not None else current_rules()
+    entry = active.countries.get(base)
+    if not entry:
         return (None, None)
-    return (iso, "GCC" if iso in GCC else "MENA")
+    return entry
 
 def _int(v):
     try:
@@ -24,8 +27,8 @@ def _int(v):
     except (TypeError, ValueError):
         return None
 
-def row_to_entities(row):
-    iso, region = normalize_country(row.get("country"))
+def row_to_entities(row, rules=None):
+    iso, region = normalize_country(row.get("country"), rules)
     biosample = row.get("secondary_sample_accession") or row.get("sample_accession")
     study_title = row.get("study_title")
     abstract = "\n".join(x for x in [study_title, row.get("sample_description")] if x)

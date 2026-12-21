@@ -12,7 +12,8 @@ ENA_PORTAL = "https://www.ebi.ac.uk/ena/portal/api/search"
 ENA_FIELDS = (
     "run_accession,study_accession,secondary_sample_accession,base_count,"
     "read_count,first_public,instrument_platform,instrument_model,"
-    "library_strategy,library_source,scientific_name,center_name"
+    "library_strategy,library_source,scientific_name,center_name,"
+    "last_updated"
 )
 
 
@@ -86,8 +87,8 @@ def _ncbi_row(rec: dict) -> dict:
     )
 
 
-def fetch_ena(http=requests, query='country="Saudi Arabia"'):
-    """Fetch ENA read_run records for the given query; return canonical row dicts."""
+def _ena_records(query, http=requests):
+    """Fetch raw ENA read_run TSV records for `query`."""
     resp = http.get(
         ENA_PORTAL,
         params={
@@ -101,7 +102,36 @@ def fetch_ena(http=requests, query='country="Saudi Arabia"'):
     )
     resp.raise_for_status()
     df = pd.read_csv(io.StringIO(resp.text), sep="\t")
-    return [_ena_row(rec) for rec in df.to_dict("records")]
+    return df.to_dict("records")
+
+
+def fetch_ena(http=requests, query='country="Saudi Arabia"'):
+    """Fetch ENA read_run records for the given query; return canonical row dicts."""
+    return [_ena_row(rec) for rec in _ena_records(query, http=http)]
+
+
+def fetch_ena_changed(since=None, http=requests):
+    """Incremental Saudi ENA slice for refresh-v1: (rows, max_last_updated).
+
+    Same fields and _ena_row mapping as fetch_ena, so the pushed rows are
+    identical to what the full nightly pull produces for the same records.
+    `since` filters server-side on the portal's last_updated column; the
+    returned watermark is the newest last_updated seen, to be stored after
+    a successful push. D1 meters row writes, not statements — re-pushing
+    only changed rows is what keeps the nightly sync inside the free-tier
+    budget.
+    """
+    query = 'country="Saudi Arabia"'
+    if since:
+        query += f' AND last_updated>="{since}"'
+    records = _ena_records(query, http=http)
+    rows = [_ena_row(rec) for rec in records]
+    stamps = []
+    for rec in records:
+        v = rec.get("last_updated")
+        if v is not None and not pd.isna(v):
+            stamps.append(str(v))
+    return rows, (max(stamps) if stamps else None)
 
 
 def _ena_row(rec: dict) -> dict:
