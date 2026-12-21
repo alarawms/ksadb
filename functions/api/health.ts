@@ -1,6 +1,6 @@
 import { cachedJson } from "./_lib/cache";
 import { Env, json } from "./_lib/db";
-import { HealthChecks, pickDataAsOf, summarizeStatus } from "./_lib/health";
+import { HealthChecks, pickDataAsOf, staleness, summarizeStatus } from "./_lib/health";
 
 /**
  * GET /api/health — binding + freshness probe for operators and the UI's
@@ -43,9 +43,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       // r2 stays "error"
     }
 
+    const dataAsOf = pickDataAsOf(asOfCandidates);
     return json({
       status: summarizeStatus(checks),
-      data_as_of: pickDataAsOf(asOfCandidates),
+      data_as_of: dataAsOf,
+      freshness: staleness(dataAsOf, Date.now()),
       checks,
     });
   });

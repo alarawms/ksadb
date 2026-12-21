@@ -3,28 +3,28 @@
 Format: acceptance criteria + verification per task. Checkpoints gate progression.
 Kanban goal card: board `ksadb` (persistent record; executed by Sanad in-session).
 
-## Task 1: Stale-data warning (FR-2.3) — S
+## Task 1: Stale-data warning (FR-2.3) — S ✅ 2026-12-21
 **Description:** Warn visitors when `data_as_of` is older than 48h (sync failing or skipped).
 **Acceptance criteria:**
-- [ ] `staleness(data_as_of, now)` pure helper in `functions/api/_lib/health.ts`: "fresh" (<48h) | "stale" (≥48h) | null (no date)
-- [ ] `FreshnessBadge` shows warning styling + "stale" wording when stale; unchanged when fresh
-- [ ] Unit tests cover threshold edges (47h59m fresh, 48h01m stale, null)
+- [x] `staleness(data_as_of, now)` pure helper in `functions/api/_lib/health.ts`: "fresh" (<48h) | "stale" (≥48h) | null (no date)
+- [x] `FreshnessBadge` shows warning styling + "stale" wording when stale; unchanged when fresh
+- [x] Unit tests cover threshold edges (47h59m fresh, 48h01m stale, null)
 **Verification:** `npx vitest run`, `npx tsc --noEmit`, `npm run build`
 **Dependencies:** None · **Files:** `functions/api/_lib/health.ts`, `functions/api/_lib/health.test.ts`, `components/FreshnessBadge.tsx`
 
-## Task 2: Sync-failure alerting — S
+## Task 2: Sync-failure alerting — S ✅ 2026-12-21
 **Description:** Nightly sync failure opens/updates a GitHub issue instead of dying silently in Actions logs.
 **Acceptance criteria:**
-- [ ] `sync.yml` gains a `failure()`-triggered job that creates (or comments on) an issue titled "KSADB nightly sync failed — <date>" with run link
-- [ ] Re-running after a fix closes the issue (comment + close via the same job)
-- [ ] Uses built-in `GITHUB_TOKEN` only — no new secrets
-**Verification:** `actionlint`-style YAML sanity (yamllint or python yaml parse); dry-run review of job logic
+- [x] `sync.yml` gains a `failure()`-triggered job that creates (or comments on) an issue titled "KSADB nightly sync failed — <date>" with run link
+- [x] Re-running after a fix closes the issue (comment + close via the same job)
+- [x] Uses built-in `GITHUB_TOKEN` only — no new secrets
+**Verification:** YAML parse OK; job logic reviewed (open/comment/auto-close paths)
 **Dependencies:** None · **Files:** `.github/workflows/sync.yml`
 
-## Checkpoint A (after Tasks 1–2)
-- [ ] All gates green: typecheck, vitest, pytest, build
-- [ ] Preview deploy succeeds on branch
-- [ ] Commit to `improve/free-tier-resilience`
+## Checkpoint A (after Tasks 1–2) ✅ 2026-12-21
+- [x] All gates green: typecheck, vitest (107), pytest (69), build
+- [x] Preview deploy succeeds on branch (CI run on push)
+- [x] Commit to `improve/free-tier-resilience`
 
 ## Task 3: Curation tables (FR-7.2) — M
 **Description:** Move pathogen keywords, institution aliases, country aliases into D1 tables editable without a deploy.

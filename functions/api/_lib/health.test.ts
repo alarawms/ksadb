@@ -1,6 +1,45 @@
 import { describe, expect, it } from "vitest";
 
-import { pickDataAsOf, summarizeStatus, type HealthChecks } from "./health";
+import { pickDataAsOf, staleness, summarizeStatus, type HealthChecks } from "./health";
+
+const NOW = Date.parse("2026-12-21T12:00:00Z");
+
+describe("staleness", () => {
+  it("is unknown without a usable date", () => {
+    expect(staleness(null, NOW)).toBe("unknown");
+    expect(staleness(undefined, NOW)).toBe("unknown");
+    expect(staleness("garbage", NOW)).toBe("unknown");
+  });
+
+  it("is fresh well inside the 48h threshold", () => {
+    // as-of 2026-12-20 → 36h before NOW
+    expect(staleness("2026-12-20", NOW)).toBe("fresh");
+    // as-of today → 12h
+    expect(staleness("2026-12-21", NOW)).toBe("fresh");
+  });
+
+  it("is stale at and beyond the 48h threshold", () => {
+    // as-of 2026-12-19 → 60h before NOW (midnight-anchored)
+    expect(staleness("2026-12-19", NOW)).toBe("stale");
+  });
+
+  it("flips exactly at the 48h boundary (>= comparison)", () => {
+    // midnight 2026-12-19 → midnight 2026-12-21 is exactly 48h
+    const midnight = Date.parse("2026-12-21T00:00:00Z");
+    expect(staleness("2026-12-19", midnight)).toBe("stale");
+    expect(staleness("2026-12-19", midnight - 1000)).toBe("fresh");
+  });
+
+  it("accepts full timestamps and uses only the date part", () => {
+    expect(staleness("2026-12-20 03:23:43", NOW)).toBe("fresh");
+    expect(staleness("2026-12-18 23:59:59", NOW)).toBe("stale");
+  });
+
+  it("honors a custom threshold", () => {
+    expect(staleness("2026-12-20", NOW, 12)).toBe("stale");
+    expect(staleness("2026-12-20", NOW, 96)).toBe("fresh");
+  });
+});
 
 describe("pickDataAsOf", () => {
   it("returns null when there are no usable candidates", () => {

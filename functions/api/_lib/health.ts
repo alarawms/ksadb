@@ -15,7 +15,32 @@ export interface HealthChecks {
 export interface HealthReport {
   status: "ok" | "degraded";
   data_as_of: string | null;
+  freshness: Freshness;
   checks: HealthChecks;
+}
+
+export type Freshness = "fresh" | "stale" | "unknown";
+
+/** Sync runs nightly; two missed cycles (48h) means the data is aging. */
+export const STALE_AFTER_HOURS = 48;
+
+/**
+ * Classify a YYYY-MM-DD (or full timestamp) data_as_of value against `now`.
+ * Pure and testable: date-only values are compared at midnight UTC, which
+ * gives the 48h threshold the intended "missed ~2 nightly cycles" meaning.
+ */
+export function staleness(
+  dataAsOf: string | null | undefined,
+  nowMs: number,
+  staleAfterHours: number = STALE_AFTER_HOURS,
+): Freshness {
+  if (!dataAsOf) return "unknown";
+  const day = String(dataAsOf).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return "unknown";
+  const asOfMs = Date.parse(`${day}T00:00:00Z`);
+  if (!Number.isFinite(asOfMs)) return "unknown";
+  const ageHours = (nowMs - asOfMs) / 3_600_000;
+  return ageHours >= staleAfterHours ? "stale" : "fresh";
 }
 
 /**
