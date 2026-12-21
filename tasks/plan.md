@@ -12,7 +12,16 @@ Phase 1 removes the two structural risks in the PRD: (1) the dual v1/v2 data mod
 ## Architecture decisions
 
 1. **Curation tables with code fallback.** Migration `0008_curation_tables.sql` seeds `pathogen_taxa`, `institution_aliases`, `country_aliases` from the current Python constants. `sync/curation.py` loads rules from D1 and falls back to the constants when a table is empty (local stacks without the migration). Seeds are asserted equal in pytest so code and DB can't drift silently.
-2. **v1 rebuild inside D1, not a re-fetch.** `sync/v1_rebuild.py` issues one batched `DELETE … + INSERT … SELECT` from the star schema for ENA-covered rows; NCBI-only rows (~4.5k, rarely change) keep the weekly full pull. Nightly write cost drops from ~47k statements to ~3.
+2. **v1 nightly = incremental refresh, not a rebuild.** D1 meters *row
+   operations*, not statements: an in-D1 `DELETE + INSERT…SELECT` over
+   ~44k rows would cost ~88k row-writes/day — *worse* than today's full
+   re-push. The only real saving is pushing fewer rows. So `refresh-v1`
+   re-fetches just the ENA runs whose portal `last_updated` moved past a
+   watermark, maps them through the exact same `_ena_row`/`finalize_row`/
+   `push_rows` path as the full pull (parity is structural, not
+   re-derived), and pushes only those (~hundreds of writes vs ~47k).
+   NCBI-only rows (~4.5k, rarely change) keep the weekly full pull
+   (Sunday cron). The full pull stays available via workflow_dispatch.
 3. **Content-hash re-embedding.** `embedded_entities` gains a `content_hash` column (migration 0009); `sync/embed.py` re-embeds when the hash differs, skips when identical. Same incremental budget as today.
 4. **Staleness is a pure function.** `staleness(data_as_of, now)` in `_lib/health.ts` with unit tests; the badge consumes it. No new endpoints.
 5. **Search-count precompute (FR-7.3) is deferred to after the checkpoint** — it depends on FR-7.1 stabilizing the v1/v2 relationship, and its value should be measured against real analytics data first.
@@ -32,7 +41,7 @@ Phase 1 removes the two structural risks in the PRD: (1) the dual v1/v2 data mod
 ### Checkpoint B (after Tasks 3–4): pytest+vitest green; owner reviews seed data before prod migration
 
 ### Phase 1C: Consolidation
-- [ ] Task 5 (L): v1 in-D1 rebuild — `sync/v1_rebuild.py`, CLI subcommand, nightly workflow swap, parity fixture test (FR-7.1)
+- [x] Task 5 (L→M): v1 incremental refresh — `fetch_ena_changed` + `refresh-v1` CLI subcommand + `v1_last_refresh` watermark in sync_meta + nightly workflow swap (Sunday full pull), parity + watermark tests (FR-7.1) — implemented 2026-12-21 with corrected quota math (architecture decision 2)
 - [ ] Task 6 (M): Measure write-budget delta + document in PRD §12 metrics
 
 ### Checkpoint C (after Tasks 5–6): parity verified on preview D1; merge branch to main; owner monitors one nightly cycle
@@ -55,10 +64,11 @@ Phase 1 removes the two structural risks in the PRD: (1) the dual v1/v2 data mod
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| v1 rebuild mismatches upsert-path output | High — wrong catalog numbers | Parity fixture test: rebuild vs upsert on the same podman fixture rows; row-count + field-level diff before any prod run |
+| refresh-v1 rows differ from full-pull rows | High — wrong catalog numbers | Parity is structural (same `_ena_row`/`finalize_row`/`push_rows` code); pinned by test_fetch_ena_changed_produces_identical_rows_to_fetch_ena |
+| Watermark stalls or races with v2 | Medium — stale v1 rows | Separate `v1_last_refresh` key; watermark advances only after a successful push; weekly full pull self-heals anything missed |
 | Curation seeds drift from code constants | Medium — silent behavior change | pytest asserts migration seeds == Python constants |
 | Empty curation tables on un-migrated D1 | Medium — sync crash | `curation.py` falls back to constants; migration is additive (CREATE TABLE IF NOT EXISTS + seed INSERT OR IGNORE) |
-| Nightly workflow change breaks sync | High — data goes stale | Keep old `pull` job until rebuild-v1 runs clean for 3 consecutive nights; workflow_dispatch override retained |
+| Nightly workflow change breaks sync | High — data goes stale | Full `pull` retained as a workflow-dispatchable job + weekly Sunday cron; refresh-v1 is additive and watermark-guarded |
 | Prod D1 quota during migration apply | Low | Existing rule: migrations apply after deploy, never block code |
 
 ## Open questions

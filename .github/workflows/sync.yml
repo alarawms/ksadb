@@ -1,14 +1,34 @@
 name: sync
 on:
   schedule:
-    - cron: "23 3 * * *"
+    - cron: "23 3 * * *"  # nightly: incremental v1 refresh + v2 star sync
+    - cron: "23 4 * * 0"  # Sunday: weekly full v1 pull (NCBI + ENA)
   workflow_dispatch:
 jobs:
-  sync:
-    # The v1 full re-push costs ~47k row writes; it only needs to run from
-    # the scheduled nightly cron (once). Manual/branch dispatches skip it —
-    # the v2 job below is what they exist to trigger.
-    if: github.event_name == 'schedule'
+  refresh_v1:
+    # Nightly INCREMENTAL refresh of the v1 runs table: pushes only runs
+    # whose portal last_updated moved past the watermark (~hundreds of row
+    # writes). The full re-push costs ~47k row writes and runs weekly on
+    # Sunday instead — D1 meters row writes, not statements, so pushing
+    # fewer rows is the only quota saving that matters.
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 3 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - name: Incremental ENA refresh of v1 runs
+        run: python -m sync.cli refresh-v1
+        env:
+          D1_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+          D1_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+  full_pull:
+    # Weekly full v1 re-push (NCBI runinfo + ENA). ~47k row writes; only
+    # on the Sunday cron so the nightly budget stays free for v2 + refresh.
+    if: github.event.schedule == '23 4 * * 0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,9 +56,10 @@ jobs:
           D1_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
           D1_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
-          # Free-tier write budget is 100k rows/day and the scheduled v1 job
-          # uses ~47k of it, so pace the v2 bootstrap: ~40k new runs/night,
-          # resumed automatically each night. Raise/unset to scale up.
+          # Free-tier write budget is 100k rows/day: the nightly v1 refresh
+          # is incremental (~hundreds), but the weekly full pull uses ~47k,
+          # so pace the v2 bootstrap: ~40k new runs/night, resumed
+          # automatically each night. Raise/unset to scale up.
           V2_MAX_RUNS: "40000"
       - name: Precompute aggregates
         run: python -m sync.cli aggregate --out-dir aggregates
@@ -91,7 +112,7 @@ jobs:
   # GITHUB_TOKEN only — no new secrets. The header freshness badge goes
   # stale after 48h, so a silently failing sync becomes visible twice over.
   alert:
-    needs: [sync, v2]
+    needs: [refresh_v1, full_pull, v2]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
@@ -100,11 +121,11 @@ jobs:
       - name: Open, update, or close the sync-failure issue
         uses: actions/github-script@v7
         env:
-          RESULTS: ${{ needs.sync.result }},${{ needs.v2.result }}
+          RESULTS: ${{ needs.refresh_v1.result }},${{ needs.full_pull.result }},${{ needs.v2.result }}
         with:
           script: |
-            const [syncRes, v2Res] = process.env.RESULTS.split(",");
-            const anyFailed = syncRes === "failure" || v2Res === "failure";
+            const [refreshRes, fullRes, v2Res] = process.env.RESULTS.split(",");
+            const anyFailed = [refreshRes, fullRes, v2Res].some((r) => r === "failure");
             const label = "ksadb-sync-failed";
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
 
@@ -122,7 +143,7 @@ jobs:
 
             if (anyFailed) {
               const title = `KSADB nightly sync failed — ${new Date().toISOString().slice(0, 10)}`;
-              const body = `Nightly sync failed.\n- sync job: ${syncRes}\n- v2 job: ${v2Res}\n- run: ${runUrl}\n\nIf the site's freshness badge goes stale (>48h), the catalog is aging. Fix and re-run the workflow; a successful run auto-closes this issue.`;
+              const body = `Nightly sync failed.\n- refresh-v1 job: ${refreshRes}\n- full-pull job: ${fullRes}\n- v2 job: ${v2Res}\n- run: ${runUrl}\n\nIf the site's freshness badge goes stale (>48h), the catalog is aging. Fix and re-run the workflow; a successful run auto-closes this issue.`;
               if (issues.length === 0) {
                 await github.rest.issues.create({
                   owner: context.repo.owner, repo: context.repo.repo,

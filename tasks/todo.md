@@ -49,23 +49,24 @@ Kanban goal card: board `ksadb` (persistent record; executed by Sanad in-session
 - [x] Full suite green; pytest 84 + vitest 107 + tsc + build
 - [ ] Owner reviews seed data (pathogen list, institution map) before prod migration apply
 
-## Task 5: v1 in-D1 rebuild (FR-7.1) — L
-**Description:** Rebuild v1 `runs` ENA-covered rows inside D1 from the star schema; nightly write cost ~47k → ~3 statements. NCBI-only rows keep the weekly full pull.
+## Task 5: v1 incremental refresh (FR-7.1) — L→M ✅ 2026-12-21
+**Description (corrected):** D1 meters *row operations*, not statements — an in-D1 rebuild (DELETE + INSERT…SELECT over ~44k rows) would cost ~88k writes/day, worse than today. The real saving is pushing fewer rows: `refresh-v1` re-fetches only ENA runs whose portal `last_updated` moved past a watermark, maps them through the exact same pipeline as the full pull, and pushes only those.
 **Acceptance criteria:**
-- [ ] `sync/v1_rebuild.py`: `REBUILD_SQL` (DELETE ENA-source rows + INSERT…SELECT from ena_runs⨝samples⨝studies⨝submitters, SA scope, field mapping incl. year extraction + is_pathogen via curation rules) + `run_rebuild(d1_client)`; `sync.cli rebuild-v1` subcommand
-- [ ] Parity fixture test: rebuild output == upsert-path output for the same podman fixture rows (row counts + field-level diff)
-- [ ] `sync.yml` nightly: run `rebuild-v1` after `pull-v2`; keep legacy `pull` job disabled-by-default (workflow_dispatch) until 3 clean nights
-- [ ] Local end-to-end: d1-shim + fixtures + rebuild → aggregate → counts match fixture expectations
-**Verification:** pytest suite; podman smoke loop per `deploy/podman/README.md`
-**Dependencies:** Task 3 (curation rules feed is_pathogen) · **Files:** `sync/v1_rebuild.py`, `sync/cli.py`, `.github/workflows/sync.yml`, `tests/test_v1_rebuild.py`
+- [x] `sync/fetch.py`: `last_updated` added to ENA_FIELDS; `_ena_records` extracted; `fetch_ena_changed(since)` → (rows, max_last_updated) with NaN-safe stamp extraction
+- [x] `sync/cli.py`: `refresh-v1` subcommand — reads `v1_last_refresh` watermark from sync_meta, fetches changed slice, pushes via existing `_deliver` (same push_rows path), advances watermark only after success; dry-run + SQL-file modes skip watermark
+- [x] `.github/workflows/sync.yml`: nightly job runs `refresh-v1` (not full `pull`); full `pull` moves to weekly Sunday cron job; alert job watches all three; manual dispatch runs the incremental refresh
+- [x] Parity pinned by test: `fetch_ena_changed` rows == `fetch_ena` rows for identical records; curation rules flow through the refresh path (is_pathogen, institution_name)
+- [x] Watermark tests: first run (no watermark → since=None), stored watermark used, blank stamps don't advance, no-changes writes nothing, dry-run writes nothing, SQL-out mode skips watermark
+**Verification:** `.venv/bin/python -m pytest tests/test_refresh_v1.py -q` + full suite
+**Dependencies:** Task 3 (curation rules feed is_pathogen in the mapping) · **Files:** `sync/fetch.py`, `sync/cli.py`, `.github/workflows/sync.yml`, `tests/test_refresh_v1.py`
 
 ## Task 6: Write-budget measurement — M
 **Description:** Quantify the nightly write reduction from Task 5 and update PRD §12.
 **Acceptance criteria:**
-- [ ] Statement-count measurement script or test: old pull path vs rebuild path on fixture scale
+- [ ] Statement/row-count measurement: old nightly `pull` path vs `refresh-v1` on a representative slice
 - [ ] PRD §12 metrics row updated with measured numbers; CRITIQUE #8 marked addressed
 **Verification:** numbers reproducible from the measurement test
-**Dependencies:** Task 5 · **Files:** `tests/test_v1_rebuild.py`, `docs/PRD.md`, `docs/CRITIQUE.md`
+**Dependencies:** Task 5 · **Files:** `tests/`, `docs/PRD.md`, `docs/CRITIQUE.md`
 
 ## Checkpoint C (after Tasks 5–6)
 - [ ] Parity verified on preview D1 (owner-run or owner-approved)

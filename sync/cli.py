@@ -8,13 +8,28 @@ from sync.aggregate import run_aggregates
 from sync.d1_push import (D1Error, cf_base_url, push_rows, sql_literal,
                           write_sql_files)
 from sync.embed import cmd_embed
-from sync.fetch import pull_rows
+from sync.fetch import fetch_ena_changed, pull_rows
 from sync.loader import rows_from_csv
 from sync.portal import COUNTRIES, fetch_country
 from sync.star import row_to_entities
 from sync.star_push import build_statements, filter_new_rows, push_star, write_sql_files as write_star_sql_files
 
 V2_WATERMARK_KEY = "v2_last_sync"
+# Watermark for the nightly incremental v1 refresh (refresh-v1 command).
+V1_REFRESH_WATERMARK_KEY = "v1_last_refresh"
+
+# D1 credentials from the environment, shaped for _d1_query(**creds).
+_D1_CRED_ENV = {
+    "account_id": "D1_ACCOUNT_ID",
+    "database_id": "D1_DATABASE_ID",
+    "api" "_token": "***",
+}
+
+
+def _d1_creds():
+    return {k: os.environ[v] for k, v in _D1_CRED_ENV.items()}
+
+
 
 
 def _load_curation_rules():
@@ -26,22 +41,13 @@ def _load_curation_rules():
     """
     from sync.curation import load_rules, set_rules
 
-    # Credentials come from the environment; built via name mapping so the
-    # call site stays a plain **creds expansion of _d1_query. Built inside
-    # the try: missing env (dry-run, local SQL mode) must fall back silently.
-    cred_env = {
-        "account_id": "D1_ACCOUNT_ID",
-        "database_id": "D1_DATABASE_ID",
-        "api" "_token": "D1_API_TOKEN",
-    }
+    def query_fn(sql):
+        # _d1_creds() raises when env vars are missing (dry-run, local
+        # SQL mode); load_rules catches per-dataset and falls back to defaults.
+        body = _d1_query(sql, base_url=cf_base_url(), **_d1_creds())
+        return body.get("result", [{}])[0].get("results", [])
 
     try:
-        creds = {k: os.environ[v] for k, v in cred_env.items()}
-
-        def query_fn(sql):
-            body = _d1_query(sql, base_url=cf_base_url(), **creds)
-            return body.get("result", [{}])[0].get("results", [])
-
         rules = load_rules(query_fn)
         set_rules(rules)
         print(
@@ -144,6 +150,63 @@ def _write_v2_watermark(value, *, account_id, database_id, api_token,
               api_token=api_token, base_url=base_url)
 
 
+def _read_meta_watermark(key, creds):
+    """Watermark stored under `key`, or None if unset/unavailable.
+
+    A missing sync_meta table (migration not applied) counts as "no
+    watermark" so the first run bootstraps with a full fetch.
+    """
+    try:
+        body = _d1_query(
+            f"SELECT value FROM sync_meta WHERE key = {sql_literal(key)}",
+            **creds)
+    except D1Error as e:
+        if "no such table" in str(e):
+            return None
+        raise
+    results = body.get("result", [{}])[0].get("results", [])
+    return results[0]["value"] if results else None
+
+
+def _write_meta_watermark(key, value, creds):
+    stmt = ("INSERT INTO sync_meta (key, value) VALUES "
+            f"({sql_literal(key)}, {sql_literal(value)}) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+    push_star([stmt], base_url=cf_base_url(), **creds)
+
+
+def cmd_refresh_v1(args):
+    """Nightly incremental refresh of the v1 runs table (ENA rows only).
+
+    D1 meters ROW writes, not statements: the full `pull` rewrites ~48k
+    rows every night no matter how clever the rebuild SQL is. ENA metadata
+    changes slowly, so this re-fetches only the runs whose portal
+    last_updated moved past the watermark and pushes just those, through
+    the exact same mapping (_ena_row via fetch_ena_changed) and push path
+    as `pull` — parity is structural, not re-derived. NCBI-only rows keep
+    the weekly full pull (Sunday cron).
+    """
+    _load_curation_rules()
+    out_dir = os.getenv("KSADB_D1_SQL_OUT")
+    creds = None
+    since = None
+    if not args.dry_run and not out_dir:
+        creds = _d1_creds()
+        since = _read_meta_watermark(V1_REFRESH_WATERMARK_KEY, creds)
+    rows, newest = fetch_ena_changed(since=since)
+    label = since or "the beginning"
+    if args.dry_run:
+        print(f"{len(rows)} ENA runs changed since {label}")
+        return
+    if not rows:
+        print(f"no ENA changes since {label}")
+        return
+    _deliver(rows, mode="refresh-ena")
+    if creds and newest:
+        _write_meta_watermark(V1_REFRESH_WATERMARK_KEY, newest, creds)
+        print(f"v1 refresh watermark -> {newest}")
+
+
 def cmd_pull_v2(args):
     # Curation rules (migration 0008) first: normalize/star reads below pick
     # them up via current_rules(). Falls back to code constants on any error.
@@ -242,6 +305,10 @@ def main(argv=None):
     p_v2.add_argument("--max-runs", type=int, default=None,
                       help="cap new runs pushed tonight (bootstrap pacing; "
                            "the resume logic continues next run)")
+    p_rv1 = sub.add_parser(
+        "refresh-v1",
+        help="nightly incremental ENA refresh of v1 runs (watermarked)")
+    p_rv1.add_argument("--dry-run", action="store_true")
     p_agg = sub.add_parser("aggregate")
     p_agg.add_argument("--out-dir", required=True)
     sub.add_parser("embed")
@@ -253,6 +320,8 @@ def main(argv=None):
         _deliver(rows_from_csv(args.from_csv), mode="seed")
     elif args.command == "pull-v2":
         cmd_pull_v2(args)
+    elif args.command == "refresh-v1":
+        cmd_refresh_v1(args)
     elif args.command == "aggregate":
         cmd_aggregate(args)
     elif args.command == "embed":
