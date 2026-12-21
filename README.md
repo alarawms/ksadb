@@ -48,7 +48,48 @@ npm run typecheck && npm run build
 
 ## API
 
-`GET /api/search` · `/api/records/{acc}` · `/api/projects/{acc}` · `/api/institutions/{name}` ·
+`GET /api/health` · `GET /api/search` · `/api/records/{acc}` · `/api/projects/{acc}` · `/api/institutions/{name}` ·
 `/api/samples/{acc}` · `/api/export?format=csv|json` ·
 `/api/stats/summary` · `/api/stats/timeseries` · `/api/stats/top?dimension=` ·
 `/api/stats/saudi-split` · `/api/stats/library-strategies` · `/api/stats/wgs-trend` · `/api/stats/human` · `/api/pathogens`
+
+`GET /api/health` reports binding status (D1/R2/Vectorize/AI) and `data_as_of`
+(the newest sync timestamp); it is edge-cached 60s and never returns 5xx —
+a closed D1 quota shows up as `"status": "degraded"`. The UI header badge
+reads it to show data freshness.
+
+### Rate limiting
+
+`/api/search`, `/api/v2/search` (30 req/min per IP) and `/api/export`
+(6 req/min per IP) are protected by a Cache-API-backed limiter
+(`functions/api/_lib/ratelimit.ts`). It is deliberately fail-open — cache
+errors or missing client IPs resolve to "allow" — and costs zero extra
+quota (counters ride `caches.default`, the same substrate as the response
+cache). Blocked requests get 429 + `Retry-After`.
+
+### Fallback snapshots
+
+When the D1 daily read quota closes, aggregate endpoints serve the baked-in
+snapshot in `functions/api/_lib/fallback-data.ts` (marked
+`x-ksadb-cache: FALLBACK`). Regenerate it from the live public API after
+each daily sync:
+
+```bash
+.venv/bin/python -m sync.harvest_fallbacks --base-url https://ksadb.malarawi.sa
+# writes functions/api/_lib/fallback-data.ts — commit + push
+```
+
+CI warns (non-blocking) when the snapshot is older than 14 days.
+
+## Discovery
+
+`sitemap.xml` and `robots.txt` are generated at build time (`app/sitemap.ts`,
+`app/robots.ts`). robots.txt disallows `/api/` — crawler traffic on search
+endpoints would burn the D1 read quota.
+
+## Branches & previews
+
+Pushes to any branch other than `main` run the full test gate (typecheck +
+vitest + pytest) and deploy a per-branch preview to Cloudflare Pages
+(`.github/workflows/preview.yml`). Pushes to `main` run the same gate before
+deploying production.

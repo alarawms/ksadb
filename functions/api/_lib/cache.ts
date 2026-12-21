@@ -25,7 +25,7 @@ export interface CacheLike {
 // `caches.default` exists in the Workers runtime but not in the DOM
 // CacheStorage type that Next.js pulls in; resolve it defensively so the
 // function also degrades to no-cache outside the runtime.
-function getDefaultCache(): CacheLike | undefined {
+export function getDefaultCache(): CacheLike | undefined {
   if (typeof caches === "undefined") return undefined;
   return (caches as unknown as { default?: CacheLike }).default;
 }

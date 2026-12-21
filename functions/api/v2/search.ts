@@ -1,6 +1,7 @@
 import { cachedJson, STATS_TTL } from "../_lib/cache";
 import { Env, json, parsePage } from "../_lib/db";
 import { parseV2Filters } from "./_lib/filters";
+import { DEFAULT_LIMIT, rateLimit, rateLimitedResponse } from "../_lib/ratelimit";
 
 const SELECT = `
   SELECT r.run_accession, r.study_accession, r.biosample_accession, r.bytes, r.spots,
@@ -14,6 +15,9 @@ const SELECT = `
   LEFT JOIN submitters sub ON sub.id = st.submitter_id`;
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  const rl = await rateLimit(request, "v2-search", DEFAULT_LIMIT);
+  if (!rl.allowed) return rateLimitedResponse("v2/search", rl.retryAfterSec);
+
   const url = new URL(request.url);
   const { clause, params } = parseV2Filters(url);
   const { page, pageSize } = parsePage(url);

@@ -1,10 +1,12 @@
 # .github/workflows/preview.yml
+# Any non-main branch push gets: full test gate -> typecheck -> static build
+# -> a Cloudflare Pages preview deployment for that branch.
 name: preview
 on:
   push:
-    branches: [portal-v2]
+    branches-ignore: [main]
 jobs:
-  deploy:
+  preview:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,13 +17,18 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run typecheck
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests pytest
+      - run: python -m pytest tests/ -q
       - run: npm run build
       - name: Deploy branch preview to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy .next/out --branch=portal-v2
+          command: pages deploy .next/out --branch=${{ github.ref_name }}
       # Additive migrations only; runs after Pages deploy (Sep 6 lesson:
       # quota-blocked migrations must never block code deploys).
       - name: Apply D1 migrations

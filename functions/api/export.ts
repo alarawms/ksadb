@@ -2,6 +2,7 @@ import { Env, json } from "./_lib/db";
 import { RUN_FIELDS } from "./_lib/columns";
 import { buildWhere, parseFilters } from "./_lib/filters";
 import { parseV2Filters } from "./v2/_lib/filters";
+import { EXPORT_LIMIT, rateLimit, rateLimitedResponse } from "./_lib/ratelimit";
 
 const MAX_EXPORT_ROWS = 50_000;
 
@@ -12,6 +13,10 @@ function csvCell(v: unknown): string {
 }
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  // Exports are the heaviest read path (up to 50k rows); keep them tight.
+  const rl = await rateLimit(request, "export", EXPORT_LIMIT);
+  if (!rl.allowed) return rateLimitedResponse("export", rl.retryAfterSec);
+
   const url = new URL(request.url);
   const format = url.searchParams.get("format") ?? "csv";
   if (format !== "csv" && format !== "json") {

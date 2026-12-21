@@ -73,3 +73,16 @@ jobs:
           D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
           D1_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Check fallback snapshot freshness
+        # Non-blocking: warns when the baked-in quota fallback drifts more
+        # than 14 days from the nightly sync. Regenerate with
+        #   python -m sync.harvest_fallbacks --base-url https://ksadb.malarawi.sa
+        # and commit the refreshed fallback-data.ts.
+        run: |
+          last=$(git log -1 --format=%ct -- functions/api/_lib/fallback-data.ts)
+          age=$(( ( $(date +%s) - last ) / 86400 ))
+          if [ "$age" -gt 14 ]; then
+            echo "::warning::fallback-data.ts is ${age} days old — regenerate via sync.harvest_fallbacks.py"
+          else
+            echo "fallback snapshot is ${age} day(s) old — fresh enough"
+          fi

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+
+import { FreshnessBadge } from "./FreshnessBadge";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
@@ -24,7 +26,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
 
   const nav = (
-    <nav className="flex flex-col gap-1 p-3">
+    <nav aria-label="Main" className="flex flex-col gap-1 p-3">
       {NAV.map((item) => {
         const active = pathname.startsWith(item.href);
         return (
@@ -32,6 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             key={item.href}
             href={item.href}
             onClick={() => setOpen(false)}
+            aria-current={active ? "page" : undefined}
             className={`rounded px-3 py-2 text-sm ${
               active ? "font-semibold" : "text-[var(--text-dim)] hover:text-[var(--text)]"
             }`}
@@ -46,6 +49,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:px-3 focus:py-2 focus:text-sm"
+        style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-30 border-b" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
         <div className="flex items-center gap-4 px-4 py-3">
           <button
@@ -58,14 +68,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/dashboard" className="text-lg font-bold tracking-tight">
             KSADB
           </Link>
-          <form method="GET" action="/search" className="ml-auto w-full max-w-xs">
+          <form method="GET" action="/search" className="ml-auto w-full max-w-xs" role="search">
             <input
               name="q"
+              aria-label="Search runs, organisms, centers"
               placeholder="Search runs, organisms, centers…"
               className="input w-full"
             />
           </form>
-          <span className="badge badge-accent shrink-0"
+          <FreshnessBadge />
+          <span className="badge badge-accent shrink-0 hidden sm:inline-block"
             title="All list views are filtered to ENA country=SA">
             Saudi scope
           </span>
@@ -91,7 +103,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </aside>
           </div>
         )}
-        <main className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
+        <main id="main" className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
       </div>
     </div>
   );
