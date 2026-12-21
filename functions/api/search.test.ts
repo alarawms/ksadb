@@ -63,3 +63,40 @@ describe("GET /api/search degraded mode", () => {
     expect(typeof body.message).toBe("string");
   });
 });
+
+describe("GET /api/search deep-paging cap", () => {
+  it("rejects pages beyond 10k rows with 422 before touching D1", async () => {
+    const res = await searchGet(
+      { request: new Request("http://x/api/search?page=400&page_size=50"), env: {} } as never
+    );
+    expect(res.status).toBe(422);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toBe("page_limit");
+  });
+});
+
+describe("GET /api/search unfiltered total", () => {
+  it("serves the nightly R2 aggregate total without a live COUNT", async () => {
+    const prepared: string[] = [];
+    const ctx = {
+      request: new Request("http://x/api/search?page=1&uniq=r2total"),
+      env: {
+        AGGREGATES: {
+          get: async () => ({ json: async () => ({ runs: 48357 }) }),
+        },
+        DB: {
+          prepare: (sql: string) => {
+            prepared.push(sql);
+            return { bind: () => ({ all: async () => ({ results: [] }) }) };
+          },
+        },
+      },
+    } as never;
+    const res = await searchGet(ctx);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { total: number };
+    expect(body.total).toBe(48357);
+    // the whole point: no COUNT(*) scan burned per cache miss
+    expect(prepared.some((s) => s.includes("COUNT(*)"))).toBe(false);
+  });
+});

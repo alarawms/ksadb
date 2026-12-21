@@ -26,3 +26,12 @@ export function parsePage(url: URL): { page: number; pageSize: number } {
     pageSize: Math.min(200, Math.max(1, rawSize)),
   };
 }
+
+/**
+ * Deep-pagination cap shared by the search endpoints: `page * page_size`
+ * beyond this is rejected (422). Crawlers paging through the whole catalog
+ * used to turn every page into a full-table scan + COUNT under the D1
+ * free-tier read quota (~5M rows/day); filters are the supported way to
+ * narrow results. 10k rows = 200 default pages of browsing headroom.
+ */
+export const MAX_DEEP_ROWS = 10000;

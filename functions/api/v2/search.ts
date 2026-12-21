@@ -1,5 +1,5 @@
 import { cachedJson, STATS_TTL } from "../_lib/cache";
-import { Env, json, parsePage } from "../_lib/db";
+import { Env, json, MAX_DEEP_ROWS, parsePage } from "../_lib/db";
 import { parseV2Filters } from "./_lib/filters";
 import { DEFAULT_LIMIT, rateLimit, rateLimitedResponse } from "../_lib/ratelimit";
 
@@ -21,23 +21,57 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const url = new URL(request.url);
   const { clause, params } = parseV2Filters(url);
   const { page, pageSize } = parsePage(url);
+
+  // Deep-paging cap — same quota protection as /api/search: each uncached
+  // page used to cost a JOIN COUNT + full sort (~130k+ row reads).
+  if (page * pageSize > MAX_DEEP_ROWS) {
+    return json({
+      error: "page_limit",
+      message:
+        `Paging beyond ${MAX_DEEP_ROWS} rows is disabled to protect the ` +
+        "database read quota. Narrow results with filters (organism, " +
+        "platform, submitter, from/to, q) instead.",
+    }, 422);
+  }
+
   try {
     return await cachedJson(request, STATS_TTL, async () => {
-      const total = await env.DB.prepare(
-        `SELECT COUNT(*) AS c FROM ena_runs r
-         JOIN samples s ON s.biosample_accession = r.biosample_accession
-         JOIN studies st ON st.accession = r.study_accession
-         LEFT JOIN submitters sub ON sub.id = st.submitter_id${clause}`
-      )
-        .bind(...params)
-        .first<{ c: number }>();
+      // Unfiltered totals come from the nightly R2 aggregate — zero D1 row
+      // reads. parseV2Filters always prepends the mandatory Saudi scope, so
+      // "unfiltered" is exactly the base clause and the summary's `runs`
+      // count (same JOIN population) is the right number; an R2 miss falls
+      // through to the live COUNT.
+      const baseClause = " WHERE s.country = 'SA'";
+      let total: number | null = null;
+      if (clause === baseClause) {
+        try {
+          const obj = await env.AGGREGATES.get("aggregates/summary.json");
+          if (obj) {
+            const s = (await obj.json()) as { runs?: number };
+            if (typeof s.runs === "number") total = s.runs;
+          }
+        } catch { /* R2 miss: fall through to the live count */ }
+      }
+      if (total === null) {
+        const c = await env.DB.prepare(
+          `SELECT COUNT(*) AS c FROM ena_runs r
+           JOIN samples s ON s.biosample_accession = r.biosample_accession
+           JOIN studies st ON st.accession = r.study_accession
+           LEFT JOIN submitters sub ON sub.id = st.submitter_id${clause}`
+        )
+          .bind(...params)
+          .first<{ c: number }>();
+        total = c?.c ?? 0;
+      }
+      // Single-key DESC order rides idx_enaruns_submitted backwards
+      // (the old run_accession tie-break forced a full scan + sort).
       const { results } = await env.DB.prepare(
-        `${SELECT}${clause} ORDER BY r.submitted_date DESC, r.run_accession LIMIT ? OFFSET ?`
+        `${SELECT}${clause} ORDER BY r.submitted_date DESC LIMIT ? OFFSET ?`
       )
         .bind(...params, pageSize, (page - 1) * pageSize)
         .all();
       return json({
-        total: total?.c ?? 0,
+        total,
         page,
         page_size: pageSize,
         items: results,

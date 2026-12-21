@@ -1,5 +1,5 @@
 import { cachedJson, SEARCH_TTL } from "./_lib/cache";
-import { Env, json, parsePage } from "./_lib/db";
+import { Env, json, MAX_DEEP_ROWS, parsePage } from "./_lib/db";
 import { RUN_COLUMNS } from "./_lib/columns";
 import { buildWhere, parseFilters } from "./_lib/filters";
 import { DEFAULT_LIMIT, rateLimit, rateLimitedResponse } from "./_lib/ratelimit";
@@ -16,20 +16,51 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const { clause, params } = buildWhere(parseFilters(url));
   const { page, pageSize } = parsePage(url);
 
+  // Deep-paging cap: every uncached page used to cost a full-table scan +
+  // COUNT (~96k row reads); paging crawlers exhausted the daily quota.
+  if (page * pageSize > MAX_DEEP_ROWS) {
+    return json({
+      error: "page_limit",
+      message:
+        `Paging beyond ${MAX_DEEP_ROWS} rows is disabled to protect the ` +
+        "database read quota. Narrow results with filters (organism, " +
+        "platform, institution, year, q) instead.",
+    }, 422);
+  }
+
   try {
     return await cachedJson(request, SEARCH_TTL, async () => {
-      const total = await env.DB.prepare(`SELECT COUNT(*) AS c FROM runs${clause}`)
-        .bind(...params)
-        .first<{ c: number }>();
+      // Unfiltered totals come from the nightly R2 aggregate — zero D1 row
+      // reads. Only filtered queries pay for a live COUNT (index-backed),
+      // and an R2 miss falls through to the live count anyway.
+      let total: number | null = null;
+      if (!clause) {
+        try {
+          const obj = await env.AGGREGATES.get("aggregates/v1-summary.json");
+          if (obj) {
+            const s = (await obj.json()) as { runs?: number };
+            if (typeof s.runs === "number") total = s.runs;
+          }
+        } catch { /* R2 miss: fall through to the live count */ }
+      }
+      if (total === null) {
+        const c = await env.DB.prepare(`SELECT COUNT(*) AS c FROM runs${clause}`)
+          .bind(...params)
+          .first<{ c: number }>();
+        total = c?.c ?? 0;
+      }
 
       const { results } = await env.DB.prepare(
         `SELECT ${RUN_COLUMNS} FROM runs${clause} ` +
-        "ORDER BY published_dt IS NULL, published_dt DESC, run_accession " +
-        "LIMIT ? OFFSET ?"
+        // Single-key DESC order rides idx_runs_published_dt backwards
+        // (SQLite sorts NULLs last under DESC — same ordering as the old
+        // `published_dt IS NULL, published_dt DESC, run_accession`, minus
+        // the tie-break that forced a full scan + sort per query).
+        "ORDER BY published_dt DESC LIMIT ? OFFSET ?"
       ).bind(...params, pageSize, (page - 1) * pageSize).all();
 
       return json({
-        total: total?.c ?? 0,
+        total,
         page,
         page_size: pageSize,
         items: results,

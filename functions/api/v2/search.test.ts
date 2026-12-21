@@ -97,4 +97,39 @@ describe("GET /api/v2/search", () => {
     expect(body.error).toBe("temporarily_unavailable");
     expect(typeof body.message).toBe("string");
   });
+
+  it("serves the unfiltered total from R2 without a live COUNT", async () => {
+    const prepared: string[] = [];
+    const ctx = {
+      request: new Request("http://x/api/v2/search?page=1&uniq=r2v2"),
+      env: {
+        AGGREGATES: {
+          get: async () => ({ json: async () => ({ runs: 43790 }) }),
+        },
+        DB: {
+          prepare: (sql: string) => {
+            prepared.push(sql);
+            return { bind: () => ({ all: async () => ({ results: [ROW] }) }) };
+          },
+        },
+      },
+    } as never;
+    const res = await searchGet(ctx);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { total: number };
+    expect(body.total).toBe(43790);
+    // the whole point: no JOIN COUNT burned per cache miss
+    expect(prepared.some((s) => s.includes("COUNT(*)"))).toBe(false);
+  });
+});
+
+describe("GET /api/v2/search deep-paging cap", () => {
+  it("rejects pages beyond 10k rows with 422 before touching D1", async () => {
+    const res = await searchGet(
+      { request: new Request("http://x/api/v2/search?page=400&page_size=50"), env: {} } as never
+    );
+    expect(res.status).toBe(422);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toBe("page_limit");
+  });
 });

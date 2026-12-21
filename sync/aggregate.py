@@ -7,6 +7,12 @@ import requests
 
 AGGREGATES = {
     "summary": "SELECT COUNT(*) AS runs, COUNT(DISTINCT r.study_accession) AS studies, COUNT(DISTINCT r.biosample_accession) AS samples, COALESCE(SUM(r.bytes),0) AS bytes, MIN(r.submitted_date) AS date_min, MAX(r.submitted_date) AS date_max FROM ena_runs r JOIN samples s ON s.biosample_accession = r.biosample_accession WHERE s.country = 'SA'",
+    # v1 flat-catalog total for /api/search's unfiltered listing: the search
+    # endpoint serves `total` from this R2 file instead of burning a full
+    # COUNT(*) scan (48k row reads) on every cache miss. The runs table is
+    # Saudi-scoped by construction (sync pushes only Saudi rows), so the
+    # star-schema scope assertions below don't apply to this entry.
+    "v1-summary": "SELECT COUNT(*) AS runs FROM runs",
     "by-month": "SELECT substr(r.submitted_date,1,7) AS month, COUNT(*) AS runs, COALESCE(SUM(r.bytes),0) AS bytes FROM ena_runs r JOIN samples s ON s.biosample_accession = r.biosample_accession WHERE s.country = 'SA' AND r.submitted_date IS NOT NULL GROUP BY month ORDER BY month",
     "by-country": "SELECT s.country AS name, COUNT(*) AS runs, COALESCE(SUM(r.bytes),0) AS bytes FROM ena_runs r JOIN samples s ON s.biosample_accession = r.biosample_accession WHERE s.country = 'SA' GROUP BY s.country ORDER BY runs DESC",
     "by-region": "SELECT s.region AS name, COUNT(*) AS runs FROM ena_runs r JOIN samples s ON s.biosample_accession = r.biosample_accession WHERE s.country = 'SA' AND s.region IS NOT NULL GROUP BY s.region ORDER BY runs DESC",
@@ -31,6 +37,9 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
         rows = result.get("results", [])
         path = Path(out_dir) / f"{name}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(rows if name != "summary" else (rows[0] if rows else {})))
+        if name in ("summary", "v1-summary"):
+            path.write_text(json.dumps(rows[0] if rows else {}))
+        else:
+            path.write_text(json.dumps(rows))
         out.append(path)
     return out
