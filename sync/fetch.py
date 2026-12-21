@@ -191,7 +191,22 @@ def _ena_row(rec: dict) -> dict:
 
 def pull_rows(http=requests) -> list[dict]:
     """Pull both archives; return merged canonical rows (NCBI preferred)."""
-    ncbi_rows = fetch_ncbi(http=http)
+    # NCBI eutils drops chunked transfers under load exactly like the ENA
+    # portal does (observed 2026-12-21 on the ms01 full pull); retry the whole
+    # fetch — every attempt recreates its own esearch history, so no stale
+    # WebEnv is ever reused.
+    ncbi_rows = None
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            ncbi_rows = fetch_ncbi(http=http)
+            break
+        except (requests.exceptions.RequestException, ValueError) as exc:
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(5.0 * (attempt + 1))
+    if ncbi_rows is None:
+        raise (last_exc or RuntimeError("fetch_ncbi failed after 3 attempts"))
     ena_rows = fetch_ena(http=http)
 
     merged: dict[str, dict] = {}

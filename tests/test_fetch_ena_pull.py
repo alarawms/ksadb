@@ -61,3 +61,26 @@ def test_pull_rows_prefers_ncbi_on_overlap():
     assert dup["source"] == "NCBI"  # NCBI record wins
     assert dup["institution_name"] == "KAUST"
     assert any(r["run_accession"] == "ERR200" for r in rows)
+
+
+def test_pull_rows_retries_ncbi_flakes(monkeypatch):
+    """NCBI eutils drops chunked transfers like the ENA portal; pull_rows must
+    retry fetch_ncbi (observed 2026-12-21) instead of dying on the first flake."""
+    import requests as _requests
+    import sync.fetch as f
+
+    calls = {"n": 0}
+
+    def flaky_ncbi(http=None):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise _requests.exceptions.ChunkedEncodingError("Response ended prematurely")
+        return [{"run_accession": "ERR1", "country": "SA"}]
+
+    monkeypatch.setattr(f, "fetch_ncbi", flaky_ncbi)
+    monkeypatch.setattr(f, "fetch_ena", lambda http=None: [{"run_accession": "ERR1", "country": "SA"}])
+    monkeypatch.setattr(f.time, "sleep", lambda s: None)
+
+    rows = f.pull_rows(http=object())
+    assert calls["n"] == 3
+    assert [r["run_accession"] for r in rows] == ["ERR1"]
