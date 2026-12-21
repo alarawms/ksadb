@@ -18,6 +18,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Apply D1 migrations (quota-safe)
+        # Nightly schema bookkeeping at 03:23 UTC — after the midnight
+        # quota reset, so additive migrations (e.g. 0010's published_dt
+        # index, which turns each search cache miss from a ~48k-row scan
+        # into a ~25-row index window) land without waiting for a code
+        # deploy. continue-on-error: a closed quota must never fail the
+        # sync; the next night retries.
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 migrations apply ksadb-db --remote
       - run: pip install pandas requests
       - name: Incremental ENA refresh of v1 runs
         run: python -m sync.cli refresh-v1
