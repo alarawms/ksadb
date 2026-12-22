@@ -12,6 +12,11 @@ import requests
 
 from sync.d1_push import cf_base_url
 
+# Per-pass batch cap for pending-entity selects. 5000 keeps a nightly embed
+# pass polite to the CPU-bound embedder; a local full backfill raises
+# KSADB_EMBED_LIMIT (e.g. 100000) to cover the whole archive in one pass.
+_EMBED_LIMIT = int(os.getenv("KSADB_EMBED_LIMIT", "5000"))
+
 EMBED_MODEL = "@cf/baai/bge-small-en-v1.5"
 BATCH = 100  # texts per AI call
 
@@ -89,7 +94,7 @@ PENDING_STUDY_SQL = (
     "WHERE (e.accession IS NULL OR ec.accession IS NOT NULL) AND st.abstract IS NOT NULL "
     "AND EXISTS (SELECT 1 FROM ena_runs r "
     "JOIN samples s ON s.biosample_accession = r.biosample_accession "
-    "WHERE r.study_accession = st.accession AND s.country = 'SA') LIMIT 5000"
+    f"WHERE r.study_accession = st.accession AND s.country = 'SA') LIMIT {_EMBED_LIMIT}"
 )
 
 PENDING_SAMPLE_SQL = (
@@ -98,7 +103,7 @@ PENDING_SAMPLE_SQL = (
     "ec.content_hash AS stored_hash FROM samples s "
     "LEFT JOIN embedded_entities e ON e.type = 'sample' AND e.accession = s.biosample_accession "
     "LEFT JOIN embedded_content ec ON ec.type = 'sample' AND ec.accession = s.biosample_accession "
-    "WHERE (e.accession IS NULL OR ec.accession IS NOT NULL) AND s.country = 'SA' LIMIT 5000"
+    f"WHERE (e.accession IS NULL OR ec.accession IS NOT NULL) AND s.country = 'SA' LIMIT {_EMBED_LIMIT}"
 )
 
 PENDING_RUN_SQL = (
@@ -109,7 +114,7 @@ PENDING_RUN_SQL = (
     "JOIN samples s ON s.biosample_accession = r.biosample_accession "
     "LEFT JOIN embedded_entities e ON e.type = 'run' AND e.accession = r.run_accession "
     "LEFT JOIN embedded_content ec ON ec.type = 'run' AND ec.accession = r.run_accession "
-    "WHERE (e.accession IS NULL OR ec.accession IS NOT NULL) AND s.country = 'SA' LIMIT 5000"
+    f"WHERE (e.accession IS NULL OR ec.accession IS NOT NULL) AND s.country = 'SA' LIMIT {_EMBED_LIMIT}"
 )
 
 

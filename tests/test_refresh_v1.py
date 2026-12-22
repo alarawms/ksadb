@@ -271,3 +271,18 @@ def test_d1_creds_maps_real_env_names(monkeypatch):
     assert creds["account_id"] == "acct"
     assert creds["database_id"] == "db"
     assert creds["api_token"] == "tok"
+
+def test_bootstrap_lookback_env_override(monkeypatch):
+    """A local replica backfills the serving table in one refresh-v1 pass by
+    raising the bootstrap lookback (ms01 full run, 2026-12-21)."""
+    import importlib
+    import sync.cli as c
+
+    monkeypatch.setenv("KSADB_V1_BOOTSTRAP_LOOKBACK_DAYS", "9999")
+    importlib.reload(c)
+    try:
+        assert c.V1_BOOTSTRAP_LOOKBACK_DAYS == 9999
+    finally:
+        monkeypatch.delenv("KSADB_V1_BOOTSTRAP_LOOKBACK_DAYS")
+        importlib.reload(c)
+    assert c.V1_BOOTSTRAP_LOOKBACK_DAYS == 90

@@ -21,7 +21,9 @@ V1_REFRESH_WATERMARK_KEY = "v1_last_refresh"
 # First-run bootstrap window: the portal 500s on last_updated in `fields`
 # at full-slice size, so a missing watermark starts from a bounded lookback
 # instead of a full re-push; the weekly full pull covers anything older.
-V1_BOOTSTRAP_LOOKBACK_DAYS = 90
+# Operational override (KSADB_V1_BOOTSTRAP_LOOKBACK_DAYS) lets a local
+# replica backfill the serving table in one pass (e.g. 9999 = full archive).
+V1_BOOTSTRAP_LOOKBACK_DAYS = int(os.getenv("KSADB_V1_BOOTSTRAP_LOOKBACK_DAYS", "90"))
 
 # D1 credentials from the environment, shaped for _d1_query(**creds).
 _D1_CRED_ENV = {

@@ -368,3 +368,22 @@ def test_cmd_embed_mixes_changed_and_unchanged_in_one_type(monkeypatch, capsys):
     assert marked == [
         "INSERT OR IGNORE INTO embedded_entities (type, accession) "
         "VALUES ('study', 'PRJEB2')"]
+
+
+def test_embed_limit_env_override(monkeypatch):
+    """KSADB_EMBED_LIMIT raises the per-pass pending batch cap for full local
+    backfills; the default stays 5000 (nightly politeness)."""
+    import importlib
+    import sync.embed as e
+
+    assert "LIMIT 5000" in e.PENDING_RUN_SQL
+    monkeypatch.setenv("KSADB_EMBED_LIMIT", "100000")
+    importlib.reload(e)
+    try:
+        assert "LIMIT 100000" in e.PENDING_RUN_SQL
+        assert "LIMIT 100000" in e.PENDING_SAMPLE_SQL
+        assert "LIMIT 100000" in e.PENDING_STUDY_SQL
+    finally:
+        monkeypatch.delenv("KSADB_EMBED_LIMIT")
+        importlib.reload(e)
+    assert "LIMIT 5000" in e.PENDING_RUN_SQL
