@@ -36,7 +36,7 @@ def _get_page(http, query, offset, page_size):
                     "offset": offset,
                 },
                 headers={"Accept-Encoding": "gzip"},
-                timeout=120,
+                timeout=180,
             )
             r.raise_for_status()
             return r.json()
