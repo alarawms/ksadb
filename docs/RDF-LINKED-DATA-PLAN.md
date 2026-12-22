@@ -14,6 +14,32 @@ the current state of the data, and (d) **gap identification** (what is unlinked,
 unresolved, or missing → improvement areas). The public Cloudflare site stays
 static-first; the live store and KG tooling run on ms01 (tailnet, free).
 
+### REV 3 (2026-12-22, owner decision "B"): FHRS is the canonical source
+
+FHRS (`~/dev/fhrs`, `FHRS_COUNTRY_CODE=SA`) already implements and runs the
+ingestion tiers + creation workflow that KSADB lacks — first cycle 2026-12-21:
+**108,092 Saudi samples (Tier A 78,500 / B 2,075 / C 27,517)**, vs KSADB's
+hard-filtered 40,884. Therefore:
+
+- **Canonical source of the KG = FHRS's Postgres model** (source_events, samples
+  with tier/evidence/visibility/needs_geo_curation, CurationEvents, payload store),
+  NOT KSADB's star schema. KSADB's D1 becomes a public serving copy fed from
+  FHRS canonical records (or stays parallel until the cutover).
+- **Curation = FHRS policy/service** (N8: guard predicates reject violations
+  regardless of actor) + an **external LLM proposer** — Tier C's 27.5k-sample
+  queue is curated by an agent calling the **OpenAI-compatible API**
+  (local vLLM `qwen3.8-27b` at `http://localhost:11434/v1`, OpenAI SDK
+  `base_url` override; api key is a dummy for vLLM). The proposer submits
+  proposals via a new FHRS curation API; code disposes.
+- **Repo split**: FHRS repo gains `fhrs/curation` HTTP endpoints
+  (propose/resolve/queue), the proposer agent, and `fhrs/rdf/` export
+  (branch `feat/kg-bridge`, trunk-based per N7). KSADB repo's
+  `feat/rdf-linked-data` hosts the KG serving side: Fuseki loader, gap
+  reports, `/knowledge-graph` UI, public-plane summary JSON.
+- **Runtime**: FHRS stack (postgres + api + scheduler) on GB10 now (data +
+  vLLM local, free); ms01 deployment later for 24/7 harvest. Fuseki KG store
+  on ms01 (tailnet-only) as planned.
+
 ## 1. Architecture (two planes)
 
 **Public plane (Cloudflare free tier, unchanged from REV 1):** nightly RDF artifacts
@@ -159,24 +185,33 @@ Every run entity carries `sameAs`/`owl:sameAs`-style links out:
 KSADB becomes a hub node in the INSDC metadata cloud rather than an island — search
 engines and LOD browsers can traverse into it.
 
-## 9. Delivery increments (REV 2 order — local plane first)
+## 9. Delivery increments (REV 3 order — FHRS canonical first)
 
-1. `sync rdf` core: catalog + studies + samples + aggregates + vocab SKOS (static
-   artifacts, nightly) — no UI, no store; validates the graph model end to end.
-2. ms01 store: Fuseki container + TDB2 volume + nightly delta loader + weekly full
-   reload; SPARQL endpoint tailnet-only; smoke-test queries per entity type.
-3. Gap reports: the 8 SPARQL queries from §3 as runnable files + a nightly
-   `gaps-summary.json` (counts + work-queue items).
-4. `/knowledge-graph` page (ms01 dev instance): concept browser, neighbor
-   exploration, cytoscape.js graph view, gap dashboard.
-5. Public plane: R2 static artifacts + content-negotiated `/id/*` + summary JSON
-   published for the public dashboard/insights.
-6. UI integration: "Download RDF/TTL" on run/study pages; organism chips link to
-   `/id/taxon/…` (ties into UX plan P3).
-7. Validation in CI: rdflib/pyshacl shape tests (every generated graph parses;
-   taxonomy links resolve; license/provenance present).
-8. DEFERRED (owner call + cost): Zenodo DOI deposits, public/hosted SPARQL, LoD
-   Cloud participation.
+1. **FHRS curation API** (FHRS repo): POST `/api/v1/curation/propose`,
+   POST `/api/v1/curation/resolve`, GET `/api/v1/curation/queue` (tier-filtered,
+   paginated); guard checks unchanged (N8); actor_kind=LLM allowed; tests.
+2. **Tier C LLM proposer agent** (FHRS repo): OpenAI-compatible client
+   (base_url/api_key/model from env; vLLM defaults), reads the queue, verifies
+   institution/geo evidence per sample, emits proposals with rationale in
+   **dry-run mode first** (report-only), then batch-apply with a per-run cap;
+   every proposal passes through the code guards.
+3. **RDF export** (FHRS repo, `fhrs/rdf/`): samples/studies/events → Turtle
+   chunks; tier + inclusion evidence + curation history as ontology properties;
+   SKOS from `countries/sa/` aliases + institutions; aggregates from
+   `numbers.json`; PROV from source_events.
+4. **Fuseki KG store on ms01** + nightly loader (delta INSERT DATA / weekly full
+   reload) + smoke-test queries.
+5. **Gap reports** (KSADB repo): the §3 SPARQL reports + tier coverage (B/C queue
+   sizes, curation throughput) as `gaps-summary.json`.
+6. **`/knowledge-graph` UI** (KSADB repo, ms01 dev instance): concept browser,
+   neighbor exploration, cytoscape.js graph view, gap dashboard.
+7. **Public plane** (KSADB): summary JSON + static RDF artifacts in R2;
+   content-negotiated `/id/*`; dashboard consumes the published summary.
+8. **UI integration**: RDF download buttons, organism/taxon links, tier badges
+   on run/sample pages.
+9. **CI validation**: rdflib shape tests; FHRS coverage tests unchanged.
+10. **DEFERRED** (owner call + cost): ms01 FHRS deployment for 24/7 harvest,
+    Zenodo DOI deposits, public/hosted SPARQL, LoD Cloud participation.
 
 ## 10. What we deliberately do NOT do
 
