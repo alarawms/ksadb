@@ -203,9 +203,19 @@ def cmd_refresh_v1(args):
     out_dir = os.getenv("KSADB_D1_SQL_OUT")
     creds = None
     since = None
-    if not args.dry_run and not out_dir:
-        creds = _d1_creds()
-        since = _read_meta_watermark(V1_REFRESH_WATERMARK_KEY, creds)
+    if not args.dry_run:
+        # The watermark READ is ungated in SQL-out mode (read-only,
+        # fail-soft): a SQL-out replica still gets an incremental slice
+        # instead of re-pulling the full archive every night. The WRITE
+        # stays push-mode-only — in SQL-out mode the operator (or the
+        # nightly script) owns watermark persistence.
+        try:
+            read_creds = _d1_creds()
+            since = _read_meta_watermark(V1_REFRESH_WATERMARK_KEY, read_creds)
+            if not out_dir:
+                creds = read_creds
+        except (KeyError, OSError):
+            since = None
     if since is None:
         # First run: bootstrap the watermark with a bounded lookback
         # instead of pushing the whole slice — the portal 500s when
@@ -238,16 +248,22 @@ def cmd_pull_v2(args):
     # Curation rules (migration 0008) first: normalize/star reads below pick
     # them up via current_rules(). Falls back to code constants on any error.
     _load_curation_rules()
-    # Incremental (watermarked) sync only applies to the real push path —
-    # dry-run and SQL-file output always represent the full slice.
+    # Incremental slice: the watermark READ is ungated in SQL-out mode too
+    # (read-only, fail-soft) — a SQL-out replica gets an incremental slice
+    # instead of re-pulling the full star archive every night. The WRITE
+    # stays push-mode-only (the out_dir early-return below never reaches
+    # it); the operator/nightly script owns watermark persistence.
     out_dir = os.getenv("KSADB_D1_SQL_OUT")
     base_url = cf_base_url()
     since = None
-    if not args.dry_run and not out_dir:
-        since = _read_v2_watermark(account_id=os.environ["D1_ACCOUNT_ID"],
-                                   database_id=os.environ["D1_DATABASE_ID"],
-                                   api_token=os.environ["D1_API_TOKEN"],
-                                   base_url=base_url)
+    if not args.dry_run:
+        try:
+            since = _read_v2_watermark(account_id=os.environ["D1_ACCOUNT_ID"],
+                                       database_id=os.environ["D1_DATABASE_ID"],
+                                       api_token=os.environ["D1_API_TOKEN"],
+                                       base_url=base_url)
+        except KeyError:
+            since = None
         if since:
             print(f"incremental sync since {since}")
     rows = pull_portal_slice(args.country or None, since=since)

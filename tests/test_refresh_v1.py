@@ -184,15 +184,24 @@ def test_refresh_v1_dry_run_pushes_nothing(monkeypatch, capsys):
     assert "bootstrapping" in out
 
 
-def test_refresh_v1_sql_out_mode_skips_watermark(monkeypatch, tmp_path):
+def test_refresh_v1_sql_out_reads_but_never_writes_watermark(monkeypatch, tmp_path):
     calls = {}
     _wire(monkeypatch, calls, out_dir=str(tmp_path),
           slice_result=([{"run_accession": "ERR9"}], "2026-12-21T03:00:00Z"))
     cli.cmd_refresh_v1(_args())
-    assert "read_key" not in calls   # no watermark read without creds
-    assert "written" not in calls    # and no watermark write
+    assert "read_key" in calls       # SQL-out mode reads the watermark (incremental)
+    assert "written" not in calls    # but never writes it (push-mode only)
     assert calls.get("mode") == "refresh-ena"
-    assert calls["since"] == _lookback()  # even without creds: bounded slice
+    assert calls["since"] == _lookback()  # unset watermark: bounded slice
+
+
+def test_refresh_v1_sql_out_uses_stored_watermark(monkeypatch, tmp_path):
+    calls = {}
+    _wire(monkeypatch, calls, watermark="2026-12-20T00:00:00Z",
+          out_dir=str(tmp_path), slice_result=([], None))
+    cli.cmd_refresh_v1(_args())
+    assert calls["since"] == "2026-12-20T00:00:00Z"  # incremental slice in SQL-out
+    assert "written" not in calls                     # write still push-mode only
 
 
 def test_ena_records_retries_transient_failures(monkeypatch):
