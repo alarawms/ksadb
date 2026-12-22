@@ -1,10 +1,80 @@
-# KSADB Ontology & RDF / Linked-Data Plan — "best possible scenario"
+# KSADB Ontology & RDF / Linked-Data Plan — "best possible scenario" (REV 2)
 
 Goal: make every aggregated datum in KSADB FAIR — findable, accessible, interoperable,
-reusable — as RDF, **without leaving the Cloudflare free tier and without adding any
-server**. Branch target: `feat/rdf-linked-data`.
+reusable — as RDF, **with a local knowledge graph that can be queried, explored for
+concept linkage, and used to find gaps** — without adding cost now and without leaving
+the Cloudflare free tier for the public site. Branch target: `feat/rdf-linked-data`.
 
-## 1. Design principles
+## 0. Revision (2026-12-22, owner direction)
+
+Not all data is RDF-linked yet, and the owner wants more than static dumps:
+a **local RDF store** (extra hosting cost deferred to a later stage) that supports
+(a) concept-linkage discovery, (b) SPARQL querying, (c) a knowledge graph summarizing
+the current state of the data, and (d) **gap identification** (what is unlinked,
+unresolved, or missing → improvement areas). The public Cloudflare site stays
+static-first; the live store and KG tooling run on ms01 (tailnet, free).
+
+## 1. Architecture (two planes)
+
+**Public plane (Cloudflare free tier, unchanged from REV 1):** nightly RDF artifacts
+in R2, content-negotiated `/id/*` URIs, static vocab/SKOS files, citable Zenodo dumps
+(later stage).
+
+**Local plane (ms01, new):** a triple store + knowledge-graph tooling:
+- **Store**: Apache Jena Fuseki (image `stain/jena-fuseki`) with **TDB2** persistent
+  storage + built-in full-text search (Lucene). Chosen over Oxigraph/GraphDB for
+  homelab maturity, plain SPARQL-1.1, and zero license friction. Alternative if
+  resource-tight: single-binary Oxigraph.
+- **Network**: tailnet-only (`ksadb-kg` service, port 3030), no public exposure;
+  Traefik route `kg.alarawms.com` optional later for tailnet users.
+- **Load pipeline**: `sync rdf` writes Turtle chunks into a shared volume; nightly
+  job POSTs SPARQL UPDATE `INSERT DATA` deltas (study/run/sample/vocab/aggregate);
+  weekly full reload (`DELETE ALL` + chunked re-insert) to heal drift.
+- **KG surface**: a new `/knowledge-graph` page in the KSADB app (ms01 dev instance
+  first): SPARQL-driven concept browser, neighbor exploration, graph view
+  (cytoscape.js), and **gap reports** (below). Public site gets only the *published
+  summary* of the same graphs (static JSON → R2), so the public dashboard benefits
+  without exposing the store.
+
+## 2. Knowledge-graph content (what the store holds)
+
+- Full entity graph: studies, runs, samples, submitters, institutions, organisms,
+  countries/regions — with `ksadb:` + reused BioModel/Dcat/Taxonomy/GeoNames/ENVO/PROV
+  vocabulary (REV 1 §3 classes unchanged).
+- **Linkage edges that matter for discovery**: run→study→sample→organism→taxon,
+  run→platform/strategy, sample→geo, submitter→institution (curated), organism→
+  ENVO environment (metagenomes), pathogen↔study (curation), study→publication (when
+  present), sameAs cross-DB links (ENA/BioSample/NCBI Taxonomy).
+- **Aggregate summary graphs** (small, always-current): counts by country/organism/
+  platform/month; linkage-coverage stats; freshness watermarks.
+
+## 3. Gap analysis — the "identify gaps & improvement areas" deliverable
+
+Pre-built SPARQL gap reports (each = one query + a human-readable interpretation),
+run nightly against the store, rendered on /knowledge-graph/gaps and published as a
+static summary for the public site:
+
+1. **Taxonomy resolution rate** — runs whose organism string resolves to no curated/
+   NCBI taxon (string-vs-taxon coverage per organism class).
+2. **Institution mapping coverage** — submitters not mapped to any institution
+   (curation.py queue size, by volume).
+3. **Study completeness** — studies without publications, without BioSample links,
+   without ENVO environment (metagenomes), without geo resolution.
+4. **Temporal coverage gaps** — months/scopes with zero submissions; per-province
+   sparse-coverage map.
+5. **Pathogen linkage** — curated pathogen detections not tied to any study/run
+   (orphan curation hits).
+6. **Alias/ synonym health** — SKOS concepts with no alt labels or with colliding
+   preferred labels (curation quality).
+7. **Linkage density** — per entity type: edges/entity, sameAs coverage, dangling
+   references — the KG's own health score.
+8. **Data-volume anomalies** — runs with 0 reads / missing SIZE (the "—" rows from
+   the UI audit) quantified per study, as a fetch-quality signal.
+
+Each gap maps to a concrete improvement action (curate alias X, fetch BioSample Y,
+request province Z from submitter W) — the report is a work queue, not just a chart.
+
+## 4. Design principles
 
 1. **Reuse, don't invent.** Align with existing vocabularies so KSADB plugs into the
    INSDC/LOD cloud instead of sitting in a namespace of one:
@@ -26,7 +96,7 @@ server**. Branch target: `feat/rdf-linked-data`.
    dumps + document how to load them into any store; optional browser-side SPARQL over
    the JSON-LD dump for casual users.
 
-## 2. URI scheme
+## 5. URI scheme
 
 | Entity | URI | Resolution |
 |---|---|---|
@@ -40,7 +110,7 @@ server**. Branch target: `feat/rdf-linked-data`.
 | Aggregates | `/id/aggregates/{slice}` | summary graphs (by-country, by-organism, by-month…) |
 | Vocabulary | `/vocab/ksadb.ttl`, `/vocab/skos/*.ttl` | static files |
 
-## 3. Generation pipeline (nightly, inside the existing sync)
+## 6. Generation pipeline (nightly, inside the existing sync)
 
 New `sync rdf` subcommand reads the star schema + curation tables + aggregates and emits:
 
@@ -62,7 +132,7 @@ New `sync rdf` subcommand reads the star schema + curation tables + aggregates a
   `dct:modified`, `dct:accrualPeriodicity` (nightly), `dct:license` (CC BY 4.0 —
   ENA metadata is open), `dct:publisher` (SHAMS / KSA).
 
-## 4. Serving (Cloudflare free tier)
+## 7. Serving — public plane (Cloudflare free tier)
 
 - **Static**: nightly artifacts → R2 (`ksadb-rdf` prefix) → Pages Functions route
   `/rdf/*` and `/vocab/*` with correct MIME (`text/turtle`, `application/ld+json`)
@@ -80,7 +150,7 @@ New `sync rdf` subcommand reads the star schema + curation tables + aggregates a
   GraphDB locally; or `rosdal`/`sparqljs` in-browser over the JSON-LD dump). If the
   project outgrows the free tier, a hosted endpoint becomes a Phase-2 decision.
 
-## 5. Cross-database linking (the actual LOD payoff)
+## 8. Cross-database linking (the actual LOD payoff)
 
 Every run entity carries `sameAs`/`owl:sameAs`-style links out:
 - ENA: `https://www.ebi.ac.uk/ena/browser/view/{run}`
@@ -89,20 +159,29 @@ Every run entity carries `sameAs`/`owl:sameAs`-style links out:
 KSADB becomes a hub node in the INSDC metadata cloud rather than an island — search
 engines and LOD browsers can traverse into it.
 
-## 6. Delivery increments
+## 9. Delivery increments (REV 2 order — local plane first)
 
-1. `sync rdf` core: catalog + studies + aggregates + vocab (static, nightly) — no UI.
-2. On-demand entity endpoints + content negotiation on `/id/*`.
-3. Delta/weekly run dumps + R2 write-through caching.
-4. Zenodo deposit automation + dump index page (`/rdf`).
-5. UI integration: "Download RDF/TTL" buttons on run/study pages; `/id/taxon` links
-   from organism chips (ties into P3 work items).
-6. Validation: `pyshacl`/`rdflib` shape tests in CI (every generated graph parses;
+1. `sync rdf` core: catalog + studies + samples + aggregates + vocab SKOS (static
+   artifacts, nightly) — no UI, no store; validates the graph model end to end.
+2. ms01 store: Fuseki container + TDB2 volume + nightly delta loader + weekly full
+   reload; SPARQL endpoint tailnet-only; smoke-test queries per entity type.
+3. Gap reports: the 8 SPARQL queries from §3 as runnable files + a nightly
+   `gaps-summary.json` (counts + work-queue items).
+4. `/knowledge-graph` page (ms01 dev instance): concept browser, neighbor
+   exploration, cytoscape.js graph view, gap dashboard.
+5. Public plane: R2 static artifacts + content-negotiated `/id/*` + summary JSON
+   published for the public dashboard/insights.
+6. UI integration: "Download RDF/TTL" on run/study pages; organism chips link to
+   `/id/taxon/…` (ties into UX plan P3).
+7. Validation in CI: rdflib/pyshacl shape tests (every generated graph parses;
    taxonomy links resolve; license/provenance present).
+8. DEFERRED (owner call + cost): Zenodo DOI deposits, public/hosted SPARQL, LoD
+   Cloud participation.
 
-## 7. What we deliberately do NOT do
+## 10. What we deliberately do NOT do
 
-- No hosted triple store / SPARQL endpoint on the free tier (server cost, quota risk).
+- No PUBLIC hosted SPARQL endpoint for now — the store lives on ms01 (tailnet) and
+  public hosting is a later-stage decision with cost.
 - No per-run on-demand generation without caching (D1 read amplification).
-- No RDF for raw sequence data — metadata only (we store no reads; that's the archive's
-  design principle).
+- No RDF for raw sequence data — metadata only (we store no reads; that's the
+  archive's design principle).
