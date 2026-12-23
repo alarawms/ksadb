@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
 import { CollectionBar } from "@/components/CollectionBar";
+import { Pagination } from "@/components/Pagination";
 import { RunTableV2 } from "@/components/RunTableV2";
 import { V2Filters } from "@/components/V2Filters";
 import type { V2FacetsResponse, V2SearchResponse } from "@/lib/api";
@@ -21,6 +22,8 @@ const EMPTY_FACETS: V2FacetsResponse = {
   countries: [], platforms: [], strategies: [], submitters: [], organisms: [],
 };
 
+type Sort = "date_asc" | "date_desc";
+
 export default function SearchPage() {
   return (
     <Suspense fallback={<p>Loading…</p>}>
@@ -34,7 +37,7 @@ function SearchInner() {
   const [filters, setFilters] = useState<Record<string, string>>(() => {
     const init = { ...DEFAULT_FILTERS };
     sp.forEach((v, k) => {
-      if (k !== "page") {
+      if (k !== "page" && k !== "sort") {
         if (v) init[k] = v;
         else delete init[k]; // explicit empty param clears the Saudi default
       }
@@ -42,6 +45,10 @@ function SearchInner() {
     return init;
   });
   const [page, setPage] = useState(() => Math.max(1, Number(sp.get("page")) || 1));
+  const [sort, setSort] = useState<Sort>(() =>
+    sp.get("sort") === "date_asc" ? "date_asc" : "date_desc"
+  );
+  const [pageSize, setPageSize] = useState(50);
   const [collection, setCollection] = useState<CollectionItem[]>(loadCollection);
 
   const facets = useQuery<V2FacetsResponse>("/v2/search/facets");
@@ -49,6 +56,8 @@ function SearchInner() {
   const debounced = useDebounced(filters, 300);
   const qs = new URLSearchParams(debounced);
   qs.set("page", String(page));
+  qs.set("page_size", String(pageSize));
+  qs.set("sort", sort);
   const { data, error } = useQuery<V2SearchResponse>(`/v2/search?${qs.toString()}`);
 
   const inCollection = new Set(collection.map((c) => c.accession));
@@ -63,8 +72,10 @@ function SearchInner() {
     setPage(1);
     setFilters(next);
   };
-
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
+  const onDateSort = (dir: "asc" | "desc") => {
+    setSort(dir === "asc" ? "date_asc" : "date_desc");
+    setPage(1);
+  };
 
   return (
     <div className="space-y-4 pb-14">
@@ -90,21 +101,20 @@ function SearchInner() {
       {error && <p className="text-danger">{error}</p>}
       <div className="card overflow-x-auto p-0">
         {data ? (
-          <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle} />
+          <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle}
+            dateSort={sort === "date_asc" ? "asc" : "desc"} onDateSort={onDateSort} />
         ) : (
           <p className="p-4">Loading…</p>
         )}
       </div>
 
-      <div className="flex items-center gap-2 text-sm">
-        <button className="btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-          Previous
-        </button>
-        <button className="btn" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
-          Next
-        </button>
-        <span className="px-2 text-[var(--text-dim)]">Page {page} of {totalPages}</span>
-      </div>
+      <Pagination
+        page={page}
+        pageSize={pageSize}
+        total={data?.total ?? 0}
+        onPage={setPage}
+        onPageSize={(s) => { setPageSize(s); setPage(1); }}
+      />
 
       <CollectionBar items={collection} />
     </div>

@@ -133,3 +133,50 @@ describe("GET /api/v2/search deep-paging cap", () => {
     expect(body.error).toBe("page_limit");
   });
 });
+
+describe("GET /api/v2/search sort parameter", () => {
+  function spyEnv(path: string) {
+    const prepared: string[] = [];
+    const ctx = {
+      request: new Request(path),
+      env: {
+        DB: {
+          prepare: (sql: string) => {
+            prepared.push(sql);
+            // Both seams: the live COUNT path calls .first(), the listing
+            // path calls .all() (a missing .first() would throw inside the
+            // producer and cachedJson would degrade to the baked fallback).
+            return {
+              bind: () => ({
+                first: async () => ({ c: 1 }),
+                all: async () => ({ results: [ROW] }),
+              }),
+            };
+          },
+        },
+      },
+    } as never;
+    return { prepared, ctx };
+  }
+
+  it("defaults to submitted_date DESC", async () => {
+    const { prepared, ctx } = spyEnv("http://x/api/v2/search?page=1&uniq=sort1");
+    await searchGet(ctx);
+    expect(prepared.some((s) => s.includes("ORDER BY r.submitted_date DESC"))).toBe(true);
+  });
+
+  it("honours date_asc", async () => {
+    const { prepared, ctx } = spyEnv("http://x/api/v2/search?page=1&sort=date_asc&uniq=sort2");
+    await searchGet(ctx);
+    expect(prepared.some((s) => s.includes("ORDER BY r.submitted_date ASC"))).toBe(true);
+  });
+
+  it("ignores unknown sort values and never interpolates them into SQL", async () => {
+    const { prepared, ctx } = spyEnv(
+      "http://x/api/v2/search?page=1&sort=organism--&uniq=sort3"
+    );
+    await searchGet(ctx);
+    expect(prepared.some((s) => s.includes("ORDER BY r.submitted_date DESC"))).toBe(true);
+    expect(prepared.every((s) => !s.includes("organism--"))).toBe(true);
+  });
+});

@@ -1,15 +1,40 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo, useState } from "react";
 
 import type { CollectionItem } from "@/lib/collection";
 import type { V2Run } from "@/lib/api";
 import { formatGb, parseFastqBytes } from "@/lib/format";
 
+export type SortDir = "asc" | "desc";
+
+// Client-side sortable columns: sorting happens within the current page only.
+// Server-side sorting is restricted to submitted_date (index-backed); any
+// other column would force a full sort-scan per cache miss over the joined
+// population — unacceptable on the D1 free tier.
+type ClientSortCol =
+  | "run" | "study" | "organism" | "submitter" | "platform" | "strategy" | "reads" | "size";
+
+const CLIENT_LABELS: Record<ClientSortCol, string> = {
+  run: "Run", study: "Study", organism: "Organism", submitter: "Submitter",
+  platform: "Platform", strategy: "Strategy", reads: "Reads", size: "Size",
+};
+
+const MISSING_TITLE = "Not reported by the submitter";
+
 interface Props {
   runs: V2Run[];
   inCollection: Set<string>;
   onToggle: (item: CollectionItem) => void;
+  /** Server-side date-sort state; only meaningful when onDateSort is set. */
+  dateSort?: SortDir;
+  /**
+   * Clicking Date refetches with the new server sort. Omitted on pages that
+   * render a fixed query (study/run/samples/project): Date is not sortable
+   * there, and the other columns sort the current page client-side.
+   */
+  onDateSort?: (dir: SortDir) => void;
 }
 
 export function toCollectionItem(r: V2Run): CollectionItem {
@@ -26,70 +51,154 @@ export function toCollectionItem(r: V2Run): CollectionItem {
   };
 }
 
-export function RunTableV2({ runs, inCollection, onToggle }: Props) {
+function cmpStrings(a: string | null | undefined, b: string | null | undefined): number {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1; // nulls last
+  if (b == null) return -1;
+  return a.localeCompare(b);
+}
+
+function SortHead({
+  label, active, dir, onClick, right,
+}: {
+  label: string;
+  active: boolean;
+  dir?: SortDir;
+  onClick: () => void;
+  right?: boolean;
+}) {
   return (
-    <table className="table-zebra w-full text-left text-sm">
-      <thead style={{ background: "var(--surface-2)", borderColor: "var(--border)" }} className="border-b">
-        <tr>
-          <th className="th w-6" aria-label="In collection" />
-          <th className="th">Run</th>
-          <th className="th">Study</th>
-          <th className="th">Organism</th>
-          <th className="th">Submitter</th>
-          <th className="th">Platform</th>
-          <th className="th">Strategy</th>
-          <th className="th">Date</th>
-          <th className="th text-right">Reads</th>
-          <th className="th text-right">Size</th>
-        </tr>
-      </thead>
-      <tbody>
-        {runs.map((r) => {
-          const item = toCollectionItem(r);
-          return (
-            <tr key={r.run_accession} className="border-b hover:bg-[var(--surface-2)]"
-              style={{ borderColor: "var(--border)" }}>
-              <td className="p-2">
-                <input type="checkbox" aria-label={`Add ${r.run_accession} to collection`}
-                  checked={inCollection.has(r.run_accession)}
-                  onChange={() => onToggle(item)} />
-              </td>
-              <td className="p-2 font-mono">
-                <Link className="link" href={`/run?id=${r.run_accession}`}>
-                  {r.run_accession}
-                </Link>
-              </td>
-              <td className="p-2 font-mono">
-                <Link className="link" href={`/study?id=${r.study_accession}`}>
-                  {r.study_accession}
-                </Link>
-              </td>
-              <td className="p-2">{r.organism ?? "—"}</td>
-              <td className="p-2">
-                {r.submitter ? (
-                  <Link className="link" href={`/institution?name=${encodeURIComponent(r.submitter)}`}>
-                    {r.submitter}
-                  </Link>
-                ) : "—"}
-              </td>
-              <td className="p-2">{r.platform ?? "—"}</td>
-              <td className="p-2">{r.library_strategy ?? "—"}</td>
-              <td className="p-2 whitespace-nowrap">{r.submitted_date?.slice(0, 10) ?? "—"}</td>
-              <td className="p-2 text-right tabular-nums">
-                {r.spots != null ? r.spots.toLocaleString() : "—"}
-              </td>
-              <td className="p-2 text-right tabular-nums">{formatGb(parseFastqBytes(r.fastq_bytes))}</td>
-            </tr>
-          );
-        })}
-        {runs.length === 0 && (
+    <th className={`th${right ? " text-right" : ""}`}>
+      <button
+        type="button"
+        onClick={onClick}
+        title={active ? `Sorted ${dir} — click to reverse` : `Sort by ${label} (this page)`}
+        className="hover:underline"
+      >
+        {label}{" "}
+        <span className={active ? "" : "opacity-30"}>
+          {active ? (dir === "asc" ? "▲" : "▼") : "↕"}
+        </span>
+      </button>
+    </th>
+  );
+}
+
+export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", onDateSort }: Props) {
+  const [clientSort, setClientSort] = useState<{ col: ClientSortCol; dir: SortDir } | null>(null);
+
+  const sorted = useMemo(() => {
+    if (!clientSort) return runs;
+    const { col, dir } = clientSort;
+    const sign = dir === "asc" ? 1 : -1;
+    return [...runs].sort((x, y) => {
+      let c = 0;
+      switch (col) {
+        case "run": c = cmpStrings(x.run_accession, y.run_accession); break;
+        case "study": c = cmpStrings(x.study_accession, y.study_accession); break;
+        case "organism": c = cmpStrings(x.organism, y.organism); break;
+        case "submitter": c = cmpStrings(x.submitter, y.submitter); break;
+        case "platform": c = cmpStrings(x.platform, y.platform); break;
+        case "strategy": c = cmpStrings(x.library_strategy, y.library_strategy); break;
+        case "reads": c = (x.spots ?? -1) - (y.spots ?? -1); break;
+        case "size": c = parseFastqBytes(x.fastq_bytes) - parseFastqBytes(y.fastq_bytes); break;
+      }
+      return c * sign;
+    });
+  }, [runs, clientSort]);
+
+  const clickClient = (col: ClientSortCol) =>
+    setClientSort((prev) =>
+      prev && prev.col === col
+        ? { col, dir: prev.dir === "asc" ? "desc" : "asc" }
+        : { col, dir: "asc" },
+    );
+
+  const missing = <span title={MISSING_TITLE}>—</span>;
+
+  return (
+    <div>
+      {clientSort && (
+        <p className="border-b px-3 py-1 text-xs text-[var(--text-dim)]"
+          style={{ borderColor: "var(--border)" }}>
+          Sorted by {CLIENT_LABELS[clientSort.col]} — this page only. The server
+          orders by submitted date; use filters to compare across pages.
+        </p>
+      )}
+      <table className="table-zebra w-full text-left text-sm">
+        <thead style={{ background: "var(--surface-2)", borderColor: "var(--border)" }} className="border-b">
           <tr>
-            <td colSpan={10} className="p-6 text-center text-[var(--text-dim)]">
-              No runs to display.
-            </td>
+            <th className="th w-6" aria-label="In collection" />
+            <SortHead label="Run" active={clientSort?.col === "run"} dir={clientSort?.dir} onClick={() => clickClient("run")} />
+            <SortHead label="Study" active={clientSort?.col === "study"} dir={clientSort?.dir} onClick={() => clickClient("study")} />
+            <SortHead label="Organism" active={clientSort?.col === "organism"} dir={clientSort?.dir} onClick={() => clickClient("organism")} />
+            <SortHead label="Submitter" active={clientSort?.col === "submitter"} dir={clientSort?.dir} onClick={() => clickClient("submitter")} />
+            <SortHead label="Platform" active={clientSort?.col === "platform"} dir={clientSort?.dir} onClick={() => clickClient("platform")} />
+            <SortHead label="Strategy" active={clientSort?.col === "strategy"} dir={clientSort?.dir} onClick={() => clickClient("strategy")} />
+            {onDateSort ? (
+              <SortHead label="Date" active dir={dateSort} onClick={() => onDateSort(dateSort === "asc" ? "desc" : "asc")} />
+            ) : (
+              <th className="th">Date</th>
+            )}
+            <SortHead label="Reads" right active={clientSort?.col === "reads"} dir={clientSort?.dir} onClick={() => clickClient("reads")} />
+            <SortHead label="Size" right active={clientSort?.col === "size"} dir={clientSort?.dir} onClick={() => clickClient("size")} />
           </tr>
-        )}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {sorted.map((r) => {
+            const item = toCollectionItem(r);
+            return (
+              <tr key={r.run_accession} className="border-b hover:bg-[var(--surface-2)]"
+                style={{ borderColor: "var(--border)" }}>
+                <td className="p-2">
+                  <input type="checkbox" aria-label={`Add ${r.run_accession} to collection`}
+                    checked={inCollection.has(r.run_accession)}
+                    onChange={() => onToggle(item)} />
+                </td>
+                <td className="p-2 font-mono">
+                  <Link className="link" href={`/run?id=${r.run_accession}`}>
+                    {r.run_accession}
+                  </Link>
+                </td>
+                <td className="p-2 font-mono">
+                  <Link className="link" href={`/study?id=${r.study_accession}`}>
+                    {r.study_accession}
+                  </Link>
+                </td>
+                <td className="p-2">{r.organism ?? missing}</td>
+                <td className="p-2">
+                  {r.submitter ? (
+                    <Link className="link" href={`/institution?name=${encodeURIComponent(r.submitter)}`}>
+                      {r.submitter}
+                    </Link>
+                  ) : missing}
+                </td>
+                <td className="p-2">{r.platform ?? missing}</td>
+                <td className="p-2">{r.library_strategy ?? missing}</td>
+                <td className="p-2 whitespace-nowrap">{r.submitted_date ? r.submitted_date.slice(0, 10) : missing}</td>
+                <td className="p-2 text-right tabular-nums">
+                  {r.spots == null ? missing
+                    : r.spots === 0 ? (
+                      <span className="text-[var(--text-dim)]" title="Submitter reported zero spots">0</span>
+                    ) : r.spots.toLocaleString()}
+                </td>
+                <td className="p-2 text-right tabular-nums">
+                  {parseFastqBytes(r.fastq_bytes) > 0
+                    ? formatGb(parseFastqBytes(r.fastq_bytes))
+                    : <span title={MISSING_TITLE}>—</span>}
+                </td>
+              </tr>
+            );
+          })}
+          {sorted.length === 0 && (
+            <tr>
+              <td colSpan={10} className="p-6 text-center text-[var(--text-dim)]">
+                No runs to display.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 
 import { CollectionBar } from "@/components/CollectionBar";
+import { Pagination } from "@/components/Pagination";
 import { RunTableV2 } from "@/components/RunTableV2";
 import { V2Filters } from "@/components/V2Filters";
 import type { V2FacetsResponse, V2SearchResponse } from "@/lib/api";
@@ -20,6 +21,8 @@ const EMPTY_FACETS: V2FacetsResponse = {
   countries: [], platforms: [], strategies: [], submitters: [], organisms: [],
 };
 
+type Sort = "date_asc" | "date_desc";
+
 async function postJson(path: string, body: unknown): Promise<Record<string, unknown>> {
   const res = await fetch(path, {
     method: "POST",
@@ -32,6 +35,8 @@ async function postJson(path: string, body: unknown): Promise<Record<string, unk
 export default function ExplorePage() {
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<Sort>("date_desc");
+  const [pageSize, setPageSize] = useState(50);
   const [collection, setCollection] = useState<CollectionItem[]>(loadCollection);
   const [semantic, setSemantic] = useState("");
   const [matches, setMatches] = useState<SemanticMatch[]>([]);
@@ -50,8 +55,10 @@ export default function ExplorePage() {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(debounced)) if (v) p.set(k, v);
     p.set("page", String(page));
+    p.set("page_size", String(pageSize));
+    p.set("sort", sort);
     return p.toString();
-  }, [debounced, page]);
+  }, [debounced, page, pageSize, sort]);
   const { data, error } = useQuery<V2SearchResponse>(`/v2/search?${qs}`);
 
   const onToggle = useCallback((item: CollectionItem) => {
@@ -65,6 +72,11 @@ export default function ExplorePage() {
     () => new Set(collection.map((c) => c.accession)),
     [collection],
   );
+
+  const onDateSort = useCallback((dir: "asc" | "desc") => {
+    setSort(dir === "asc" ? "date_asc" : "date_desc");
+    setPage(1);
+  }, []);
 
   const runSemantic = async (e: FormEvent) => {
     e.preventDefault();
@@ -97,8 +109,6 @@ export default function ExplorePage() {
     }
   };
 
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
-
   return (
     <div className="space-y-4 pb-14">
       <div className="flex items-center justify-between gap-4">
@@ -124,21 +134,20 @@ export default function ExplorePage() {
       {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
       <div className="card overflow-x-auto p-0">
         {data ? (
-          <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle} />
+          <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle}
+            dateSort={sort === "date_asc" ? "asc" : "desc"} onDateSort={onDateSort} />
         ) : (
           <p className="p-4">Loading…</p>
         )}
       </div>
 
-      <div className="flex items-center gap-2 text-sm">
-        <button className="btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-          Previous
-        </button>
-        <button className="btn" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
-          Next
-        </button>
-        <span className="px-2 text-[var(--text-dim)]">Page {page} of {totalPages}</span>
-      </div>
+      <Pagination
+        page={page}
+        pageSize={pageSize}
+        total={data?.total ?? 0}
+        onPage={setPage}
+        onPageSize={(s) => { setPageSize(s); setPage(1); }}
+      />
 
       {matches.length > 0 && (
         <div className="card space-y-2 p-4">
