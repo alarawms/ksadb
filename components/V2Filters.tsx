@@ -6,11 +6,17 @@ interface Props {
   value: Record<string, string>;
   onChange: (next: Record<string, string>) => void;
   facets: V2FacetsResponse;
+  /**
+   * Show the structured TEXT field. Off by default: the unified primary
+   * search (audit item ⑥) owns free-text intent, and the field moves behind
+   * the page's Advanced toggle.
+   */
+  advanced?: boolean;
 }
 
 const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]";
 
-export function V2Filters({ value, onChange, facets }: Props) {
+export function V2Filters({ value, onChange, facets, advanced = false }: Props) {
   const set = (key: string, v: string) => onChange({ ...value, [key]: v });
 
   const select = (
@@ -40,7 +46,7 @@ export function V2Filters({ value, onChange, facets }: Props) {
 
   return (
     <div className="card space-y-3 p-4">
-      {text("q", "Text", "Accession, organism, submitter, study title")}
+      {advanced && text("q", "Text", "Accession, organism, submitter, study title")}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {select("country", "Country", facets.countries ?? [])}
         {text("region", "Region", "e.g. Riyadh")}

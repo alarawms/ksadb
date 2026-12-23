@@ -1,17 +1,19 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 
 import { CollectionBar } from "@/components/CollectionBar";
 import { Pagination } from "@/components/Pagination";
 import { RunPreviewDrawer } from "@/components/RunPreviewDrawer";
 import { RunTableV2 } from "@/components/RunTableV2";
+import { SemanticMatches } from "@/components/SemanticMatches";
 import { V2Filters } from "@/components/V2Filters";
 import type { V2FacetsResponse, V2Run, V2SearchResponse } from "@/lib/api";
 import {
   loadCollection, saveCollection, toggleItem, type CollectionItem,
 } from "@/lib/collection";
+import type { SemanticMatch } from "@/lib/semanticMatch";
 import { useDebounced } from "@/lib/useDebounced";
 import { useQuery } from "@/lib/useQuery";
 
@@ -24,6 +26,15 @@ const EMPTY_FACETS: V2FacetsResponse = {
 };
 
 type Sort = "date_asc" | "date_desc";
+
+async function postJson(path: string, body: unknown): Promise<Record<string, unknown>> {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return res.json();
+}
 
 export default function SearchPage() {
   return (
@@ -53,6 +64,15 @@ function SearchInner() {
   const [pageSize, setPageSize] = useState(50);
   const [collection, setCollection] = useState<CollectionItem[]>(loadCollection);
   const [preview, setPreview] = useState<V2Run | null>(null);
+
+  // The single primary search path (audit ⑥): one input for accessions,
+  // organism names AND plain-language questions. The top-bar search feeds
+  // this page via ?q=; the structured TEXT field moved behind Advanced.
+  const [primary, setPrimary] = useState(() => sp.get("q") ?? "");
+  const [nlMatches, setNlMatches] = useState<SemanticMatch[] | null>(null);
+  const [nlError, setNlError] = useState<string | null>(null);
+  const [nlLoading, setNlLoading] = useState(false);
+  const [advanced, setAdvanced] = useState(() => Boolean(sp.get("q")));
 
   // One-shot ?preview=ACC deep link: open the drawer for a run once its
   // page of results has loaded (the row must be on the current page).
@@ -94,6 +114,55 @@ function SearchInner() {
     setPage(1);
   };
 
+  const submitPrimary = async (e: FormEvent) => {
+    e.preventDefault();
+    const text = primary.trim();
+    setPage(1);
+    if (!text) {
+      setFilters({ ...DEFAULT_FILTERS });
+      setNlMatches(null);
+      setNlError(null);
+      return;
+    }
+    setNlLoading(true);
+    setNlError(null);
+    try {
+      // Parse into structured filters; the extractor needs the Cloudflare AI
+      // binding (production). Off-stack it answers {} and we fall back to the
+      // raw-text `q` filter — phrase LIKE still matches organism names/titles.
+      const parsed = await postJson("/api/v2/parse-query", { query: text });
+      const extracted = (parsed?.filters as Record<string, string> | undefined) ?? {};
+      const next: Record<string, string> = { ...DEFAULT_FILTERS };
+      for (const [k, v] of Object.entries(filters)) {
+        if (k !== "q" && v) next[k] = v; // carry structured facet selections
+      }
+      Object.assign(next, extracted);
+      if (Object.keys(extracted).length === 0) next.q = text;
+      setFilters(next);
+
+      // 3+ words: also run the semantic pass (embeddings work off-stack).
+      const looksNL = text.split(/\s+/).length >= 3;
+      if (looksNL) {
+        const similar = await postJson("/api/v2/semantic", { query: text });
+        if (similar?.error) {
+          setNlError(
+            typeof similar.message === "string" ? similar.message : "Semantic search failed",
+          );
+          setNlMatches(null);
+        } else {
+          setNlMatches((similar?.matches as SemanticMatch[] | undefined) ?? []);
+        }
+      } else {
+        setNlMatches(null);
+      }
+    } catch (err) {
+      setNlError(String(err));
+      setNlMatches(null);
+    } finally {
+      setNlLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-4 pb-14">
       <div className="flex items-center justify-between gap-4">
@@ -106,10 +175,38 @@ function SearchInner() {
         </a>
       </div>
 
+      <form className="card flex items-center gap-2 p-4" onSubmit={submitPrimary}>
+        <input
+          className="input w-full"
+          value={primary}
+          onChange={(e) => setPrimary(e.target.value)}
+          placeholder="Search accessions, organisms, submitters… or ask in plain language — e.g. Saudi camel WGS from 2022"
+          aria-label="Search"
+        />
+        <button className="btn shrink-0" type="submit" disabled={nlLoading}>
+          {nlLoading ? "Searching…" : "Search"}
+        </button>
+      </form>
+      <p className="text-xs text-[var(--text-dim)]">
+        Accessions and organism names search directly. Plain-language questions
+        are parsed into filters and matched semantically.
+      </p>
+
+      <div>
+        <button
+          type="button"
+          onClick={() => setAdvanced((a) => !a)}
+          aria-expanded={advanced}
+          className="text-xs text-[var(--text-dim)] hover:underline"
+        >
+          {advanced ? "▾ Hide advanced filters" : "▸ Advanced filters"}
+        </button>
+      </div>
       <V2Filters
         value={filters}
         onChange={change}
         facets={facets.data ?? EMPTY_FACETS}
+        advanced={advanced}
       />
 
       <p className="text-sm text-[var(--text-dim)]">
@@ -126,6 +223,7 @@ function SearchInner() {
         </button>
       </p>
       {error && <p className="text-danger">{error}</p>}
+      {nlError && <p className="text-danger">{nlError}</p>}
       <div className="card overflow-x-auto p-0">
         {data ? (
           <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle}
@@ -143,6 +241,8 @@ function SearchInner() {
         onPage={setPage}
         onPageSize={(s) => { setPageSize(s); setPage(1); }}
       />
+
+      <SemanticMatches matches={nlMatches ?? []} />
 
       <RunPreviewDrawer
         run={preview}
