@@ -64,7 +64,7 @@ export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props
 
   return (
     <aside
-      className="fixed right-0 top-0 z-40 flex h-full w-[420px] max-w-[92vw] flex-col border-l shadow-2xl"
+      className="fixed right-0 top-0 z-50 flex h-full w-[420px] max-w-[92vw] flex-col border-l shadow-2xl"
       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
       aria-label={`Preview of ${run.run_accession}`}
     >
