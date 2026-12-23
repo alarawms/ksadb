@@ -12,7 +12,7 @@ export function OrganismText({ value }: { value: string | null | undefined }) {
   const inner = isBinomial(value) ? <em>{value}</em> : value;
   return (
     <Link href={`/search?organism=${encodeURIComponent(value)}`}
-      className="hover:underline" title={`Show runs of ${value}`}>
+      className="link" title={`Show runs of ${value}`}>
       {inner}
     </Link>
   );
