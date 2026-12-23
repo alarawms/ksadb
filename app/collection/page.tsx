@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import {
-  collectionBytes, loadCollection, saveCollection, type CollectionItem,
+  collectionBytes, loadCollection, loadNamedCollections, saveCollection,
+  saveNamedCollections, type CollectionItem, type NamedCollections,
 } from "@/lib/collection";
 import {
   toAccessionsTxt, toCsv, toCurlScript, toManifest, toSamplesheet, toSraToolsScript,
@@ -27,6 +28,9 @@ export default function CollectionPage() {
   const [items, setItems] = useState<CollectionItem[]>(loadCollection);
   const [exportKind, setExportKind] = useState<ExportKind>("curl");
   const [groupBy, setGroupBy] = useState<GroupBy>("type");
+  const [named, setNamed] = useState<NamedCollections>(loadNamedCollections);
+  const [saveName, setSaveName] = useState("");
+  const [importError, setImportError] = useState<string | null>(null);
 
   // Replicate heuristic (audit item 9): same study + same organism appearing
   // more than once in the collection is worth a second look before export —
@@ -109,6 +113,65 @@ export default function CollectionPage() {
     });
   };
 
+  const namedNames = Object.keys(named).sort();
+
+  const saveNamed = () => {
+    const name = saveName.trim();
+    if (!name || items.length === 0) return;
+    const next = { ...named, [name]: items };
+    saveNamedCollections(next);
+    setNamed(next);
+    setSaveName("");
+  };
+
+  const loadNamed = (name: string) => {
+    const saved = named[name];
+    if (!saved) return;
+    if (!window.confirm(`Replace the current collection with "${name}" (${saved.length} items)?`)) return;
+    setItems(saved);
+    saveCollection(saved);
+  };
+
+  const deleteNamed = (name: string) => {
+    const next = { ...named };
+    delete next[name];
+    saveNamedCollections(next);
+    setNamed(next);
+  };
+
+  // JSON import: accepts a bare array or the manifest shape ({created,
+  // items}); every field is coerced, items without an accession are dropped.
+  const importJson = async (file: File) => {
+    setImportError(null);
+    try {
+      const parsed = JSON.parse(await file.text());
+      const arr = Array.isArray(parsed) ? parsed : parsed?.items;
+      if (!Array.isArray(arr)) {
+        throw new Error("file is not a collection (expected an array or {items: […]})");
+      }
+      const clean: CollectionItem[] = arr
+        .filter((i) => i && typeof i.accession === "string" && i.accession)
+        .map((i) => ({
+          accession: i.accession,
+          type: "run",
+          fastq_ftp: typeof i.fastq_ftp === "string" ? i.fastq_ftp : null,
+          fastq_md5: typeof i.fastq_md5 === "string" ? i.fastq_md5 : null,
+          fastq_bytes: Number(i.fastq_bytes) || 0,
+          organism: typeof i.organism === "string" ? i.organism : null,
+          country: typeof i.country === "string" ? i.country : null,
+          study_accession: typeof i.study_accession === "string" ? i.study_accession : null,
+          study_title: typeof i.study_title === "string" ? i.study_title : null,
+          note: typeof i.note === "string" && i.note ? i.note : undefined,
+        }));
+      if (!clean.length) throw new Error("no valid items with accessions in the file");
+      if (!window.confirm(`Import ${clean.length} items — this REPLACES the current collection. Continue?`)) return;
+      setItems(clean);
+      saveCollection(clean);
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
   const clearAll = () => {
     if (!window.confirm(`Remove all ${items.length} items from the collection?`)) return;
     setItems(() => {
@@ -129,6 +192,51 @@ export default function CollectionPage() {
     URL.revokeObjectURL(url);
   };
 
+  const namedCard = (
+    <div className="card space-y-3 p-4">
+      <h2 className="font-semibold">Named collections</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <input className="input w-64" placeholder="Name this collection…" value={saveName}
+          aria-label="Name for the current collection"
+          onChange={(e) => setSaveName(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") saveNamed(); }} />
+        <button className="btn" onClick={saveNamed}
+          disabled={!saveName.trim() || items.length === 0}>
+          Save current
+        </button>
+        <label className="btn cursor-pointer">
+          Import JSON
+          <input type="file" accept=".json,application/json" className="sr-only"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void importJson(f);
+              e.target.value = "";
+            }} />
+        </label>
+      </div>
+      {importError && (
+        <p className="text-xs" style={{ color: "var(--danger)" }}>{importError}</p>
+      )}
+      {namedNames.length === 0 ? (
+        <p className="text-xs text-[var(--text-dim)]">
+          No saved collections yet — save the current selection to reuse or share it later.
+        </p>
+      ) : (
+        <ul className="space-y-1">
+          {namedNames.map((name) => (
+            <li key={name} className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="font-medium">{name}</span>
+              <span className="text-[var(--text-dim)]">{named[name].length} items</span>
+              <button className="btn ml-auto px-2 py-1" onClick={() => loadNamed(name)}>Load</button>
+              <button className="btn px-2 py-1" onClick={() => deleteNamed(name)}
+                aria-label={`Delete saved collection ${name}`}>Delete</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+
   if (items.length === 0) {
     return (
       <div className="space-y-4">
@@ -147,6 +255,7 @@ export default function CollectionPage() {
             <Link className="btn" href="/explore">Ask in plain language</Link>
           </div>
         </div>
+        {namedCard}
       </div>
     );
   }
@@ -186,6 +295,8 @@ export default function CollectionPage() {
             style={{ background: "var(--surface-2)" }}>{preview || "(empty)"}</pre>
         </details>
       </div>
+
+      {namedCard}
 
       <div className="flex items-center gap-2 text-sm">
         <span className="text-[var(--text-dim)]">Group by:</span>

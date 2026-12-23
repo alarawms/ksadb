@@ -64,3 +64,20 @@ export function useCollectionCount(): number {
   }, []);
   return count;
 }
+
+/**
+ * Named collections (audit item 9): saved selections under user-chosen names,
+ * stored alongside the live collection in localStorage. Load replaces the
+ * live selection; the JSON manifest exporter/importer moves them between
+ * browsers.
+ */
+export type NamedCollections = Record<string, CollectionItem[]>;
+const NAMED_KEY = "ksadb-named-collections-v1";
+
+export function loadNamedCollections(): NamedCollections {
+  if (typeof window === "undefined") return {};
+  try { return JSON.parse(window.localStorage.getItem(NAMED_KEY) ?? "{}"); } catch { return {}; }
+}
+export function saveNamedCollections(named: NamedCollections): void {
+  window.localStorage.setItem(NAMED_KEY, JSON.stringify(named));
+}
