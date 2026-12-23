@@ -76,7 +76,7 @@ function SortHead({
         className="hover:underline"
       >
         {label}{" "}
-        <span className={active ? "" : "opacity-30"}>
+        <span className={active ? "" : "opacity-60"}>
           {active ? (dir === "asc" ? "▲" : "▼") : "↕"}
         </span>
       </button>
@@ -182,7 +182,7 @@ export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", on
                       <span className="text-[var(--text-dim)]" title="Submitter reported zero spots">0</span>
                     ) : r.spots.toLocaleString()}
                 </td>
-                <td className="p-2 text-right tabular-nums">
+                <td className="p-2 text-right tabular-nums whitespace-nowrap">
                   {parseFastqBytes(r.fastq_bytes) > 0
                     ? formatGb(parseFastqBytes(r.fastq_bytes))
                     : <span title={MISSING_TITLE}>—</span>}
