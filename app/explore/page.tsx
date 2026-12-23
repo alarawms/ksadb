@@ -5,9 +5,10 @@ import { useCallback, useMemo, useState, type FormEvent } from "react";
 
 import { CollectionBar } from "@/components/CollectionBar";
 import { Pagination } from "@/components/Pagination";
+import { RunPreviewDrawer } from "@/components/RunPreviewDrawer";
 import { RunTableV2 } from "@/components/RunTableV2";
 import { V2Filters } from "@/components/V2Filters";
-import type { V2FacetsResponse, V2SearchResponse } from "@/lib/api";
+import type { V2FacetsResponse, V2Run, V2SearchResponse } from "@/lib/api";
 import {
   loadCollection, saveCollection, toggleItem, type CollectionItem,
 } from "@/lib/collection";
@@ -37,7 +38,9 @@ export default function ExplorePage() {
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState<Sort>("date_desc");
   const [pageSize, setPageSize] = useState(50);
+  const [groupBy, setGroupBy] = useState(false);
   const [collection, setCollection] = useState<CollectionItem[]>(loadCollection);
+  const [preview, setPreview] = useState<V2Run | null>(null);
   const [semantic, setSemantic] = useState("");
   const [matches, setMatches] = useState<SemanticMatch[]>([]);
   const [semanticError, setSemanticError] = useState<string | null>(null);
@@ -130,12 +133,23 @@ export default function ExplorePage() {
 
       <p className="text-sm text-[var(--text-dim)]">
         {data ? `${data.total.toLocaleString()} runs` : "…"}
+        {" · "}
+        <button
+          type="button"
+          onClick={() => setGroupBy((g) => !g)}
+          aria-pressed={groupBy}
+          className={groupBy ? "link" : "hover:underline"}
+          title="Collapse runs into per-study summary rows (current page)"
+        >
+          {groupBy ? "Ungroup by study" : "Group by study"}
+        </button>
       </p>
       {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
       <div className="card overflow-x-auto p-0">
         {data ? (
           <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle}
-            dateSort={sort === "date_asc" ? "asc" : "desc"} onDateSort={onDateSort} />
+            dateSort={sort === "date_asc" ? "asc" : "desc"} onDateSort={onDateSort}
+            onPreview={setPreview} groupByStudy={groupBy} />
         ) : (
           <p className="p-4">Loading…</p>
         )}
@@ -165,6 +179,13 @@ export default function ExplorePage() {
           ))}
         </div>
       )}
+
+      <RunPreviewDrawer
+        run={preview}
+        inCollection={preview ? inCollection.has(preview.run_accession) : false}
+        onClose={() => setPreview(null)}
+        onToggle={onToggle}
+      />
 
       <CollectionBar items={collection} />
     </div>

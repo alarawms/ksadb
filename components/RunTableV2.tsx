@@ -35,6 +35,10 @@ interface Props {
    * there, and the other columns sort the current page client-side.
    */
   onDateSort?: (dir: SortDir) => void;
+  /** Clicking a row (outside links/checkboxes) opens the preview drawer. */
+  onPreview?: (run: V2Run) => void;
+  /** Collapse runs into per-study summary rows with expand (current page). */
+  groupByStudy?: boolean;
 }
 
 export function toCollectionItem(r: V2Run): CollectionItem {
@@ -84,8 +88,11 @@ function SortHead({
   );
 }
 
-export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", onDateSort }: Props) {
+export function RunTableV2({
+  runs, inCollection, onToggle, dateSort = "desc", onDateSort, onPreview, groupByStudy,
+}: Props) {
   const [clientSort, setClientSort] = useState<{ col: ClientSortCol; dir: SortDir } | null>(null);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const sorted = useMemo(() => {
     if (!clientSort) return runs;
@@ -107,6 +114,21 @@ export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", on
     });
   }, [runs, clientSort]);
 
+  // Study grouping over the current page: first-appearance order of studies
+  // in the (possibly client-sorted) rows. The badge counts are page-local by
+  // construction — the study link shows the full corpus.
+  const groups = useMemo(() => {
+    if (!groupByStudy) return null;
+    const order: string[] = [];
+    const byStudy = new Map<string, V2Run[]>();
+    for (const r of sorted) {
+      const k = r.study_accession;
+      if (!byStudy.has(k)) { byStudy.set(k, []); order.push(k); }
+      byStudy.get(k)!.push(r);
+    }
+    return order.map((k) => ({ study: k, runs: byStudy.get(k)! }));
+  }, [sorted, groupByStudy]);
+
   const clickClient = (col: ClientSortCol) =>
     setClientSort((prev) =>
       prev && prev.col === col
@@ -114,7 +136,70 @@ export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", on
         : { col, dir: "asc" },
     );
 
+  const toggleExpand = (k: string) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      return next;
+    });
+
   const missing = <span title={MISSING_TITLE}>—</span>;
+
+  const renderRow = (r: V2Run, inGroup = false) => {
+    const item = toCollectionItem(r);
+    return (
+      <tr
+        key={r.run_accession}
+        className={`border-b hover:bg-[var(--surface-2)]${onPreview ? " cursor-pointer" : ""}`}
+        style={{ borderColor: "var(--border)" }}
+        onClick={onPreview ? (e) => {
+          const t = e.target as HTMLElement;
+          if (t.closest("a") || t.closest("input")) return; // links & checkbox keep their behavior
+          onPreview(r);
+        } : undefined}
+        title={onPreview ? "Click to preview" : undefined}
+      >
+        <td className={`p-2${inGroup ? " pl-8" : ""}`}>
+          <input type="checkbox" aria-label={`Add ${r.run_accession} to collection`}
+            checked={inCollection.has(r.run_accession)}
+            onChange={() => onToggle(item)} />
+        </td>
+        <td className={`p-2 font-mono${inGroup ? " pl-3" : ""}`}>
+          <Link className="link" href={`/run?id=${r.run_accession}`}>
+            {r.run_accession}
+          </Link>
+        </td>
+        <td className="p-2 font-mono">
+          <Link className="link" href={`/study?id=${r.study_accession}`}>
+            {r.study_accession}
+          </Link>
+        </td>
+        <td className="p-2">{r.organism ?? missing}</td>
+        <td className="p-2">
+          {r.submitter ? (
+            <Link className="link" href={`/institution?name=${encodeURIComponent(r.submitter)}`}>
+              {r.submitter}
+            </Link>
+          ) : missing}
+        </td>
+        <td className="p-2">{r.platform ?? missing}</td>
+        <td className="p-2">{r.library_strategy ?? missing}</td>
+        <td className="p-2 whitespace-nowrap">{r.submitted_date ? r.submitted_date.slice(0, 10) : missing}</td>
+        <td className="p-2 text-right tabular-nums">
+          {r.spots == null ? missing
+            : r.spots === 0 ? (
+              <span className="text-[var(--text-dim)]" title="Submitter reported zero spots">0</span>
+            ) : r.spots.toLocaleString()}
+        </td>
+        <td className="p-2 text-right tabular-nums whitespace-nowrap">
+          {parseFastqBytes(r.fastq_bytes) > 0
+            ? formatGb(parseFastqBytes(r.fastq_bytes))
+            : <span title={MISSING_TITLE}>—</span>}
+        </td>
+      </tr>
+    );
+  };
 
   return (
     <div>
@@ -123,6 +208,12 @@ export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", on
           style={{ borderColor: "var(--border)" }}>
           Sorted by {CLIENT_LABELS[clientSort.col]} — this page only. The server
           orders by submitted date; use filters to compare across pages.
+        </p>
+      )}
+      {groupByStudy && (
+        <p className="border-b px-3 py-1 text-xs text-[var(--text-dim)]"
+          style={{ borderColor: "var(--border)" }}>
+          Grouped by study — counts are this page only; open a study for its full run list.
         </p>
       )}
       <table className="table-zebra w-full text-left text-sm">
@@ -145,51 +236,38 @@ export function RunTableV2({ runs, inCollection, onToggle, dateSort = "desc", on
           </tr>
         </thead>
         <tbody>
-          {sorted.map((r) => {
-            const item = toCollectionItem(r);
-            return (
-              <tr key={r.run_accession} className="border-b hover:bg-[var(--surface-2)]"
-                style={{ borderColor: "var(--border)" }}>
-                <td className="p-2">
-                  <input type="checkbox" aria-label={`Add ${r.run_accession} to collection`}
-                    checked={inCollection.has(r.run_accession)}
-                    onChange={() => onToggle(item)} />
-                </td>
-                <td className="p-2 font-mono">
-                  <Link className="link" href={`/run?id=${r.run_accession}`}>
-                    {r.run_accession}
-                  </Link>
-                </td>
-                <td className="p-2 font-mono">
-                  <Link className="link" href={`/study?id=${r.study_accession}`}>
-                    {r.study_accession}
-                  </Link>
-                </td>
-                <td className="p-2">{r.organism ?? missing}</td>
-                <td className="p-2">
-                  {r.submitter ? (
-                    <Link className="link" href={`/institution?name=${encodeURIComponent(r.submitter)}`}>
-                      {r.submitter}
-                    </Link>
-                  ) : missing}
-                </td>
-                <td className="p-2">{r.platform ?? missing}</td>
-                <td className="p-2">{r.library_strategy ?? missing}</td>
-                <td className="p-2 whitespace-nowrap">{r.submitted_date ? r.submitted_date.slice(0, 10) : missing}</td>
-                <td className="p-2 text-right tabular-nums">
-                  {r.spots == null ? missing
-                    : r.spots === 0 ? (
-                      <span className="text-[var(--text-dim)]" title="Submitter reported zero spots">0</span>
-                    ) : r.spots.toLocaleString()}
-                </td>
-                <td className="p-2 text-right tabular-nums whitespace-nowrap">
-                  {parseFastqBytes(r.fastq_bytes) > 0
-                    ? formatGb(parseFastqBytes(r.fastq_bytes))
-                    : <span title={MISSING_TITLE}>—</span>}
-                </td>
-              </tr>
-            );
-          })}
+          {groups
+            ? groups.flatMap((g) => [
+                <tr key={g.study} className="border-b"
+                  style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
+                  <td colSpan={10} className="p-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(g.study)}
+                        aria-expanded={expanded.has(g.study)}
+                        aria-label={`${expanded.has(g.study) ? "Collapse" : "Expand"} ${g.study}`}
+                        className="hover:underline"
+                        title={expanded.has(g.study) ? "Collapse runs" : "Expand runs"}
+                      >
+                        {expanded.has(g.study) ? "▾" : "▸"}
+                      </button>
+                      <Link className="link font-mono shrink-0" href={`/study?id=${g.study}`}>
+                        {g.study}
+                      </Link>
+                      <span className="truncate text-[var(--text-dim)]">
+                        {g.runs[0].organism ?? "—"}
+                        {g.runs[0].submitter ? ` · ${g.runs[0].submitter}` : ""}
+                      </span>
+                      <span className="ml-auto shrink-0 badge">
+                        {g.runs.length} run{g.runs.length === 1 ? "" : "s"} on this page
+                      </span>
+                    </div>
+                  </td>
+                </tr>,
+                ...(expanded.has(g.study) ? g.runs.map((r) => renderRow(r, true)) : []),
+              ])
+            : sorted.map((r) => renderRow(r))}
           {sorted.length === 0 && (
             <tr>
               <td colSpan={10} className="p-6 text-center text-[var(--text-dim)]">
