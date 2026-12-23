@@ -3,6 +3,8 @@
 import Link from "next/link";
 
 import { V2TopBarChart, V2TrendChart } from "@/components/Charts";
+import { OnboardingTips } from "@/components/OnboardingTips";
+import { StartHerePacks } from "@/components/StartHerePacks";
 import { StatCard } from "@/components/StatCard";
 import type { V2MonthPoint, V2StatsSummary, V2TopRow } from "@/lib/api";
 import { useQuery } from "@/lib/useQuery";
@@ -57,6 +59,8 @@ export default function DashboardPage() {
         </form>
       </div>
 
+      <OnboardingTips />
+
       <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         <StatCard label="Runs" value={s ? s.runs.toLocaleString() : "…"} />
         <StatCard label="Studies" value={s ? s.studies.toLocaleString() : "…"} />
@@ -78,6 +82,8 @@ export default function DashboardPage() {
           </Link>
         ))}
       </div>
+
+      <StartHerePacks />
 
       <div className="card">
         <V2TrendChart data={months.data ?? []} />
