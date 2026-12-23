@@ -1,6 +1,7 @@
 "use client";
 
 import type { V2FacetsResponse } from "@/lib/api";
+import { friendlyPlatform, friendlyStrategy } from "@/lib/labels";
 
 interface Props {
   value: Record<string, string>;
@@ -23,6 +24,9 @@ export function V2Filters({ value, onChange, facets, advanced = false }: Props) 
     key: string,
     label: string,
     options: { name: string; runs: number }[],
+    /** Optional label transform — raw codes (platform/strategy) get friendly
+     *  display names; the submitted value stays the raw code. */
+    display: (name: string) => string = (n) => n,
   ) => (
     <label className="block">
       <span className={labelCls}>{label}</span>
@@ -30,7 +34,7 @@ export function V2Filters({ value, onChange, facets, advanced = false }: Props) 
         onChange={(e) => set(key, e.target.value)}>
         <option value="">Any</option>
         {options.map((o) => (
-          <option key={o.name} value={o.name}>{o.name} ({o.runs.toLocaleString()})</option>
+          <option key={o.name} value={o.name}>{display(o.name)} ({o.runs.toLocaleString()})</option>
         ))}
       </select>
     </label>
@@ -50,8 +54,8 @@ export function V2Filters({ value, onChange, facets, advanced = false }: Props) 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {select("country", "Country", facets.countries ?? [])}
         {text("region", "Region", "e.g. Riyadh")}
-        {select("platform", "Platform", facets.platforms ?? [])}
-        {select("strategy", "Strategy", facets.strategies ?? [])}
+        {select("platform", "Platform", facets.platforms ?? [], friendlyPlatform)}
+        {select("strategy", "Strategy", facets.strategies ?? [], friendlyStrategy)}
         {select("submitter", "Submitter", facets.submitters ?? [])}
         <label className="block">
           <span className={labelCls}>Organism</span>

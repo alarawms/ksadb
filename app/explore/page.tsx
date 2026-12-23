@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 
 import { CollectionBar } from "@/components/CollectionBar";
+import { DensityToggle } from "@/components/DensityToggle";
 import { Pagination } from "@/components/Pagination";
 import { RunPreviewDrawer } from "@/components/RunPreviewDrawer";
 import { RunTableV2 } from "@/components/RunTableV2";
@@ -130,21 +131,24 @@ export default function ExplorePage() {
       <V2Filters value={filters} onChange={change}
         facets={facets.data ?? EMPTY_FACETS} advanced />
 
-      <p className="text-sm text-[var(--text-dim)]">
-        {data ? `${data.total.toLocaleString()} runs` : "…"}
-        {" · "}
-        <button
-          type="button"
-          onClick={() => setGroupBy((g) => !g)}
-          aria-pressed={groupBy}
-          className={groupBy ? "link" : "hover:underline"}
-          title="Collapse runs into per-study summary rows (current page)"
-        >
-          {groupBy ? "Ungroup by study" : "Group by study"}
-        </button>
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm text-[var(--text-dim)]">
+          {data ? `${data.total.toLocaleString()} runs` : "…"}
+          {" · "}
+          <button
+            type="button"
+            onClick={() => setGroupBy((g) => !g)}
+            aria-pressed={groupBy}
+            className={groupBy ? "link" : "hover:underline"}
+            title="Collapse runs into per-study summary rows (current page)"
+          >
+            {groupBy ? "Ungroup by study" : "Group by study"}
+          </button>
+        </p>
+        <DensityToggle />
+      </div>
       {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
-      <div className="card overflow-x-auto p-0">
+      <div className="card max-h-[75vh] overflow-auto p-0">
         {data ? (
           <RunTableV2 runs={data.items} inCollection={inCollection} onToggle={onToggle}
             dateSort={sort === "date_asc" ? "asc" : "desc"} onDateSort={onDateSort}

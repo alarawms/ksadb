@@ -5,7 +5,13 @@ import { useMemo, useState } from "react";
 
 import type { CollectionItem } from "@/lib/collection";
 import type { V2Run } from "@/lib/api";
+import { useDensity } from "@/lib/density";
 import { formatGb, parseFastqBytes } from "@/lib/format";
+import {
+  MISSING_TITLE, friendlyPlatform, friendlyStrategy, platformColor, strategyColor,
+} from "@/lib/labels";
+import { CodeChip } from "./CodeChip";
+import { OrganismText } from "./OrganismText";
 
 export type SortDir = "asc" | "desc";
 
@@ -20,8 +26,6 @@ const CLIENT_LABELS: Record<ClientSortCol, string> = {
   run: "Run", study: "Study", organism: "Organism", submitter: "Submitter",
   platform: "Platform", strategy: "Strategy", reads: "Reads", size: "Size",
 };
-
-const MISSING_TITLE = "Not reported by the submitter";
 
 interface Props {
   runs: V2Run[];
@@ -95,6 +99,7 @@ export function RunTableV2({
 }: Props) {
   const [clientSort, setClientSort] = useState<{ col: ClientSortCol; dir: SortDir } | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [density] = useDensity();
 
   const sorted = useMemo(() => {
     if (!clientSort) return runs;
@@ -178,7 +183,7 @@ export function RunTableV2({
             {r.study_accession}
           </Link>
         </td>
-        <td className="p-2">{r.organism ?? missing}</td>
+        <td className="p-2"><OrganismText value={r.organism} /></td>
         <td className="p-2">
           {r.submitter ? (
             <Link className="link" href={`/institution?name=${encodeURIComponent(r.submitter)}`}>
@@ -186,8 +191,16 @@ export function RunTableV2({
             </Link>
           ) : missing}
         </td>
-        <td className="p-2">{r.platform ?? missing}</td>
-        <td className="p-2">{r.library_strategy ?? missing}</td>
+        <td className="p-2">
+          {r.platform
+            ? <CodeChip label={friendlyPlatform(r.platform)} color={platformColor(r.platform)} />
+            : missing}
+        </td>
+        <td className="p-2">
+          {r.library_strategy
+            ? <CodeChip label={friendlyStrategy(r.library_strategy)} color={strategyColor(r.library_strategy)} />
+            : missing}
+        </td>
         <td className="p-2 whitespace-nowrap">{r.submitted_date ? r.submitted_date.slice(0, 10) : missing}</td>
         <td className="p-2 text-right tabular-nums">
           {r.spots == null ? missing
@@ -220,7 +233,7 @@ export function RunTableV2({
   };
 
   return (
-    <div>
+    <div className={density === "compact" ? "dense-table" : ""}>
       {clientSort && (
         <p className="border-b px-3 py-1 text-xs text-[var(--text-dim)]"
           style={{ borderColor: "var(--border)" }}>
@@ -235,7 +248,7 @@ export function RunTableV2({
         </p>
       )}
       <table className="table-zebra w-full text-left text-sm">
-        <thead style={{ background: "var(--surface-2)", borderColor: "var(--border)" }} className="border-b">
+        <thead style={{ background: "var(--surface-2)", borderColor: "var(--border)" }} className="border-b sticky-headers">
           <tr>
             <th className="th w-6" aria-label="In collection" />
             <SortHead label="Run" active={clientSort?.col === "run"} dir={clientSort?.dir} onClick={() => clickClient("run")} />

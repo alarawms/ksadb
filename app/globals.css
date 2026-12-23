@@ -102,4 +102,18 @@ body {
   .table-zebra tbody tr:nth-child(even) {
     background: color-mix(in srgb, var(--text) 4%, transparent);
   }
+  /* Compact density (audit item 13): tighter rows without per-cell classes. */
+  .dense-table td,
+  .dense-table th {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+  /* Sticky column headers (audit item 13): the results card is the scroll
+     container (max-h + overflow-auto), so th sticks to its scrollport. */
+  .sticky-headers th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface-2);
+  }
 }

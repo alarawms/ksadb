@@ -9,6 +9,9 @@ import { formatGb, parseFastqBytes } from "@/lib/format";
 import {
   matchHref, semanticBadge, semanticTitle, type SemanticMatch,
 } from "@/lib/semanticMatch";
+import { CodeChip } from "./CodeChip";
+import { friendlyPlatform, friendlyStrategy, platformColor, strategyColor } from "@/lib/labels";
+import { OrganismText } from "./OrganismText";
 import { toCollectionItem } from "./RunTableV2";
 
 interface Props {
@@ -90,7 +93,7 @@ export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props
             <dt className="text-[var(--text-dim)]">Sample</dt>
             <dd className="font-mono">{run.biosample_accession ?? dash}</dd>
             <dt className="text-[var(--text-dim)]">Organism</dt>
-            <dd>{run.organism ?? dash}</dd>
+            <dd><OrganismText value={run.organism} /></dd>
             <dt className="text-[var(--text-dim)]">Host</dt>
             <dd>{run.host ?? dash}</dd>
             <dt className="text-[var(--text-dim)]">Submitter</dt>
@@ -103,11 +106,17 @@ export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props
             </dd>
             <dt className="text-[var(--text-dim)]">Platform</dt>
             <dd>
-              {run.platform ?? dash}
+              {run.platform
+                ? <CodeChip label={friendlyPlatform(run.platform)} color={platformColor(run.platform)} />
+                : dash}
               {run.instrument_model ? <span className="text-[var(--text-dim)]"> · {run.instrument_model}</span> : null}
             </dd>
             <dt className="text-[var(--text-dim)]">Strategy</dt>
-            <dd>{run.library_strategy ?? dash}</dd>
+            <dd>
+              {run.library_strategy
+                ? <CodeChip label={friendlyStrategy(run.library_strategy)} color={strategyColor(run.library_strategy)} />
+                : dash}
+            </dd>
             <dt className="text-[var(--text-dim)]">Region</dt>
             <dd>{run.region ?? dash}</dd>
             <dt className="text-[var(--text-dim)]">Submitted</dt>
