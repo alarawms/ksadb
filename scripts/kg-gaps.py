@@ -103,14 +103,18 @@ def main() -> int:
 
     # G3 — institution mapping coverage (plan §3.2)
     try:
+        # case-insensitive label matching — mirrors the ingest matcher's
+        # semantics; strict label matching over-flagged case variants
         unmapped = int(scalar(sparql(args.endpoint,
             "SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample ; "
-            'fhrs:centerName ?c FILTER NOT EXISTS { ?l skos:prefLabel ?c } '
-            "FILTER NOT EXISTS { ?l2 skos:altLabel ?c } }"), "n"))
+            "fhrs:centerName ?c BIND(LCASE(STR(?c)) AS ?cl) "
+            "FILTER NOT EXISTS { ?l skos:prefLabel ?ll FILTER(LCASE(STR(?ll)) = ?cl) } "
+            "FILTER NOT EXISTS { ?l2 skos:altLabel ?ll2 FILTER(LCASE(STR(?ll2)) = ?cl) } }"), "n"))
         top = rows(sparql(args.endpoint,
             "SELECT ?center (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample ; "
-            'fhrs:centerName ?center FILTER NOT EXISTS { ?l skos:prefLabel ?center } '
-            "FILTER NOT EXISTS { ?l2 skos:altLabel ?center } } "
+            "fhrs:centerName ?center BIND(LCASE(STR(?center)) AS ?cl) "
+            "FILTER NOT EXISTS { ?l skos:prefLabel ?ll FILTER(LCASE(STR(?ll)) = ?cl) } "
+            "FILTER NOT EXISTS { ?l2 skos:altLabel ?ll2 FILTER(LCASE(STR(?ll2)) = ?cl) } } "
             "GROUP BY ?center ORDER BY DESC(?n) LIMIT 20"))
         add("g3_institution_mapping", "Institution mapping coverage",
             f"{unmapped} samples have a centerName not in the SKOS vocabulary"
