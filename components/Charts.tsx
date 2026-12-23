@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart,
+  Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 
@@ -25,7 +25,8 @@ export function TrendChart({ data }: { data: TimeseriesPoint[] }) {
         <XAxis dataKey="year" stroke="var(--border)" tick={TICK} />
         <YAxis stroke="var(--border)" tick={TICK} />
         <Tooltip contentStyle={TOOLTIP_STYLE} />
-        <Line type="monotone" dataKey="runs" stroke="var(--accent)" name="Runs" />
+        <Line type="monotone" dataKey="runs" stroke="var(--accent)" name="Runs"
+          isAnimationActive={false} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -41,7 +42,7 @@ export function TopBarChart({ data, title }: { data: TopRow[]; title: string }) 
           <XAxis type="number" stroke="var(--border)" tick={TICK} />
           <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11, fill: "var(--text-dim)" }} />
           <Tooltip contentStyle={TOOLTIP_STYLE} />
-          <Bar dataKey="runs" fill="var(--accent)" name="Runs" />
+          <Bar dataKey="runs" fill="var(--accent)" name="Runs" isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -50,19 +51,27 @@ export function TopBarChart({ data, title }: { data: TopRow[]; title: string }) 
 
 export function V2TrendChart({ data }: { data: V2MonthPoint[] }) {
   return (
-    <ResponsiveContainer width="100%" height={300}>
-      <LineChart data={data}>
-        <CartesianGrid {...GRID} />
-        <XAxis dataKey="month" stroke="var(--border)" tick={TICK} />
-        <YAxis yAxisId="left" stroke="var(--border)" tick={TICK} />
-        <YAxis yAxisId="right" orientation="right" stroke="var(--border)" tick={TICK}
-          tickFormatter={(v: number) => `${(v / 1e9).toFixed(0)}G`} />
-        <Tooltip contentStyle={TOOLTIP_STYLE} />
-        <Line yAxisId="left" type="monotone" dataKey="runs" stroke="var(--accent)" name="Runs" />
-        <Line yAxisId="right" type="monotone" dataKey="bytes" stroke="var(--danger)"
-          name="Bytes" dot={false} />
-      </LineChart>
-    </ResponsiveContainer>
+    <div>
+      <h3 className="mb-1 font-semibold">Monthly submissions</h3>
+      <p className="mb-2 text-xs text-[var(--text-dim)]">
+        Runs per month (left axis) vs data volume, GB (right axis).
+      </p>
+      <ResponsiveContainer width="100%" height={300}>
+        <LineChart data={data}>
+          <CartesianGrid {...GRID} />
+          <XAxis dataKey="month" stroke="var(--border)" tick={TICK} />
+          <YAxis yAxisId="left" stroke="var(--border)" tick={TICK} />
+          <YAxis yAxisId="right" orientation="right" stroke="var(--border)" tick={TICK}
+            tickFormatter={(v: number) => `${(v / 1e9).toFixed(0)}G`} />
+          <Tooltip contentStyle={TOOLTIP_STYLE} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Line yAxisId="left" type="monotone" dataKey="runs" stroke="var(--accent)"
+            name="Runs (left)" isAnimationActive={false} />
+          <Line yAxisId="right" type="monotone" dataKey="bytes" stroke="var(--danger)"
+            name="Bytes (right)" dot={false} isAnimationActive={false} />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
@@ -77,7 +86,7 @@ export function V2TopBarChart({ data, title, limit = 20 }: { data: V2TopRow[]; t
           <YAxis type="category" dataKey="name" width={150}
             tick={{ fontSize: 11, fill: "var(--text-dim)" }} />
           <Tooltip contentStyle={TOOLTIP_STYLE} />
-          <Bar dataKey="runs" fill="var(--accent)" name="Runs" />
+          <Bar dataKey="runs" fill="var(--accent)" name="Runs" isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -92,7 +101,8 @@ export function V2PieChart({ data, title }: { data: V2TopRow[]; title: string })
       <h3 className="mb-2 font-semibold">{title}</h3>
       <ResponsiveContainer width="100%" height={300}>
         <PieChart>
-          <Pie data={data} dataKey="runs" nameKey="name" outerRadius={110} stroke="var(--surface)">
+          <Pie data={data} dataKey="runs" nameKey="name" outerRadius={110}
+            stroke="var(--surface)" isAnimationActive={false}>
             {data.map((row, i) => (
               <Cell key={row.name} fill={PIE_COLORS[i % PIE_COLORS.length]} />
             ))}

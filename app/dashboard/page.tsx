@@ -74,6 +74,7 @@ export default function DashboardPage() {
           <Link key={t.href} href={t.href} className="card block hover:border-[var(--accent)]">
             <h3 className="font-semibold" style={{ color: "var(--accent)" }}>{t.title}</h3>
             <p className="mt-1 text-sm text-[var(--text-dim)]">{t.blurb}</p>
+            <span className="btn mt-3 inline-block px-2 py-1 text-xs">Open →</span>
           </Link>
         ))}
       </div>

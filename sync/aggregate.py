@@ -22,6 +22,39 @@ AGGREGATES = {
     "by-strategy": "SELECT r.library_strategy AS name, COUNT(*) AS runs FROM ena_runs r JOIN samples s ON s.biosample_accession = r.biosample_accession WHERE s.country = 'SA' AND r.library_strategy IS NOT NULL GROUP BY r.library_strategy ORDER BY runs DESC",
 }
 
+def _merge_submitter_rows(rows):
+    """Merge center_name alias variants (audit item 12: duplicate KAUST
+    entries in Top submitters).
+
+    ENA center_name values sometimes carry a ";ALIAS" suffix — the same
+    institution appears as "King Abdullah University of Science and
+    Technology" and "King Abdullah University of Science and
+    Technology;KAUST". Rows whose bare names match (case-insensitive) are
+    the same submitter: sum runs/studies, keep the bare name. NULL names
+    are dropped — they carry no leaderboard meaning. Studies are summed
+    across variants; a study belongs to exactly one center_name, so the
+    sum is the distinct count in practice.
+    """
+    merged: dict[str, dict] = {}
+    for row in rows:
+        raw = row.get("name")
+        if not raw:
+            continue
+        bare = str(raw).split(";")[0].strip()
+        if not bare:
+            continue
+        key = bare.casefold()
+        runs = int(row.get("runs") or 0)
+        studies = int(row.get("studies") or 0)
+        if key in merged:
+            merged[key]["runs"] += runs
+            merged[key]["studies"] += studies
+        else:
+            merged[key] = {"name": bare, "runs": runs, "studies": studies}
+    out = sorted(merged.values(), key=lambda r: -r["runs"])
+    return out[:100]
+
+
 def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
                    base_url=DEFAULT_BASE_URL, batch=None):
     out = []
@@ -35,6 +68,8 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
         if not result.get("success"):
             raise RuntimeError(f"aggregate {name} failed: {body.get('errors')}")
         rows = result.get("results", [])
+        if name == "by-submitter":
+            rows = _merge_submitter_rows(rows)
         path = Path(out_dir) / f"{name}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         if name in ("summary", "v1-summary"):

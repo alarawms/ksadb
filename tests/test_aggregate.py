@@ -27,3 +27,26 @@ def test_all_aggregates_are_saudi_scoped():
             continue
         assert "JOIN samples s" in sql, f"{name}: missing samples join"
         assert "s.country = 'SA'" in sql, f"{name}: missing Saudi filter"
+
+
+from sync.aggregate import _merge_submitter_rows
+
+
+def test_merge_submitter_rows_aliases():
+    """The same institution under a ";ALIAS"-suffixed center_name merges
+    into one row (audit item 12: duplicate KAUST entries in Top
+    submitters). NULL names are dropped; rows re-sort by merged runs."""
+    rows = [
+        {"name": "King Abdullah University of Science and Technology;KAUST",
+         "runs": 6952, "studies": 32},
+        {"name": "King Abdullah University of Science and Technology",
+         "runs": 4321, "studies": 19},
+        {"name": "WDRC KAUST", "runs": 2574, "studies": 55},
+        {"name": None, "runs": 10, "studies": 1},
+    ]
+    out = _merge_submitter_rows(rows)
+    assert out == [
+        {"name": "King Abdullah University of Science and Technology",
+         "runs": 11273, "studies": 51},
+        {"name": "WDRC KAUST", "runs": 2574, "studies": 55},
+    ]
