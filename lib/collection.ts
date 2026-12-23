@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useState } from "react";
+
 export interface CollectionItem {
   accession: string;
   type: "run";
@@ -7,14 +9,26 @@ export interface CollectionItem {
   fastq_bytes: number;
   organism: string | null;
   country: string | null;
+  /** Study context for group-by-study + replicate detection. Optional:
+   *  items added before this field existed land in the ungrouped bucket. */
+  study_accession?: string | null;
+  study_title?: string | null;
+  /** Free-text note set on the collection page (audit item 9). */
+  note?: string;
 }
 const KEY = "ksadb-collection-v2";
+
+/** Fired by saveCollection so the nav badge and any other surface react to
+ *  changes made on other pages without a shared store. */
+export const COLLECTION_EVENT = "ksadb:collection";
+
 export function loadCollection(): CollectionItem[] {
   if (typeof window === "undefined") return [];
   try { return JSON.parse(window.localStorage.getItem(KEY) ?? "[]"); } catch { return []; }
 }
 export function saveCollection(items: CollectionItem[]): void {
   window.localStorage.setItem(KEY, JSON.stringify(items));
+  window.dispatchEvent(new Event(COLLECTION_EVENT));
 }
 export function toggleItem(items: CollectionItem[], item: CollectionItem): CollectionItem[] {
   return items.some((i) => i.accession === item.accession)
@@ -29,4 +43,24 @@ export function addItems(items: CollectionItem[], toAdd: CollectionItem[]): Coll
 }
 export function collectionBytes(items: CollectionItem[]): number {
   return items.reduce((n, i) => n + (i.fastq_bytes || 0), 0);
+}
+
+/**
+ * Live collection size for the nav badge (audit item 8). Subscribes to the
+ * in-tab event and the cross-tab storage event; renders 0 until hydrated so
+ * the static export never mismatches.
+ */
+export function useCollectionCount(): number {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const read = () => setCount(loadCollection().length);
+    read();
+    window.addEventListener(COLLECTION_EVENT, read);
+    window.addEventListener("storage", read);
+    return () => {
+      window.removeEventListener(COLLECTION_EVENT, read);
+      window.removeEventListener("storage", read);
+    };
+  }, []);
+  return count;
 }

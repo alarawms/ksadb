@@ -49,3 +49,21 @@ export function toSamplesheet(items: CollectionItem[]): string {
 export function toManifest(items: CollectionItem[]): string {
   return JSON.stringify({ created: new Date().toISOString(), items }, null, 2);
 }
+
+/** Plain accession list — one per line (audit item 9: accessions.txt). */
+export function toAccessionsTxt(items: CollectionItem[]): string {
+  return items.map((i) => i.accession).join("\n") + "\n";
+}
+
+/** Flat CSV of the collection itself (not the v2 query export). */
+export function toCsv(items: CollectionItem[]): string {
+  const cell = (v: string | null | undefined) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const header = "accession,organism,country,study_accession,study_title,fastq_bytes,note";
+  const lines = items.map((i) =>
+    [cell(i.accession), cell(i.organism), cell(i.country), cell(i.study_accession),
+     cell(i.study_title), String(i.fastq_bytes || 0), cell(i.note)].join(","));
+  return [header, ...lines].join("\n") + "\n";
+}

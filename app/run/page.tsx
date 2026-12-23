@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 
+import { toCollectionItem } from "@/components/RunTableV2";
+import {
+  loadCollection, saveCollection, toggleItem, type CollectionItem,
+} from "@/lib/collection";
 import { useQuery } from "@/lib/useQuery";
-import type { RecordOut, SearchResponse } from "@/lib/api";
+import type { RecordOut, SearchResponse, V2SearchResponse } from "@/lib/api";
 import { formatBases, formatMb } from "@/lib/format";
 import { RunsTable } from "@/components/RunsTable";
 
@@ -52,6 +56,62 @@ function RelatedRuns({ title, query, exclude }: { title: string; query: string |
   );
 }
 
+/**
+ * Quick-add (audit item 8): prefers the v2 record — it carries FASTQ paths
+ * and study context — and falls back to the v1 record fields when the run
+ * sits outside the Saudi v2 slice (FTP-less items are skipped by the
+ * curl/samplesheet exports with an honest count).
+ */
+function QuickAdd({ record }: { record: RecordOut }) {
+  const [inCol, setInCol] = useState(() =>
+    typeof window !== "undefined" &&
+    loadCollection().some((i) => i.accession === record.run_accession));
+  const [busy, setBusy] = useState(false);
+
+  const toggle = async () => {
+    setBusy(true);
+    try {
+      let item: CollectionItem | null = null;
+      try {
+        const res = await fetch(
+          `/api/v2/search?q=${encodeURIComponent(record.run_accession)}&page_size=5`);
+        if (res.ok) {
+          const data = (await res.json()) as V2SearchResponse;
+          const hit = data.items.find((r) => r.run_accession === record.run_accession);
+          if (hit) item = toCollectionItem(hit);
+        }
+      } catch { /* fetch failed — fall through to the v1 fallback */ }
+      if (!item) {
+        item = {
+          accession: record.run_accession,
+          type: "run",
+          fastq_ftp: null,
+          fastq_md5: null,
+          fastq_bytes: record.file_size_mb ? Math.round(record.file_size_mb * 1e6) : 0,
+          organism: record.organism,
+          country: null,
+          study_accession: record.bioproject_accession,
+          study_title: null,
+        };
+      }
+      const next = toggleItem(loadCollection(), item);
+      saveCollection(next);
+      setInCol(next.some((i) => i.accession === record.run_accession));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <button className="btn" onClick={toggle} disabled={busy}
+      title={inCol
+        ? "Remove this run from your collection"
+        : "Add to collection (FASTQ paths come from the v2 record when available)"}>
+      {busy ? "…" : inCol ? "✓ In collection" : "+ Add to collection"}
+    </button>
+  );
+}
+
 function RunInner() {
   const id = useSearchParams().get("id");
   const { data: record, error } = useQuery<RecordOut>(id ? `/records/${id}` : null);
@@ -77,6 +137,7 @@ function RunInner() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          <QuickAdd record={record} />
           <ExternalLink href={record.ncbi_url}>NCBI SRA</ExternalLink>
           <ExternalLink href={record.ena_url}>ENA</ExternalLink>
           {bp && <ExternalLink href={`https://www.ncbi.nlm.nih.gov/bioproject/${bp}`}>BioProject</ExternalLink>}

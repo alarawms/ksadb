@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { useCollectionCount } from "@/lib/collection";
+
 import { FreshnessBadge } from "./FreshnessBadge";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -24,6 +26,7 @@ const NAV = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const collectionCount = useCollectionCount();
 
   const nav = (
     <nav aria-label="Main" className="flex flex-col gap-1 p-3">
@@ -41,6 +44,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             style={active ? { background: "var(--accent-dim)", color: "var(--accent)" } : undefined}
           >
             {item.label}
+            {item.href === "/collection" && collectionCount > 0 && (
+              <span className="badge badge-accent ml-1.5"
+                title={`${collectionCount} run${collectionCount === 1 ? "" : "s"} in your collection`}>
+                {collectionCount > 999 ? "999+" : collectionCount}
+              </span>
+            )}
           </Link>
         );
       })}

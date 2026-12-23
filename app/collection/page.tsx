@@ -7,7 +7,7 @@ import {
   collectionBytes, loadCollection, saveCollection, type CollectionItem,
 } from "@/lib/collection";
 import {
-  toCurlScript, toManifest, toSamplesheet, toSraToolsScript,
+  toAccessionsTxt, toCsv, toCurlScript, toManifest, toSamplesheet, toSraToolsScript,
 } from "@/lib/exporters";
 import { formatGb } from "@/lib/format";
 
@@ -15,34 +15,95 @@ const EXPORTERS = {
   curl: { label: "curl script", file: "collection-curl.sh", render: toCurlScript },
   "sra-tools": { label: "sra-tools script", file: "collection-sra-tools.sh", render: toSraToolsScript },
   samplesheet: { label: "samplesheet (CSV)", file: "collection-samplesheet.csv", render: toSamplesheet },
+  accessions: { label: "accessions.txt", file: "collection-accessions.txt", render: toAccessionsTxt },
+  csv: { label: "CSV (collection)", file: "collection.csv", render: toCsv },
   manifest: { label: "JSON manifest", file: "collection-manifest.json", render: toManifest },
 } as const;
 
 type ExportKind = keyof typeof EXPORTERS;
+type GroupBy = "type" | "study";
 
 export default function CollectionPage() {
   const [items, setItems] = useState<CollectionItem[]>(loadCollection);
   const [exportKind, setExportKind] = useState<ExportKind>("curl");
+  const [groupBy, setGroupBy] = useState<GroupBy>("type");
+
+  // Replicate heuristic (audit item 9): same study + same organism appearing
+  // more than once in the collection is worth a second look before export —
+  // the dashboard pass flagged duplicate study/submitter entries in the data.
+  const replicateKeys = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const i of items) {
+      if (!i.study_accession || !i.organism) continue;
+      const k = `${i.study_accession}|${i.organism}`;
+      counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    return new Set(
+      [...counts.entries()].filter(([, n]) => n >= 2).map(([k]) => k),
+    );
+  }, [items]);
 
   const grouped = useMemo(() => {
-    const byType = new Map<string, CollectionItem[]>();
-    for (const item of items) {
-      const list = byType.get(item.type) ?? [];
-      list.push(item);
-      byType.set(item.type, list);
+    if (groupBy === "type") {
+      const byType = new Map<string, CollectionItem[]>();
+      for (const item of items) {
+        const list = byType.get(item.type) ?? [];
+        list.push(item);
+        byType.set(item.type, list);
+      }
+      return [...byType.entries()].map(([type, list]) => ({
+        key: type,
+        title: `${type}s`,
+        studyKey: null as string | null,
+        studyTitle: null as string | null,
+        list,
+      }));
     }
-    return [...byType.entries()];
-  }, [items]);
+    const byStudy = new Map<string, { title: string | null; list: CollectionItem[] }>();
+    for (const item of items) {
+      const k = item.study_accession ?? "";
+      const entry = byStudy.get(k) ?? { title: item.study_title ?? null, list: [] as CollectionItem[] };
+      entry.list.push(item);
+      byStudy.set(k, entry);
+    }
+    return [...byStudy.entries()].map(([study, entry]) => ({
+      key: study || "ungrouped",
+      title: study ? study : "No study context",
+      studyKey: study || null,
+      studyTitle: entry.title,
+      list: entry.list,
+    }));
+  }, [items, groupBy]);
 
   const summary = useMemo(() => {
     const organisms = new Set(items.map((i) => i.organism).filter(Boolean));
     const countries = new Set(items.map((i) => i.country).filter(Boolean));
-    return `${items.length} ${items.length === 1 ? "item" : "items"}, ~${formatGb(collectionBytes(items))}, ${organisms.size} organisms, ${countries.size} countries`;
+    const withFtp = items.filter((i) => i.fastq_ftp).length;
+    return `${items.length} ${items.length === 1 ? "item" : "items"}, ~${formatGb(collectionBytes(items))}, ${organisms.size} organisms, ${countries.size} countries, ${withFtp} with FASTQ paths`;
   }, [items]);
+
+  // Export-readiness cue (audit item 10): a live look at what the selected
+  // format will produce — first lines only, rendered client-side.
+  const preview = useMemo(() => {
+    try {
+      return EXPORTERS[exportKind].render(items).split("\n").slice(0, 6).join("\n");
+    } catch {
+      return "(preview unavailable)";
+    }
+  }, [items, exportKind]);
 
   const removeItem = (accession: string) => {
     setItems((prev) => {
       const next = prev.filter((i) => i.accession !== accession);
+      saveCollection(next);
+      return next;
+    });
+  };
+
+  const setNote = (accession: string, note: string) => {
+    setItems((prev) => {
+      const next = prev.map((i) =>
+        i.accession === accession ? { ...i, note: note.trim() || undefined } : i);
       saveCollection(next);
       return next;
     });
@@ -72,10 +133,20 @@ export default function CollectionPage() {
     return (
       <div className="space-y-4">
         <h1 className="text-2xl font-bold">Collection</h1>
-        <p className="text-[var(--text-dim)]">
-          Collection is empty. Tick runs in the{" "}
-          <Link className="link" href="/explore">explore</Link> view to add them.
-        </p>
+        <div className="card space-y-3 p-6">
+          <p className="font-semibold">Your collection is empty.</p>
+          <p className="text-sm text-[var(--text-dim)]">
+            Add runs from the search results (tick a row, or use the + button),
+            from a run's preview drawer, or from any run detail page. Then
+            manage them here — notes, grouping, replicate checks — and export
+            as a curl script, sra-tools script, samplesheet, accessions list,
+            CSV or JSON manifest.
+          </p>
+          <div className="flex gap-2">
+            <Link className="btn" href="/search">Browse runs to add</Link>
+            <Link className="btn" href="/explore">Ask in plain language</Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -87,51 +158,121 @@ export default function CollectionPage() {
         <button className="btn" onClick={clearAll}>Clear all</button>
       </div>
       <p className="text-sm text-[var(--text-dim)]">{summary}</p>
+      {items.some((i) => !i.fastq_ftp) && (
+        <p className="text-xs text-[var(--text-dim)]">
+          Items without FASTQ paths are skipped by the curl and samplesheet exports.
+        </p>
+      )}
 
-      <div className="flex items-center gap-2">
-        <label className="text-sm" htmlFor="export-as">Export as</label>
-        <select id="export-as" className="input" value={exportKind}
-          onChange={(e) => setExportKind(e.target.value as ExportKind)}>
-          {Object.entries(EXPORTERS).map(([kind, e]) => (
-            <option key={kind} value={kind}>{e.label}</option>
-          ))}
-        </select>
-        <button className="btn" onClick={download}>Download</button>
+      <div className="card space-y-3 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="text-sm" htmlFor="export-as">Export as</label>
+          <select id="export-as" className="input" value={exportKind}
+            onChange={(e) => setExportKind(e.target.value as ExportKind)}>
+            {Object.entries(EXPORTERS).map(([kind, e]) => (
+              <option key={kind} value={kind}>{e.label}</option>
+            ))}
+          </select>
+          <button className="btn" onClick={download}>Download</button>
+          <span className="ml-auto text-xs text-[var(--text-dim)]">
+            {items.length} items · ~{formatGb(collectionBytes(items))}
+          </span>
+        </div>
+        <details>
+          <summary className="cursor-pointer text-xs text-[var(--text-dim)]">
+            Format preview (first lines)
+          </summary>
+          <pre className="mt-2 max-h-40 overflow-auto rounded p-3 text-xs"
+            style={{ background: "var(--surface-2)" }}>{preview || "(empty)"}</pre>
+        </details>
       </div>
 
-      {grouped.map(([type, list]) => (
-        <div key={type} className="card overflow-x-auto p-0">
-          <h2 className="p-3 font-semibold capitalize">{type}s ({list.length})</h2>
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-[var(--text-dim)]">Group by:</span>
+        {(["type", "study"] as const).map((g) => (
+          <button key={g} type="button" onClick={() => setGroupBy(g)}
+            aria-pressed={groupBy === g}
+            className={groupBy === g ? "link" : "hover:underline"}>
+            {g}
+          </button>
+        ))}
+      </div>
+
+      {grouped.map((g) => (
+        <div key={g.key} className="card overflow-x-auto p-0">
+          <h2 className="flex items-baseline gap-2 p-3 font-semibold">
+            {g.studyKey ? (
+              <>
+                <Link className="link font-mono" href={`/study?id=${g.studyKey}`}>{g.title}</Link>
+                {g.studyTitle && (
+                  <span className="truncate text-sm font-normal text-[var(--text-dim)]">
+                    {g.studyTitle}
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className="capitalize">{g.title}</span>
+            )}
+            <span className="ml-auto text-sm font-normal text-[var(--text-dim)]">
+              {g.list.length}
+            </span>
+          </h2>
           <table className="w-full text-left text-sm">
             <thead style={{ background: "var(--surface-2)", borderColor: "var(--border)" }} className="border-b">
               <tr>
                 <th className="th">Accession</th>
                 <th className="th">Organism</th>
                 <th className="th">Country</th>
-                <th className="th">FASTQ</th>
                 <th className="th text-right">Size</th>
+                <th className="th">Note</th>
                 <th className="th" aria-label="Actions" />
               </tr>
             </thead>
             <tbody>
-              {list.map((item) => (
-                <tr key={item.accession} className="border-b hover:bg-[var(--surface-2)]"
-                  style={{ borderColor: "var(--border)" }}>
-                  <td className="p-2 font-mono">
-                    <Link className="link" href={`/run?id=${item.accession}`}>{item.accession}</Link>
-                  </td>
-                  <td className="p-2">{item.organism ?? "—"}</td>
-                  <td className="p-2">{item.country ?? "—"}</td>
-                  <td className="p-2 break-all">{item.fastq_ftp ?? "—"}</td>
-                  <td className="p-2 text-right tabular-nums">{formatGb(item.fastq_bytes)}</td>
-                  <td className="p-2 text-right">
-                    <button className="btn px-2 py-1" aria-label={`Remove ${item.accession}`}
-                      onClick={() => removeItem(item.accession)}>
-                      Remove
-                    </button>
-                  </td>
-                </tr>
-              ))}
+              {g.list.map((item) => {
+                const replicate = Boolean(
+                  item.study_accession && item.organism &&
+                  replicateKeys.has(`${item.study_accession}|${item.organism}`),
+                );
+                return (
+                  <tr key={item.accession} className="border-b hover:bg-[var(--surface-2)]"
+                    style={{ borderColor: "var(--border)" }}>
+                    <td className="p-2 font-mono">
+                      <Link className="link" href={`/run?id=${item.accession}`}>{item.accession}</Link>
+                      {replicate && (
+                        <span className="badge ml-2"
+                          title="Same study + organism appears more than once in your collection — check for replicate runs before exporting.">
+                          ≈ replicates
+                        </span>
+                      )}
+                    </td>
+                    <td className="p-2">{item.organism ?? "—"}</td>
+                    <td className="p-2">{item.country ?? "—"}</td>
+                    <td className="p-2 text-right tabular-nums whitespace-nowrap">{formatGb(item.fastq_bytes)}</td>
+                    <td className="p-2">
+                      <input
+                        className="input w-full min-w-[10rem]"
+                        defaultValue={item.note ?? ""}
+                        placeholder="Add a note…"
+                        aria-label={`Note for ${item.accession}`}
+                        onBlur={(e) => {
+                          const v = e.target.value.trim();
+                          if (v !== (item.note ?? "")) setNote(item.accession, v);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                        }}
+                      />
+                    </td>
+                    <td className="p-2 text-right">
+                      <button className="btn px-2 py-1" aria-label={`Remove ${item.accession}`}
+                        onClick={() => removeItem(item.accession)}>
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

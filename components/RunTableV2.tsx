@@ -52,6 +52,8 @@ export function toCollectionItem(r: V2Run): CollectionItem {
     fastq_bytes: parseFastqBytes(r.fastq_bytes),
     organism: r.organism,
     country: r.country,
+    study_accession: r.study_accession,
+    study_title: r.study_title,
   };
 }
 
@@ -148,10 +150,11 @@ export function RunTableV2({
 
   const renderRow = (r: V2Run, inGroup = false) => {
     const item = toCollectionItem(r);
+    const inCol = inCollection.has(r.run_accession);
     return (
       <tr
         key={r.run_accession}
-        className={`border-b hover:bg-[var(--surface-2)]${onPreview ? " cursor-pointer" : ""}`}
+        className={`group border-b hover:bg-[var(--surface-2)]${onPreview ? " cursor-pointer" : ""}`}
         style={{ borderColor: "var(--border)" }}
         onClick={onPreview ? (e) => {
           const t = e.target as HTMLElement;
@@ -197,6 +200,21 @@ export function RunTableV2({
             ? formatGb(parseFastqBytes(r.fastq_bytes))
             : <span title={MISSING_TITLE}>—</span>}
         </td>
+        <td className="p-2 text-right">
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onToggle(item); }}
+            aria-label={inCol
+              ? `Remove ${r.run_accession} from collection`
+              : `Add ${r.run_accession} to collection`}
+            title={inCol ? "Remove from collection" : "Add to collection"}
+            className={`rounded px-1.5 text-sm ${inCol
+              ? "text-[var(--accent)]"
+              : "text-[var(--text-dim)] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"}`}
+          >
+            {inCol ? "✓" : "+"}
+          </button>
+        </td>
       </tr>
     );
   };
@@ -233,6 +251,7 @@ export function RunTableV2({
             )}
             <SortHead label="Reads" right active={clientSort?.col === "reads"} dir={clientSort?.dir} onClick={() => clickClient("reads")} />
             <SortHead label="Size" right active={clientSort?.col === "size"} dir={clientSort?.dir} onClick={() => clickClient("size")} />
+            <th className="th w-8" aria-label="Quick add" />
           </tr>
         </thead>
         <tbody>
@@ -240,7 +259,7 @@ export function RunTableV2({
             ? groups.flatMap((g) => [
                 <tr key={g.study} className="border-b"
                   style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
-                  <td colSpan={10} className="p-2">
+                  <td colSpan={11} className="p-2">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -270,7 +289,7 @@ export function RunTableV2({
             : sorted.map((r) => renderRow(r))}
           {sorted.length === 0 && (
             <tr>
-              <td colSpan={10} className="p-6 text-center text-[var(--text-dim)]">
+              <td colSpan={11} className="p-6 text-center text-[var(--text-dim)]">
                 No runs to display.
               </td>
             </tr>
