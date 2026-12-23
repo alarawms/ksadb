@@ -22,25 +22,40 @@ AGGREGATES = {
     "by-strategy": "SELECT r.library_strategy AS name, COUNT(*) AS runs FROM ena_runs r JOIN samples s ON s.biosample_accession = r.biosample_accession WHERE s.country = 'SA' AND r.library_strategy IS NOT NULL GROUP BY r.library_strategy ORDER BY runs DESC",
 }
 
+def _bare_center_name(raw) -> str:
+    """Strip alias decorations ENA data carries on center_name.
+
+    The same institution appears as "X", "X;KAUST" and "X (KAUST)".
+    ';ALIAS' suffixes and trailing '(ALIAS)' groups are decorations on
+    the bare name; a name that is entirely a paren group is kept as-is.
+    """
+    name = str(raw).split(";")[0].strip()
+    while name.endswith(")"):
+        cut = name.rfind("(")
+        if cut <= 0:
+            break
+        name = name[:cut].strip()
+    return name
+
+
 def _merge_submitter_rows(rows):
     """Merge center_name alias variants (audit item 12: duplicate KAUST
     entries in Top submitters).
 
-    ENA center_name values sometimes carry a ";ALIAS" suffix — the same
-    institution appears as "King Abdullah University of Science and
-    Technology" and "King Abdullah University of Science and
-    Technology;KAUST". Rows whose bare names match (case-insensitive) are
-    the same submitter: sum runs/studies, keep the bare name. NULL names
-    are dropped — they carry no leaderboard meaning. Studies are summed
-    across variants; a study belongs to exactly one center_name, so the
-    sum is the distinct count in practice.
+    ENA center_name values carry ';ALIAS' suffixes and '(ALIAS)' groups —
+    the same institution appears under several spellings. Rows whose bare
+    names match (case-insensitive) are the same submitter: sum
+    runs/studies, keep the bare name. NULL names are dropped — they carry
+    no leaderboard meaning. Studies are summed across variants; a study
+    belongs to exactly one center_name, so the sum is the distinct count
+    in practice.
     """
     merged: dict[str, dict] = {}
     for row in rows:
         raw = row.get("name")
         if not raw:
             continue
-        bare = str(raw).split(";")[0].strip()
+        bare = _bare_center_name(raw)
         if not bare:
             continue
         key = bare.casefold()
