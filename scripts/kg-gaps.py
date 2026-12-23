@@ -136,7 +136,8 @@ def main() -> int:
         years = rows(sparql(args.endpoint,
             "SELECT ?year (COUNT(?s) AS ?n) WHERE { { SELECT ?s "
             "(SUBSTR(STR(?d), 1, 4) AS ?year) WHERE { ?s a fhrs:Sample ; "
-            "fhrs:collectionDate ?d } } } GROUP BY ?year ORDER BY ?year"))
+            "fhrs:collectionDate ?d . FILTER(REGEX(STR(?d), '^[0-9]{4}')) } } } "
+            "GROUP BY ?year ORDER BY ?year"))
         missing = int(r) - int(dated)
         add("g4_temporal_coverage", "Temporal coverage",
             f"{missing}/{r} samples have no collection date; year range "
@@ -151,16 +152,20 @@ def main() -> int:
     # G5 — taxonomy linkage (plan §3.1, sample-plane version)
     try:
         total = scalar(sparql(args.endpoint,
-            "SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample }"), "n")
+            "SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample ; "
+            "fhrs:inclusionTier ?tier }"), "n")
         with_taxon = scalar(sparql(args.endpoint,
-            "SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample ; fhrs:taxon ?t }"), "n")
+            "SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample ; "
+            "fhrs:inclusionTier ?tier ; fhrs:taxon ?t }"), "n")
         untaxed = rows(sparql(args.endpoint,
             "SELECT ?name (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Sample ; "
-            'fhrs:scientificName ?name FILTER NOT EXISTS { ?s fhrs:taxon ?t } } '
+            'fhrs:inclusionTier ?tier ; fhrs:scientificName ?name '
+            "FILTER NOT EXISTS { ?s fhrs:taxon ?t } } "
             "GROUP BY ?name ORDER BY DESC(?n) LIMIT 10"))
         pct = 100 * int(with_taxon) / max(int(total), 1)
         add("g5_taxonomy_linkage", "Taxonomy resolution rate (samples)",
-            f"{pct:.1f}% of samples carry a taxon link",
+            f"{pct:.1f}% of FHRS-plane samples carry a taxon link (KSADB-plane "
+            "enrichment samples carry taxId literals, a different series)",
             "Unlinked scientificName strings are the alias-curation work queue "
             "for the NCBI taxon plane.",
             "gap" if int(with_taxon) < int(total) else "ok",
@@ -193,8 +198,12 @@ def main() -> int:
         study_refs = scalar(sparql(args.endpoint,
             "SELECT (COUNT(DISTINCT ?st) AS ?n) WHERE { ?s a fhrs:Sample ; "
             "fhrs:study ?st }"), "n")
-        study_entities = scalar(sparql(args.endpoint,
-            "SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Study }"), "n")
+        study_resolved = scalar(sparql(args.endpoint,
+            "SELECT (COUNT(DISTINCT ?st) AS ?n) WHERE { ?s a fhrs:Sample ; "
+            "fhrs:study ?st . ?st a fhrs:Study }"), "n")
+        ksadb_studies_g7 = scalar(sparql(args.endpoint,
+            'SELECT (COUNT(?s) AS ?n) WHERE { ?s a fhrs:Study '
+            "FILTER(!REGEX(STR(?s), '/study/[0-9]+$')) }"), "n")
         dangling_overlays = int(scalar(sparql(args.endpoint,
             "SELECT (COUNT(?e) AS ?n) WHERE { ?e a fhrs:CurationEvent ; "
             "fhrs:wasOverlayOf ?t FILTER NOT EXISTS { ?t a fhrs:Sample } }"), "n"))
@@ -203,14 +212,16 @@ def main() -> int:
         src_events = scalar(sparql(args.endpoint,
             "SELECT (COUNT(?e) AS ?n) WHERE { ?e a fhrs:SourceEvent }"), "n")
         add("g7_linkage_density", "Linkage density & dangling refs",
-            f"{study_refs} distinct study references but {study_entities} study "
-            f"entities materialized (all refs dangling until the study plane "
-            f"lands); {dangling_overlays} overlay events point at missing "
-            f"samples; {src_events} source events under {events} PROV entities",
-            "Materialize Study entities from source events next increment; "
-            "dangling overlays would signal an export bug (none expected).",
-            "gap" if int(dangling_overlays) or int(study_refs) != int(study_entities) else "ok",
-            {"study_refs": study_refs, "study_entities": study_entities,
+            f"{study_resolved}/{study_refs} study references resolve to "
+            f"materialized FHRS study entities; {ksadb_studies_g7} KSADB study "
+            f"entities (referenced from runs); {dangling_overlays} overlay events "
+            f"point at missing samples; {src_events} source events under {events} "
+            f"PROV entities",
+            "Study plane materialized; dangling overlays would signal an export "
+            "bug (none expected).",
+            "gap" if int(dangling_overlays) or int(study_resolved) != int(study_refs) else "ok",
+            {"study_refs": study_refs, "study_resolved": study_resolved,
+             "ksadb_studies": ksadb_studies_g7,
              "dangling_overlays": dangling_overlays, "source_events": src_events})
     except Exception as exc:  # noqa: BLE001
         add("g7_linkage_density", "Linkage density", str(exc), "—", "error")
@@ -229,16 +240,97 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         add("g8_overlay_health", "Overlay health", str(exc), "—", "error")
 
-    # Pending gaps — need the KSADB runs/studies plane (later increment)
-    for gid, name, why in [
-        ("g9_study_completeness", "Study completeness",
-         "needs KSADB study/run plane (publications, BioSample links, ENVO, geo)"),
-        ("g10_pathogen_linkage", "Pathogen linkage",
-         "needs KSADB pathogen-curation plane"),
-        ("g11_volume_anomalies", "Data-volume anomalies",
-         "needs KSADB run plane (reads/SIZE per run)"),
-    ]:
-        add(gid, name, why, "Load the KSADB plane into the store first.", "pending")
+    # g9 — Study completeness (KSADB study/run plane loaded)
+    try:
+        total_studies = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?s) AS ?cnt) WHERE { ?s a fhrs:Study }"), "cnt"))
+        ksadb_studies = int(scalar(sparql(args.endpoint,
+            'SELECT (COUNT(?s) AS ?cnt) WHERE { ?s a fhrs:Study '
+            "FILTER(!REGEX(STR(?s), '/study/[0-9]+$')) }"), "cnt"))
+        unreferenced = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?s) AS ?cnt) WHERE { ?s a fhrs:Study "
+            "FILTER NOT EXISTS { ?x fhrs:study ?s } }"), "cnt"))
+        total_runs = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run }"), "cnt"))
+        geo_unresolved = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run ; fhrs:bioSample ?sb "
+            "OPTIONAL { ?sb fhrs:latLon ?ll } OPTIONAL { ?sb fhrs:lat ?la } "
+            "FILTER(!BOUND(?ll) && !BOUND(?la)) }"), "cnt"))
+        data = {"studies_total": total_studies, "studies_ksadb": ksadb_studies,
+                "studies_unreferenced": unreferenced,
+                "runs_geo_unresolved": geo_unresolved, "runs_total": total_runs}
+        add("g9_study_completeness", "Study completeness",
+            f"{total_studies} study entities (FHRS {total_studies - ksadb_studies} + "
+            f"KSADB {ksadb_studies}); {unreferenced} unreferenced by any sample/run; "
+            f"{geo_unresolved}/{total_runs} runs lack geo resolution (no lat/latLon "
+            "on the linked sample). ENVO/publication coverage pending star-schema "
+            "support.",
+            "Reconcile unreferenced studies; source collection dates/coords for "
+            "geo-unresolved runs.",
+            "gap" if (unreferenced or geo_unresolved) else "ok", data)
+    except Exception as exc:  # noqa: BLE001
+        add("g9_study_completeness", "Study completeness", str(exc), "—", "error")
+
+    # g10 — Pathogen linkage (patterns loaded; detections pending schema support)
+    try:
+        patterns = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?p) AS ?cnt) WHERE { ?p a skos:Concept "
+            "FILTER(REGEX(STR(?p), '/pathogen-pattern/')) }"), "cnt"))
+        add("g10_pathogen_linkage", "Pathogen linkage",
+            f"{patterns} pathogen detection patterns loaded; no detection records "
+            "yet — becomes actionable once pathogen curation emits detections linked "
+            "to runs/samples.",
+            "Await pathogen-curation increment (detection records in the star "
+            "schema).", "pending", {"patterns": patterns})
+    except Exception as exc:  # noqa: BLE001
+        add("g10_pathogen_linkage", "Pathogen linkage", str(exc), "—", "error")
+
+    # g11 — Data-volume anomalies (run plane loaded)
+    try:
+        zero_reads = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run ; fhrs:reads ?n . "
+            "FILTER(?n = 0) }"), "cnt"))
+        no_size = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run "
+            "FILTER NOT EXISTS { ?r fhrs:sizeBytes ?b } }"), "cnt"))
+        top = rows(sparql(args.endpoint,
+            "SELECT ?st (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run ; fhrs:reads ?n ; "
+            "fhrs:study ?st . FILTER(?n = 0) } GROUP BY ?st ORDER BY DESC(?cnt) "
+            "LIMIT 10"))
+        data = {"zero_read_runs": zero_reads, "runs_without_size": no_size,
+                "top_studies": [(t["st"], t["cnt"]) for t in top]}
+        add("g11_volume_anomalies", "Data-volume anomalies",
+            f"{zero_reads} SA runs with 0 reads, {no_size} without SIZE — the work "
+            "queue for re-harvest or exclusion.",
+            "Re-fetch or exclude anomalous runs; track decisions via curation "
+            "overlays (never mutate the original).",
+            "gap" if (zero_reads or no_size) else "ok", data)
+    except Exception as exc:  # noqa: BLE001
+        add("g11_volume_anomalies", "Data-volume anomalies", str(exc), "—", "error")
+
+    # g12 — Cross-plane linkage coverage (discovered 2026-12-23: the two planes
+    # use disjoint INSDC accession series — SRS/ERS/DRS vs SAMEA)
+    try:
+        in_plane = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run ; fhrs:bioSample ?sb . "
+            "?sb fhrs:organism ?o }"), "cnt"))
+        total_runs = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run }"), "cnt"))
+        cross_plane = int(scalar(sparql(args.endpoint,
+            "SELECT (COUNT(?r) AS ?cnt) WHERE { ?r a fhrs:Run ; fhrs:bioSample ?sb . "
+            "?sb fhrs:canonicalAccession ?ca }"), "cnt"))
+        add("g12_cross_plane_linkage", "Cross-plane linkage coverage",
+            f"{in_plane}/{total_runs} runs resolve their bioSample link within the "
+            f"KSADB plane; {cross_plane} resolve to the FHRS BioSample (SAMEA) "
+            "plane — the two planes use disjoint INSDC series (SRS/ERS/DRS vs "
+            "SAMEA). Identity reconciliation is pending.",
+            "Build BioSample<->Sample alias reconciliation (ENA cross-references, "
+            "owl:sameAs) as a later increment.", "gap",
+            {"runs_total": total_runs, "in_plane": in_plane,
+             "cross_plane": cross_plane})
+    except Exception as exc:  # noqa: BLE001
+        add("g12_cross_plane_linkage", "Cross-plane linkage coverage",
+            str(exc), "—", "error")
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
