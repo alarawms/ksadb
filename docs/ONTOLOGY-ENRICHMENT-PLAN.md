@@ -352,7 +352,7 @@ Acceptance:
       fail-soft, both scope shapes); pytest 127 total
 - [x] live smoke (GB10): 3 accessions → 3/3 linked, 5 papers, 73 citations
 - [x] full 730-run completes on ms01 — **327/730 linked · 474 papers · 19,982 citations** (2026-12-24);
-      prod pending (literature.yml CI dep fix awaiting push)
+      **prod: literature.yml run 51628357639 SUCCESS — identical numbers served from R2** (17:12 UTC)
 - [x] /study card CDP-verified with real papers (PRJNA1061359 → desert-plant paper, mention badge, DOI/PubMed/PMC links)
 
 ### O10 — Collection-date lens (owner-approved 2026-12-24)
