@@ -322,6 +322,39 @@ Acceptance:
 - [ ] prod aggregates land with the first post-quota nightly sync
       (see O7 — pending)
 
+### O9 — Publication linkage & impact (owner-approved 2026-12-24)
+Links every Saudi BioProject to the papers that published/used it, with
+citation counts — "where was this data published, and how much impact".
+
+- **Sources (probed on real data, 10-project sample):** Europe PMC
+  accession search = workhorse (~60% coverage; papers whose text mentions
+  the accession — data-availability statements). NCBI elink bioproject→
+  pubmed = formal links, sparse (0/2 probes) but authoritative; badged
+  separately, never blurred with mentions. OpenAlex `cited_by_count` +
+  Crossref fallback = citation counts per unique DOI. ENA study XML xrefs
+  measured ~0% — skipped.
+- **`sync/literature.py`** — offline, ZERO D1 reads (scope from
+  `institution-projects.json` or the committed flat snapshot
+  `sync/literature/saudi-projects.json`); injectable HTTP seams (offline
+  tests); fail-soft per accession; polite rate limits (0.4s/0.25s);
+  retries with linear backoff. Dedup by DOI (normalised) + PMID; source
+  attribution merged per paper.
+- **Serving:** `publications.json` aggregate → R2; allow-listed in the
+  worker + shim (3-step); weekly `literature.yml` workflow (Sunday
+  05:53 UTC, R2 put only, no D1; scope from R2 with snapshot fallback).
+- **UI:** /study "Publications & impact" card — title links (DOI/PubMed),
+  journal · year · citations, formal/mention badges, PubMed/PMC/DOI links,
+  honest empty state ("absence of links is not absence of impact").
+  Insights stat line: linked/papers/citations totals.
+
+Acceptance:
+- [x] 8 offline tests (sources merge, dedup, formal-only metadata,
+      fail-soft, both scope shapes); pytest 127 total
+- [x] live smoke (GB10): 3 accessions → 3/3 linked, 5 papers, 73 citations
+- [ ] full 730-run completes on ms01 (background job, in flight) and
+      prod (literature.yml dispatch)
+- [ ] /study card CDP-verified with real papers (after the run lands)
+
 ## 6. Quota & cost analysis
 
 - All new reads happen at **sync time** (off-peak) or via **R2
