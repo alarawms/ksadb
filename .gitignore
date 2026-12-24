@@ -3,6 +3,7 @@ node_modules/
 .next/
 out/
 data/
+!app/data/
 .tmp-sql/
 .wrangler/
 .dev.vars
