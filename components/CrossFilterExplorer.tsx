@@ -11,6 +11,7 @@ import {
 
 import type { ByMonthDimAgg, InstitutionProjectsAgg } from "@/lib/api";
 import { useQuery } from "@/lib/useQuery";
+import { ExplorerProjects } from "@/components/ExplorerProjects";
 import {
   aggregateDimension, applyFilters, clearMonth, EMPTY_FILTERS, flattenProjects,
   setMonthRange, sliceTotals, toggleFilter, toggleMonth, UNLIMITED,
@@ -463,6 +464,8 @@ export function CrossFilterExplorer() {
           </ResponsiveContainer>
         </ChartPanel>
       </div>
+
+      <ExplorerProjects projects={filtered} />
 
       {sankey.links.length > 0 && (
         <details className="card p-3">
