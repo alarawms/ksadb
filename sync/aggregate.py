@@ -259,7 +259,7 @@ def _organism_entry(organism, runs, tax_id, taxa, org_env):
 
 
 def _build_institution_projects(proj_rows, org_rows, cmap, taxa, org_env,
-                                max_projects=15, max_organisms=5,
+                                max_projects=500, max_organisms=5,
                                 max_keywords=8):
     """Canonical-institution -> BioProject list with keywords + ontology.
 

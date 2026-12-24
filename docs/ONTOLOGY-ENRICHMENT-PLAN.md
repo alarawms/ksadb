@@ -245,6 +245,11 @@ Acceptance:
 - [x] institution detail lists BioProjects with keyword + habitat chips
       (shipped `feat/ontology-enrichment`, verified against the ms01 local
       D1 replica: KAUST 304 projects, keywords genus/family-level)
+- [x] full project list with client-side pagination + facets (search over
+      title/accession/taxa/habitats, ENVO habitat filter with counts,
+      curation-state filter, sort by runs/samples/title) — aggregate cap
+      raised 15 → 500 so the R2 file carries every project; still zero
+      live D1 reads
 - [x] insights generated from aggregates with real numbers; absent inputs
       omit statements, never fake them (14 vitest cases)
 - [x] `is_institution` badge uses strict false-majority (one noisy source

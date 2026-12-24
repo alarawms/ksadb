@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState, Suspense } from "react";
+import { useState, Suspense, useMemo } from "react";
 
 import { useQuery } from "@/lib/useQuery";
-import type { InstitutionAgg, InstitutionProjectsAgg } from "@/lib/api";
+import type {
+  InstitutionAgg, InstitutionProject, InstitutionProjectsAgg,
+} from "@/lib/api";
+import { Pagination } from "@/components/Pagination";
 import { StatCard } from "@/components/StatCard";
 
 // Text-first state badge (P3 convention: the label carries the meaning, the
@@ -162,6 +165,56 @@ function InstitutionDetail({ inst }: { inst: InstitutionAgg }) {
   // cached stats endpoint — zero live D1 reads on this page.
   const projectsQ = useQuery<InstitutionProjectsAgg>("/v2/stats/institution-projects");
   const entry = projectsQ.data?.[inst.name];
+  const all = entry?.projects ?? [];
+
+  // Facets are client-side over the precomputed aggregate — text metadata,
+  // ENVO habitat, and curation state. Zero extra D1 reads.
+  const [q, setQ] = useState("");
+  const [habitat, setHabitat] = useState("all");
+  const [stateF, setStateF] = useState("all");
+  const [sort, setSort] = useState<"runs" | "samples" | "title">("runs");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
+
+  const habitats = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of all) {
+      for (const e of p.environments) counts.set(e, (counts.get(e) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [all]);
+  const noHabitat = useMemo(
+    () => all.filter((p) => p.environments.length === 0).length, [all]);
+
+  const filtered = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    let rows = all;
+    if (needle) {
+      rows = rows.filter((p) =>
+        (p.title ?? "").toLowerCase().includes(needle) ||
+        p.accession.toLowerCase().includes(needle) ||
+        p.keywords.some((k) => k.toLowerCase().includes(needle)) ||
+        p.organisms.some((o) => o.name.toLowerCase().includes(needle)) ||
+        p.environments.some((e) => e.toLowerCase().includes(needle)));
+    }
+    if (habitat === "none") {
+      rows = rows.filter((p) => p.environments.length === 0);
+    } else if (habitat !== "all") {
+      rows = rows.filter((p) => p.environments.includes(habitat));
+    }
+    if (stateF !== "all") rows = rows.filter((p) => p.state === stateF);
+    const sorted = [...rows];
+    if (sort === "runs") sorted.sort((a, b) => b.runs - a.runs);
+    else if (sort === "samples") sorted.sort((a, b) => b.samples - a.samples);
+    else sorted.sort((a, b) =>
+      (a.title ?? a.accession).localeCompare(b.title ?? b.accession));
+    return sorted;
+  }, [all, q, habitat, stateF, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const cur = Math.min(page, totalPages);
+  const slice = filtered.slice((cur - 1) * pageSize, cur * pageSize);
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -183,7 +236,9 @@ function InstitutionDetail({ inst }: { inst: InstitutionAgg }) {
       </div>
 
       <div>
-        <h2 className="mb-2 font-semibold">BioProjects</h2>
+        <h2 className="mb-2 font-semibold">
+          BioProjects{entry ? ` (${entry.projects_count})` : ""}
+        </h2>
         {projectsQ.loading && <p className="text-sm text-dim">Loading…</p>}
         {projectsQ.error && (
           <p className="text-sm text-dim">
@@ -192,59 +247,65 @@ function InstitutionDetail({ inst }: { inst: InstitutionAgg }) {
               : projectsQ.error}
           </p>
         )}
-        {!projectsQ.loading && !projectsQ.error &&
-          (!entry || entry.projects.length === 0) && (
+        {!projectsQ.loading && !projectsQ.error && all.length === 0 && (
           <p className="text-sm text-dim">No BioProjects found for this institution.</p>
         )}
-        {entry?.projects.map((p) => (
-          <div key={p.accession} className="card mb-2 p-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Link className="link font-medium"
-                href={`/study?id=${encodeURIComponent(p.accession)}`}>
-                {p.title || p.accession}
-              </Link>
-              <span className="font-mono text-xs text-dim">{p.accession}</span>
-              <StateBadge state={p.state} />
+        {all.length > 0 && (
+          <>
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <input className="input w-full max-w-xs" type="search"
+                placeholder="Filter: title, accession, taxon, habitat…"
+                aria-label="Filter projects"
+                value={q}
+                onChange={(e) => { setQ(e.target.value); setPage(1); }} />
+              <select className="input" aria-label="Filter by habitat (ENVO ontology)"
+                value={habitat}
+                onChange={(e) => { setHabitat(e.target.value); setPage(1); }}>
+                <option value="all">All habitats</option>
+                {habitats.map(([label, n]) => (
+                  <option key={label} value={label}>{label} ({n})</option>
+                ))}
+                {noHabitat > 0 && (
+                  <option value="none">No habitat mapped ({noHabitat})</option>
+                )}
+              </select>
+              <select className="input" aria-label="Filter by curation state"
+                value={stateF}
+                onChange={(e) => { setStateF(e.target.value); setPage(1); }}>
+                <option value="all">All curation states</option>
+                <option value="curated">Curated</option>
+                <option value="predicted">Predicted (LLM)</option>
+                <option value="unmapped">Unmapped</option>
+              </select>
+              <select className="input" aria-label="Sort projects"
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value as typeof sort); setPage(1);
+                }}>
+                <option value="runs">Sort: runs</option>
+                <option value="samples">Sort: samples</option>
+                <option value="title">Sort: title</option>
+              </select>
             </div>
-            <p className="mt-1 text-xs text-dim">
-              {p.runs.toLocaleString()} runs · {p.samples.toLocaleString()} samples ·{" "}
-              {(p.bytes / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })} Gb
+            <p className="mb-2 text-xs text-dim" role="status">
+              {filtered.length === 0
+                ? "No projects match these filters."
+                : `Showing ${(cur - 1) * pageSize + 1}–${Math.min(cur * pageSize, filtered.length)} of ${filtered.length}${filtered.length !== all.length ? ` (filtered from ${all.length})` : ""} projects.`}
             </p>
-            {(p.environments.length > 0 || p.keywords.length > 0) && (
-              <div className="mt-2 flex flex-wrap gap-1">
-                {p.environments.map((env) => (
-                  <span key={env} className="badge badge-accent"
-                    title="ENVO habitat (ontology-mapped from the sample organisms)">
-                    {env}
-                  </span>
-                ))}
-                {p.keywords.map((kw) => (
-                  <span key={kw} className="chip"
-                    title="Taxon keyword (deepest Linnean names of the project organisms)">
-                    {kw}
-                  </span>
-                ))}
+            {slice.map((p) => <ProjectCard key={p.accession} p={p} />)}
+            {filtered.length > 0 && (
+              <div className="mt-3">
+                <Pagination page={cur} pageSize={pageSize} total={filtered.length}
+                  onPage={(pg) => setPage(pg)}
+                  onPageSize={(s) => { setPageSize(s); setPage(1); }} />
               </div>
             )}
-            {p.organisms.length > 0 && (
-              <p className="mt-1 text-xs text-dim">
-                Top organisms:{" "}
-                {p.organisms.slice(0, 3).map((o, idx) => (
-                  <span key={o.name}>
-                    {idx > 0 ? ", " : ""}
-                    {o.name} ({o.runs.toLocaleString()})
-                    {o.environment ? ` · ${o.environment}` : ""}
-                  </span>
-                ))}
-                {p.organisms.length > 3 && ` +${p.organisms.length - 3} more`}
+            {entry && entry.projects_count > all.length && (
+              <p className="mt-2 text-xs text-dim">
+                Aggregate capped at {all.length} of {entry.projects_count} projects.
               </p>
             )}
-          </div>
-        ))}
-        {entry && entry.projects_count > entry.projects.length && (
-          <p className="text-xs text-dim">
-            Showing top {entry.projects.length} of {entry.projects_count} projects (ranked by runs).
-          </p>
+          </>
         )}
       </div>
 
@@ -262,6 +323,56 @@ function InstitutionDetail({ inst }: { inst: InstitutionAgg }) {
         </details>
       )}
       <Link className="link" href="/institution">← All institutions</Link>
+    </div>
+  );
+}
+
+// One BioProject card: identity + scale, curation state, ENVO habitat
+// badges (ontology), taxon keyword chips (metadata), top organisms.
+function ProjectCard({ p }: { p: InstitutionProject }) {
+  return (
+    <div className="card mb-2 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <Link className="link font-medium"
+          href={`/study?id=${encodeURIComponent(p.accession)}`}>
+          {p.title || p.accession}
+        </Link>
+        <span className="font-mono text-xs text-dim">{p.accession}</span>
+        <StateBadge state={p.state} />
+      </div>
+      <p className="mt-1 text-xs text-dim">
+        {p.runs.toLocaleString()} runs · {p.samples.toLocaleString()} samples ·{" "}
+        {(p.bytes / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })} Gb
+      </p>
+      {(p.environments.length > 0 || p.keywords.length > 0) && (
+        <div className="mt-2 flex flex-wrap gap-1">
+          {p.environments.map((env) => (
+            <span key={env} className="badge badge-accent"
+              title="ENVO habitat (ontology-mapped from the sample organisms)">
+              {env}
+            </span>
+          ))}
+          {p.keywords.map((kw) => (
+            <span key={kw} className="chip"
+              title="Taxon keyword (deepest Linnean names of the project organisms)">
+              {kw}
+            </span>
+          ))}
+        </div>
+      )}
+      {p.organisms.length > 0 && (
+        <p className="mt-1 text-xs text-dim">
+          Top organisms:{" "}
+          {p.organisms.slice(0, 3).map((o, idx) => (
+            <span key={o.name}>
+              {idx > 0 ? ", " : ""}
+              {o.name} ({o.runs.toLocaleString()})
+              {o.environment ? ` · ${o.environment}` : ""}
+            </span>
+          ))}
+          {p.organisms.length > 3 && ` +${p.organisms.length - 3} more`}
+        </p>
+      )}
     </div>
   );
 }
