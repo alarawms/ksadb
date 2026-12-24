@@ -21,7 +21,7 @@ export function StartHerePacks() {
           <Link key={p.id} href={p.href}
             className="block rounded-lg border border-[var(--border)] p-3 transition-colors hover:border-[var(--accent)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-medium">{p.icon} {p.title}</span>
+              <span className="font-medium">{p.title}</span>
               <span className="badge shrink-0">{p.approx}</span>
             </div>
             <p className="mt-1 text-sm text-[var(--text-dim)]">{p.blurb}</p>
