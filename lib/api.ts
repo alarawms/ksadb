@@ -113,6 +113,8 @@ export interface InstitutionProject {
   samples: number;
   bytes: number;
   state: "curated" | "predicted" | "unmapped";
+  first_date: string | null;
+  last_date: string | null;
   keywords: string[];
   environments: string[];
   organisms: ProjectOrganism[];

@@ -101,14 +101,16 @@ describe("scaleInsight", () => {
     const ip: InstitutionProjectsAgg = {
       "KAUST": { runs: 300, projects_count: 2, projects: [
         { accession: "PRJ1", title: "Coral study", runs: 200, samples: 5,
-          bytes: 0, state: "curated", keywords: [], environments: [],
-          organisms: [] },
+          bytes: 0, state: "curated", first_date: null, last_date: null,
+          keywords: [], environments: [], organisms: [] },
         { accession: "PRJ2", title: null, runs: 100, samples: 2, bytes: 0,
-          state: "curated", keywords: [], environments: [], organisms: [] },
+          state: "curated", first_date: null, last_date: null,
+          keywords: [], environments: [], organisms: [] },
       ] },
       "KAIMRC": { runs: 50, projects_count: 1, projects: [
         { accession: "PRJ3", title: "Small", runs: 50, samples: 1, bytes: 0,
-          state: "predicted", keywords: [], environments: [], organisms: [] },
+          state: "predicted", first_date: null, last_date: null,
+          keywords: [], environments: [], organisms: [] },
       ] },
     };
     const i = scaleInsight(ip)!;
@@ -170,7 +172,8 @@ describe("generateInsights", () => {
       institutionProjects: {
         "KAUST": { runs: 80, projects_count: 1, projects: [
           { accession: "PRJ1", title: "T", runs: 80, samples: 2, bytes: 0,
-            state: "curated", keywords: [], environments: [], organisms: [] },
+            state: "curated", first_date: null, last_date: null,
+            keywords: [], environments: [], organisms: [] },
         ] },
       },
       byEnvironment: {

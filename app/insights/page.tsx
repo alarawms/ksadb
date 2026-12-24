@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { V2PieChart, V2TopBarChart, V2TrendChart } from "@/components/Charts";
+import { CrossFilterExplorer } from "@/components/CrossFilterExplorer";
 import { StatCard } from "@/components/StatCard";
 import { generateInsights, type Insight } from "@/lib/insights";
 import type {
@@ -103,44 +104,53 @@ export default function InsightsPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Insights</h1>
 
-      <InsightCards insights={insights} />
+      <CrossFilterExplorer />
 
-      <ChartCard query={summary} title="Overview">
-        {(s) => (
-          // summary.json can be `{}` before the first sync — fall back to 0s.
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <StatCard label="Runs" value={(s.runs ?? 0).toLocaleString()} />
-            <StatCard label="Studies" value={(s.studies ?? 0).toLocaleString()} />
-            <StatCard label="Samples" value={(s.samples ?? 0).toLocaleString()} />
-            <StatCard
-              label="Total size (Gb)"
-              value={((s.bytes ?? 0) / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })}
-            />
+      <details className="card p-4">
+        <summary className="cursor-pointer font-semibold text-dim">
+          Auto-insights &amp; classic charts
+        </summary>
+        <div className="mt-4 space-y-6">
+          <InsightCards insights={insights} />
+
+          <ChartCard query={summary} title="Overview">
+            {(s) => (
+              // summary.json can be `{}` before the first sync — fall back to 0s.
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <StatCard label="Runs" value={(s.runs ?? 0).toLocaleString()} />
+                <StatCard label="Studies" value={(s.studies ?? 0).toLocaleString()} />
+                <StatCard label="Samples" value={(s.samples ?? 0).toLocaleString()} />
+                <StatCard
+                  label="Total size (Gb)"
+                  value={((s.bytes ?? 0) / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })}
+                />
+              </div>
+            )}
+          </ChartCard>
+
+          <ChartCard query={byMonth} title={"Runs & bytes per month"}>
+            {(rows) => <V2TrendChart data={rows} />}
+          </ChartCard>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <ChartCard query={byCountry} title="Top 20 countries">
+              {(rows) => <V2TopBarChart data={rows} title="" />}
+            </ChartCard>
+            <ChartCard query={bySubmitter} title="Top 20 submitters">
+              {(rows) => <V2TopBarChart data={rows} title="" />}
+            </ChartCard>
+            <ChartCard query={byOrganism} title="Top 20 organisms">
+              {(rows) => <V2TopBarChart data={rows} title="" />}
+            </ChartCard>
+            <ChartCard query={byPlatform} title="Platforms">
+              {(rows) => <V2PieChart data={rows} title="" />}
+            </ChartCard>
+            <ChartCard query={byStrategy} title="Library strategies">
+              {(rows) => <V2PieChart data={rows} title="" />}
+            </ChartCard>
           </div>
-        )}
-      </ChartCard>
-
-      <ChartCard query={byMonth} title={"Runs & bytes per month"}>
-        {(rows) => <V2TrendChart data={rows} />}
-      </ChartCard>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard query={byCountry} title="Top 20 countries">
-          {(rows) => <V2TopBarChart data={rows} title="" />}
-        </ChartCard>
-        <ChartCard query={bySubmitter} title="Top 20 submitters">
-          {(rows) => <V2TopBarChart data={rows} title="" />}
-        </ChartCard>
-        <ChartCard query={byOrganism} title="Top 20 organisms">
-          {(rows) => <V2TopBarChart data={rows} title="" />}
-        </ChartCard>
-        <ChartCard query={byPlatform} title="Platforms">
-          {(rows) => <V2PieChart data={rows} title="" />}
-        </ChartCard>
-        <ChartCard query={byStrategy} title="Library strategies">
-          {(rows) => <V2PieChart data={rows} title="" />}
-        </ChartCard>
-      </div>
+        </div>
+      </details>
     </div>
   );
 }

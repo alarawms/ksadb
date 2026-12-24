@@ -165,7 +165,8 @@ def test_build_institution_projects_merges_and_enriches():
     }
     proj_rows = [
         {"name": "KAUST", "accession": "PRJ1", "title": "T", "runs": 10,
-         "samples": 2, "bytes": 100},
+         "samples": 2, "bytes": 100,
+         "first_date": "2022-03-14", "last_date": "2024-06-02"},
         # alias-decorated raw postdates the map: bare-name fallback applies
         {"name": "KAUST;LAB", "accession": "PRJ2", "title": None, "runs": 4,
          "samples": 1, "bytes": 10},
@@ -192,6 +193,10 @@ def test_build_institution_projects_merges_and_enriches():
     assert p["organisms"][0]["runs"] == 6
     assert p["organisms"][0]["environment"] == "coral reef"
     assert inst["projects"][1]["state"] == "curated"  # fallback kept state
+    # study-date columns carry through; a missing date degrades to null
+    assert p["first_date"] == "2022-03-14"
+    assert p["last_date"] == "2024-06-02"
+    assert inst["projects"][1]["first_date"] is None
 
 
 def test_build_institution_projects_degrades_without_artifacts():

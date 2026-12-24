@@ -93,7 +93,9 @@ INSTITUTION_PROJECTS_SQL = (
     "SELECT sub.center_name AS name, st.accession AS accession, "
     "MAX(st.title) AS title, COUNT(*) AS runs, "
     "COUNT(DISTINCT r.biosample_accession) AS samples, "
-    "COALESCE(SUM(r.bytes),0) AS bytes "
+    "COALESCE(SUM(r.bytes),0) AS bytes, "
+    "MIN(st.submitted_date) AS first_date, "
+    "MAX(st.submitted_date) AS last_date "
     "FROM ena_runs r "
     "JOIN samples s ON s.biosample_accession = r.biosample_accession "
     "JOIN studies st ON st.accession = r.study_accession "
@@ -319,6 +321,8 @@ def _build_institution_projects(proj_rows, org_rows, cmap, taxa, org_env,
             "samples": int(row.get("samples") or 0),
             "bytes": int(row.get("bytes") or 0),
             "state": state,
+            "first_date": row.get("first_date") or None,
+            "last_date": row.get("last_date") or None,
             "keywords": keywords,
             "environments": environments,
             "organisms": [
