@@ -4,15 +4,16 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 import {
-  Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer,
-  Sankey, Scatter, ScatterChart, Tooltip, Treemap, XAxis, YAxis,
+  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart,
+  ReferenceArea, ResponsiveContainer, Sankey, Scatter, ScatterChart, Tooltip,
+  Treemap, XAxis, YAxis,
 } from "recharts";
 
-import type { InstitutionProjectsAgg } from "@/lib/api";
+import type { ByMonthDimAgg, InstitutionProjectsAgg } from "@/lib/api";
 import { useQuery } from "@/lib/useQuery";
 import {
-  aggregateDimension, applyFilters, EMPTY_FILTERS, flattenProjects,
-  sliceTotals, toggleFilter, UNLIMITED,
+  aggregateDimension, applyFilters, clearMonth, EMPTY_FILTERS, flattenProjects,
+  setMonthRange, sliceTotals, toggleFilter, toggleMonth, UNLIMITED,
   type CrossFilterState, type FactProject, type FilterDim,
 } from "@/lib/crossfilter";
 
@@ -34,6 +35,9 @@ const STATE_COLORS: Record<string, string> = {
   unmapped: "#e5484d",
 };
 const DIM_FILL = "color-mix(in srgb, var(--accent) 35%, transparent)";
+const AREA_COLORS = [
+  "var(--accent)", "#f5a524", "#8b5cf6", "#22c55e", "#38bdf8",
+];
 
 function ChartPanel({ title, hint, children, full = false }: {
   title: string; hint?: string; children: React.ReactNode; full?: boolean;
@@ -80,6 +84,10 @@ function clickKey(d: unknown): string | null {
 
 export function CrossFilterExplorer() {
   const q = useQuery<InstitutionProjectsAgg>("/v2/stats/institution-projects");
+  const mdQ = useQuery<ByMonthDimAgg>("/v2/stats/by-month-dim");
+  const md = mdQ.data ?? null;
+  const [timelineView, setTimelineView] =
+    useState<"habitats" | "institutions">("habitats");
   const all = useMemo(() => flattenProjects(q.data), [q.data]);
   const [f, setF] = useState<CrossFilterState>(EMPTY_FILTERS);
   const toggle = (dim: FilterDim, value: string) =>
@@ -114,6 +122,34 @@ export function CrossFilterExplorer() {
     aggregateDimension(applyFilters(all, f, "month"), "month")
       .find((r) => r.key === UNLIMITED)?.runs ?? 0,
   [all, f]);
+
+  const toggleMonthValue = (m: string) => setF((cur) => toggleMonth(cur, m));
+  const setRange = (from: string, to: string) =>
+    setF((cur) => setMonthRange(cur, from || null, to || null));
+
+  // Stacked timeline series: top-5 keys of the selected dimension by total
+  // runs, at run-month grain from the by-month-dim aggregate. Without it
+  // (404 until the nightly sync builds it) the panel falls back to the
+  // fact-table month bars — an honest degradation, never a fake chart.
+  const timelineData = useMemo(() => {
+    if (!md) return null;
+    const dim = timelineView === "habitats" ? md.habitat : md.institution;
+    const totals = new Map<string, number>();
+    for (const m of md.months) {
+      for (const [k, v] of Object.entries(dim[m] ?? {})) {
+        totals.set(k, (totals.get(k) ?? 0) + v);
+      }
+    }
+    const top = [...totals.entries()].sort((a, b) => b[1] - a[1])
+      .slice(0, 5).map(([k]) => k);
+    if (top.length === 0) return null;
+    const data = md.months.map((m) => {
+      const row: Record<string, string | number> = { month: m };
+      for (const k of top) row[k] = dim[m]?.[k] ?? 0;
+      return row;
+    });
+    return { top, data };
+  }, [md, timelineView]);
 
   // Sankey: institution → habitat flows over the filtered set, capped to
   // the top 10 institutions / 12 habitats by runs so it stays readable.
@@ -172,12 +208,21 @@ export function CrossFilterExplorer() {
     );
   }
 
-  const activeDims: { dim: FilterDim; label: string; value: string }[] = [];
+  const activeDims: { dim: string; label: string; value: string }[] = [];
   if (f.habitat) activeDims.push({ dim: "habitat", label: "habitat", value: f.habitat });
   if (f.institution) activeDims.push({ dim: "institution", label: "institution", value: f.institution });
   if (f.state) activeDims.push({ dim: "state", label: "state", value: f.state });
   if (f.keyword) activeDims.push({ dim: "keyword", label: "keyword", value: f.keyword });
-  if (f.month) activeDims.push({ dim: "month", label: "month", value: f.month });
+  if (f.monthFrom || f.monthTo) {
+    const single = f.monthFrom && f.monthFrom === f.monthTo;
+    activeDims.push({
+      dim: "month-range",
+      label: single ? "month" : "months",
+      value: single
+        ? f.monthFrom!
+        : `${f.monthFrom ?? "start"}..${f.monthTo ?? "now"}`,
+    });
+  }
 
   const scatterData = filtered.slice(0, 800);
   // Treemap labels/clicks read the `name` field; DimRow carries `key`.
@@ -190,7 +235,10 @@ export function CrossFilterExplorer() {
         {activeDims.map(({ dim, label, value }) => (
           <button key={dim} type="button" className="btn btn-accent text-xs"
             title={`Clear the ${label} filter`}
-            onClick={() => toggle(dim, value)}>
+            onClick={() => {
+              if (dim === "month-range") setF(clearMonth);
+              else toggle(dim as FilterDim, value);
+            }}>
             {label}: {value} ×
           </button>
         ))}
@@ -246,26 +294,100 @@ export function CrossFilterExplorer() {
 
       <ChartPanel title="Timeline — runs per study month"
         hint="click a month to filter" full>
-        <ResponsiveContainer width="100%" height={220}>
-          <BarChart data={monthRows} margin={{ left: 8, right: 8 }}>
-            <CartesianGrid {...GRID} vertical={false} />
-            <XAxis dataKey="key" stroke="var(--border)" tick={TICK}
-              interval={Math.max(0, Math.ceil(monthRows.length / 14) - 1)} />
-            <YAxis stroke="var(--border)" tick={TICK} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
-            <Bar dataKey="runs" name="runs" isAnimationActive={false}
-              cursor="pointer"
-              onClick={(d: unknown) => {
-                const k = clickKey(d);
-                if (k) toggle("month", k);
-              }}>
-              {monthRows.map((r) => (
-                <Cell key={r.key}
-                  fill={r.key === f.month ? "var(--accent)" : DIM_FILL} />
+        {md && timelineData ? (
+          <>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <button type="button"
+                className={`btn text-[11px] ${timelineView === "habitats" ? "btn-accent" : ""}`}
+                onClick={() => setTimelineView("habitats")}>
+                Habitats
+              </button>
+              <button type="button"
+                className={`btn text-[11px] ${timelineView === "institutions" ? "btn-accent" : ""}`}
+                onClick={() => setTimelineView("institutions")}>
+                Institutions
+              </button>
+              <span className="ml-auto flex items-center gap-1 text-[11px] text-dim">
+                range:
+                <select className="input py-0.5 text-[11px]"
+                  aria-label="Range from month"
+                  value={f.monthFrom ?? ""}
+                  onChange={(e) => setRange(e.target.value, f.monthTo ?? "")}>
+                  <option value="">any</option>
+                  {md.months.map((m) => <option key={m} value={m}>{m}</option>)}
+                </select>
+                to
+                <select className="input py-0.5 text-[11px]"
+                  aria-label="Range to month"
+                  value={f.monthTo ?? ""}
+                  onChange={(e) => setRange(f.monthFrom ?? "", e.target.value)}>
+                  <option value="">any</option>
+                  {md.months.map((m) => <option key={m} value={m}>{m}</option>)}
+                </select>
+              </span>
+            </div>
+            <ResponsiveContainer width="100%" height={240}>
+              <AreaChart data={timelineData.data} margin={{ left: 8, right: 8 }}
+                onClick={(st: unknown) => {
+                  const s = st as { activeLabel?: string | number } | undefined;
+                  const m = s?.activeLabel != null ? String(s.activeLabel) : null;
+                  if (m) toggleMonthValue(m);
+                }}>
+                <CartesianGrid {...GRID} vertical={false} />
+                <XAxis dataKey="month" stroke="var(--border)" tick={TICK}
+                  interval={Math.max(0, Math.ceil(timelineData.data.length / 14) - 1)} />
+                <YAxis stroke="var(--border)" tick={TICK} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                {(f.monthFrom || f.monthTo) && (
+                  <ReferenceArea
+                    x1={f.monthFrom ?? timelineData.data[0].month}
+                    x2={f.monthTo ?? timelineData.data[timelineData.data.length - 1].month}
+                    fill="var(--accent)" fillOpacity={0.08}
+                    stroke="var(--accent)" strokeOpacity={0.4} />
+                )}
+                {timelineData.top.map((k, i) => (
+                  <Area key={k} type="monotone" dataKey={k} stackId="1"
+                    stroke={AREA_COLORS[i % AREA_COLORS.length]}
+                    fill={AREA_COLORS[i % AREA_COLORS.length]}
+                    fillOpacity={0.45} isAnimationActive={false} />
+                ))}
+              </AreaChart>
+            </ResponsiveContainer>
+            <div className="mt-2 flex flex-wrap gap-3 text-[11px]">
+              {timelineData.top.map((k, i) => (
+                <span key={k} className="flex items-center gap-1">
+                  <span aria-hidden
+                    className="inline-block h-2 w-2 rounded-sm"
+                    style={{ background: AREA_COLORS[i % AREA_COLORS.length] }} />
+                  {k}
+                </span>
               ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+            </div>
+          </>
+        ) : (
+          <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={monthRows} margin={{ left: 8, right: 8 }}>
+              <CartesianGrid {...GRID} vertical={false} />
+              <XAxis dataKey="key" stroke="var(--border)" tick={TICK}
+                interval={Math.max(0, Math.ceil(monthRows.length / 14) - 1)} />
+              <YAxis stroke="var(--border)" tick={TICK} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Bar dataKey="runs" name="runs" isAnimationActive={false}
+                cursor="pointer"
+                onClick={(d: unknown) => {
+                  const k = clickKey(d);
+                  if (k) toggleMonthValue(k);
+                }}>
+                {monthRows.map((r) => (
+                  <Cell key={r.key}
+                    fill={f.monthFrom && r.key >= f.monthFrom &&
+                      (!f.monthTo || r.key <= f.monthTo)
+                      ? "var(--accent)" : DIM_FILL} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        )}
         {unknownMonthRuns > 0 && (
           <p className="mt-1 text-[10px] text-dim">
             + {unknownMonthRuns.toLocaleString()} runs from projects with no

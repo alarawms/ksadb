@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  UNLIMITED, aggregateDimension, applyFilters, EMPTY_FILTERS, flattenProjects,
-  projectMonth, sliceTotals, toggleFilter,
+  UNLIMITED, aggregateDimension, applyFilters, clearMonth, EMPTY_FILTERS,
+  flattenProjects, projectMonth, setMonthRange, sliceTotals, toggleFilter,
+  toggleMonth,
   type CrossFilterState, type FactProject,
 } from "./crossfilter";
 import type { InstitutionProjectsAgg } from "./api";
@@ -77,9 +78,18 @@ describe("applyFilters", () => {
     const f2: CrossFilterState = { ...f, state: "curated" };
     expect(applyFilters(flat, f2).map((p) => p.accession)).toEqual(["PRJ1"]);
   });
-  it("month filter excludes null first_date projects", () => {
-    const f: CrossFilterState = { ...EMPTY_FILTERS, month: "2024-07" };
+  it("month range filter excludes null first_date projects", () => {
+    const f: CrossFilterState = {
+      ...EMPTY_FILTERS, monthFrom: "2024-07", monthTo: "2024-07",
+    };
     expect(applyFilters(flat, f).map((p) => p.accession)).toEqual(["PRJ3"]);
+  });
+  it("month range is inclusive on both ends", () => {
+    const f: CrossFilterState = {
+      ...EMPTY_FILTERS, monthFrom: "2023-05", monthTo: "2024-07",
+    };
+    expect(applyFilters(flat, f).map((p) => p.accession).sort())
+      .toEqual(["PRJ1", "PRJ3"]);
   });
   it("keyword filter is case-insensitive", () => {
     const f: CrossFilterState = { ...EMPTY_FILTERS, keyword: "escherichia" };
@@ -121,6 +131,28 @@ describe("aggregateDimension", () => {
   it("sorts by runs desc", () => {
     const rows = aggregateDimension(flat, "keyword");
     expect(rows[0].runs).toBeGreaterThanOrEqual(rows[rows.length - 1].runs);
+  });
+});
+
+describe("month helpers", () => {
+  it("toggleMonth sets a single-month range; a repeat click clears it", () => {
+    let f = toggleMonth(EMPTY_FILTERS, "2024-06");
+    expect(f).toMatchObject({ monthFrom: "2024-06", monthTo: "2024-06" });
+    f = toggleMonth(f, "2024-06");
+    expect(f.monthFrom).toBeNull();
+    expect(f.monthTo).toBeNull();
+  });
+  it("setMonthRange widens; both ends empty clears", () => {
+    let f = setMonthRange(EMPTY_FILTERS, "2024-01", "2024-08");
+    expect(f).toMatchObject({ monthFrom: "2024-01", monthTo: "2024-08" });
+    f = setMonthRange(f, null, null);
+    expect(f.monthFrom).toBeNull();
+    expect(f.monthTo).toBeNull();
+  });
+  it("clearMonth empties both ends", () => {
+    const f = clearMonth(toggleMonth(EMPTY_FILTERS, "2024-06"));
+    expect(f.monthFrom).toBeNull();
+    expect(f.monthTo).toBeNull();
   });
 });
 

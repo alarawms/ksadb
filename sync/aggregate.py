@@ -104,6 +104,23 @@ INSTITUTION_PROJECTS_SQL = (
     "GROUP BY sub.center_name, st.accession"
 )
 
+# Month × dimension scan for the timeline aggregates. One Saudi-scoped scan
+# feeds habitat/institution/state/total month breakdowns; NULL organisms are
+# kept (they still count toward totals/institution/state) so the month
+# totals stay consistent with by-month.json. Rows without a submitted_date
+# cannot be placed on the timeline and are excluded by the SQL itself.
+MONTH_DIM_SQL = (
+    "SELECT substr(st.submitted_date, 1, 7) AS month, "
+    "sub.center_name AS name, st.accession AS accession, "
+    "s.organism AS organism, MAX(s.tax_id) AS tax_id, COUNT(*) AS runs "
+    "FROM ena_runs r "
+    "JOIN samples s ON s.biosample_accession = r.biosample_accession "
+    "JOIN studies st ON st.accession = r.study_accession "
+    "JOIN submitters sub ON sub.id = st.submitter_id "
+    "WHERE s.country = 'SA' AND st.submitted_date IS NOT NULL "
+    "GROUP BY 1, 2, 3, 4"
+)
+
 # One (study, organism) scan serves BOTH the per-project top organisms and
 # the global environment profile (sum runs per organism across studies).
 PROJECT_ORGANISMS_SQL = (
@@ -380,6 +397,62 @@ def _build_by_environment(org_rows, org_env, top=15):
     return {"coverage": coverage, "environments": envs[:top]}
 
 
+def _build_month_dim(rows, cmap, org_env, max_institutions=15):
+    """Runs per study month × {total, habitat, institution, state}.
+
+    rows: (month, center_name, accession, organism) groups from
+    MONTH_DIM_SQL. Institutions canonicalise + carry state through the
+    center-name map (alias-decorated raws retry the bare name, same rule
+    as the institution-projects builder); habitats come from the O1
+    organism map and count only 'environment'-status labels (same rule as
+    by-environment). NULL-organism rows still feed total/institution/
+    state. Institutions per month are capped to the top-N by runs.
+    """
+    total: dict = {}
+    habitat: dict = {}
+    institution: dict = {}
+    state: dict = {}
+    for row in rows:
+        month = row.get("month")
+        if not month:
+            continue
+        runs = int(row.get("runs") or 0)
+        total[month] = total.get(month, 0) + runs
+        raw = row.get("name")
+        if raw:
+            v = cmap.get(raw) if cmap else None
+            if v is None and cmap:
+                bare = _bare_center_name(raw)
+                if bare and bare != raw:
+                    v = cmap.get(bare)
+            if v and v.get("canonical"):
+                canon = v["canonical"]
+                st = v.get("state", "predicted")
+            else:
+                canon = _bare_center_name(raw) or str(raw)
+                st = "unmapped"
+            if canon:
+                institution.setdefault(month, {})
+                institution[month][canon] = (
+                    institution[month].get(canon, 0) + runs)
+                state.setdefault(month, {})
+                state[month][st] = state[month].get(st, 0) + runs
+        org = row.get("organism")
+        if org and org_env:
+            oe = org_env.get(org)
+            if isinstance(oe, dict) and oe.get("status") == "environment":
+                label = oe.get("label") or oe.get("envo") or "unknown"
+                habitat.setdefault(month, {})
+                habitat[month][label] = habitat[month].get(label, 0) + runs
+    months = sorted(total)
+    inst_out: dict = {}
+    for m, d in institution.items():
+        top = sorted(d.items(), key=lambda kv: -kv[1])[:max_institutions]
+        inst_out[m] = dict(top)
+    return {"months": months, "total": total, "habitat": habitat,
+            "institution": inst_out, "state": state}
+
+
 def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
                    base_url=DEFAULT_BASE_URL, batch=None):
     out = []
@@ -441,6 +514,12 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
         env_profile = _build_by_environment(org_rows, org_env)
         path = Path(out_dir) / "by-environment.json"
         path.write_text(json.dumps(env_profile))
+        out.append(path)
+        # Month × dimension timeline aggregate (third scan in this block).
+        md_rows = _d1_rows(http, url, headers, MONTH_DIM_SQL)
+        month_dim = _build_month_dim(md_rows, cmap, org_env)
+        path = Path(out_dir) / "by-month-dim.json"
+        path.write_text(json.dumps(month_dim))
         out.append(path)
     except Exception as exc:  # noqa: BLE001 — non-fatal by design
         print(f"WARNING: project/environment aggregates skipped "

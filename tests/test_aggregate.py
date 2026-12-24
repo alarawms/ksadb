@@ -138,14 +138,56 @@ def test_load_center_name_map_reads_committed_artifact():
 
 
 from sync.aggregate import (_build_institution_projects, _build_by_environment,
-                            INSTITUTION_PROJECTS_SQL, PROJECT_ORGANISMS_SQL)
+                            _build_month_dim, INSTITUTION_PROJECTS_SQL,
+                            MONTH_DIM_SQL, PROJECT_ORGANISMS_SQL)
 
 
 def test_project_sqls_are_saudi_scoped():
-    for sql in (INSTITUTION_PROJECTS_SQL, PROJECT_ORGANISMS_SQL):
+    for sql in (INSTITUTION_PROJECTS_SQL, PROJECT_ORGANISMS_SQL, MONTH_DIM_SQL):
         assert "JOIN samples s" in sql
         assert "s.country = 'SA'" in sql
         assert "GROUP BY" in sql
+
+
+def test_build_month_dim_pivots_totals_habitat_institution_state():
+    cmap = {
+        "KAUST": {"canonical": "King Abdullah University of Science and Technology",
+                  "state": "curated"},
+    }
+    org_env = {"Staphylococcus": {"status": "environment", "label": "soil"}}
+    rows = [
+        # organism row feeds habitat; the NULL-organism row still feeds
+        # total/institution/state (month totals stay consistent with by-month)
+        {"month": "2024-01", "name": "KAUST", "accession": "PRJ1",
+         "organism": "Staphylococcus", "tax_id": 1280, "runs": 10},
+        {"month": "2024-01", "name": "KAUST", "accession": "PRJ1",
+         "organism": None, "tax_id": None, "runs": 5},
+        {"month": "2024-02", "name": "KAIMRC", "accession": "PRJ2",
+         "organism": "Coriobacteriaceae", "tax_id": 561, "runs": 7},
+    ]
+    md = _build_month_dim(rows, cmap, org_env)
+    assert md["months"] == ["2024-01", "2024-02"]
+    assert md["total"] == {"2024-01": 15, "2024-02": 7}
+    assert md["habitat"] == {"2024-01": {"soil": 10}}
+    assert md["institution"]["2024-01"] == {
+        "King Abdullah University of Science and Technology": 15}
+    # KAIMRC is not in the map: bare-name canonical + unmapped state
+    assert md["institution"]["2024-02"] == {"KAIMRC": 7}
+    assert md["state"]["2024-01"] == {"curated": 15}
+    assert md["state"]["2024-02"] == {"unmapped": 7}
+
+
+def test_build_month_dim_caps_institutions_per_month():
+    rows = [
+        {"month": "2024-01", "name": f"INST{i}", "accession": f"PRJ{i}",
+         "organism": None, "tax_id": None, "runs": i + 1}
+        for i in range(20)
+    ]
+    md = _build_month_dim(rows, {}, {}, max_institutions=5)
+    assert len(md["institution"]["2024-01"]) == 5
+    # the cap keeps the biggest five
+    top = sorted(md["institution"]["2024-01"].values(), reverse=True)
+    assert top == [20, 19, 18, 17, 16]
 
 
 def test_build_institution_projects_merges_and_enriches():

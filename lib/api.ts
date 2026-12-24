@@ -126,6 +126,16 @@ export interface InstitutionProjectsEntry {
 }
 export type InstitutionProjectsAgg = Record<string, InstitutionProjectsEntry>;
 
+// Month × dimension timeline aggregate: runs per study month split by
+// ENVO habitat / canonical institution (top-N per month) / curation state.
+export interface ByMonthDimAgg {
+  months: string[];
+  total: Record<string, number>;
+  habitat: Record<string, Record<string, number>>;
+  institution: Record<string, Record<string, number>>;
+  state: Record<string, Record<string, number>>;
+}
+
 // Global habitat profile: runs per ENVO term + O1 coverage breakdown.
 export interface EnvironmentRow {
   label: string;

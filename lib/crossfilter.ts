@@ -19,14 +19,20 @@ export interface CrossFilterState {
   institution: string | null;
   state: string | null;
   keyword: string | null;
-  month: string | null; // "YYYY-MM" from first_date
+  // Month range (inclusive, "YYYY-MM") from first_date. A single month =
+  // from === to (what a timeline click sets); a widened range comes from
+  // the timeline's from/to selects. Null-month projects are excluded when
+  // a range is active — they cannot be placed on the timeline.
+  monthFrom: string | null;
+  monthTo: string | null;
 }
 
 export const EMPTY_FILTERS: CrossFilterState = {
-  habitat: null, institution: null, state: null, keyword: null, month: null,
+  habitat: null, institution: null, state: null, keyword: null,
+  monthFrom: null, monthTo: null,
 };
 
-export type FilterDim = keyof CrossFilterState;
+export type FilterDim = "habitat" | "institution" | "state" | "keyword";
 
 export const UNLIMITED = "__unknown__"; // month bucket for null first_date
 
@@ -35,6 +41,30 @@ export function toggleFilter(
   cur: CrossFilterState, dim: FilterDim, value: string,
 ): CrossFilterState {
   return { ...cur, [dim]: cur[dim] === value ? null : value };
+}
+
+/** Timeline click: single-month range; a repeat click on the same month clears. */
+export function toggleMonth(
+  cur: CrossFilterState, month: string,
+): CrossFilterState {
+  const same = cur.monthFrom === month && cur.monthTo === month;
+  return same
+    ? { ...cur, monthFrom: null, monthTo: null }
+    : { ...cur, monthFrom: month, monthTo: month };
+}
+
+/** Widen/narrow the month range (from/to selects). Both ends empty clears. */
+export function setMonthRange(
+  cur: CrossFilterState, from: string | null, to: string | null,
+): CrossFilterState {
+  if (!from && !to) {
+    return { ...cur, monthFrom: null, monthTo: null };
+  }
+  return { ...cur, monthFrom: from, monthTo: to };
+}
+
+export function clearMonth(cur: CrossFilterState): CrossFilterState {
+  return { ...cur, monthFrom: null, monthTo: null };
 }
 
 /** Flatten the per-institution aggregate into one fact table. */
@@ -63,16 +93,28 @@ function matches(p: FactProject, f: CrossFilterState): boolean {
       !p.keywords.some((k) => k.toLowerCase() === f.keyword!.toLowerCase())) {
     return false;
   }
-  if (f.month && projectMonth(p) !== f.month) return false;
+  if (f.monthFrom || f.monthTo) {
+    const m = projectMonth(p);
+    if (!m) return false;
+    if (f.monthFrom && m < f.monthFrom) return false;
+    if (f.monthTo && m > f.monthTo) return false;
+  }
   return true;
 }
 
 /** AND across dimensions. `except` skips one dimension (cross-filter
- * rollups: a view sees the selection it owns). */
+ * rollups: a view sees the selection it owns); "month" clears both range
+ * ends. */
 export function applyFilters(
-  projects: FactProject[], f: CrossFilterState, except?: FilterDim | null,
+  projects: FactProject[], f: CrossFilterState,
+  except?: FilterDim | "month" | null,
 ): FactProject[] {
-  const eff = except ? { ...f, [except]: null } as CrossFilterState : f;
+  let eff = f;
+  if (except === "month") {
+    eff = { ...f, monthFrom: null, monthTo: null };
+  } else if (except) {
+    eff = { ...f, [except]: null } as CrossFilterState;
+  }
   return projects.filter((p) => matches(p, eff));
 }
 
