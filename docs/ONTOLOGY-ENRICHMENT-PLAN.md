@@ -1,6 +1,14 @@
 # Ontology Enrichment Plan (OE-PLAN)
 
-Status: DRAFT 1 — proposed next workstream after UI/UX P1–P3 merge.
+Status: APPROVED (owner decisions 2026-12-24) — O1 starts on
+`feat/ontology-enrichment`, a fresh branch off `main` after the UI/UX
+P1–P3 merge (Q1 resolved: trunk-based; the `feat/rdf-linked-data` branch
+stays focused on KG serving). ENVO = latest release (Q2). Environment
+facets surface on ALL result pages — search/explore plus
+institution/compare (Q3). Two new owner requirements folded in as
+increments O5 (institution canonical display) and O6 (project about
+from source).
+
 Scope: enrich the KSADB corpus with external ontology vocabulary (ENVO,
 NCBI Taxonomy, later Uberon/DO) **without ever mutating original data** —
 all enrichment lands as FHRS overlay events, per the standing owner rule.
@@ -137,6 +145,59 @@ export as CORRECTIONS-plane triples. Acceptance:
 - [ ] applied annotations appear in Fuseki SPARQL results (overlay plane)
 - [ ] originals remain byte-identical (frozen-plane regression check)
 
+### O5 — Institution canonical display (owner requirement, 2026-12-24)
+Institution names must show whether they are **curated** (human-validated
+canonical name, from FHRS institution curation / SKOS plane) or
+**predicted** (raw ENA center_name, or an auto/LLM-suggested match not
+yet human-confirmed).
+
+Data path: FHRS curation results (approve_geo institution overlays, SKOS
+institution records) → new R2 aggregate `institutions.json` mapping raw
+center_name → { canonical_name, status: curated|predicted, evidence } →
+served like the other aggregates (cachedJson).
+
+UI: `/institution` page, the table's submitter cells, the preview drawer
+and the compare page all badge the state — "curated" (confirmed) vs
+"predicted" (raw/auto) — with the canonical name shown when one exists;
+the raw center_name stays visible (never hidden, never mutated). The
+badge is text-first (colour is decoration only, P3 convention).
+
+Overlay discipline: canonical names are overlay events attributed to
+`curated` or `llm-curation`; the star table's raw center_name is frozen.
+
+Acceptance:
+- [ ] every submitter row on /institution carries a curated/predicted state
+- [ ] canonical name shown with evidence link where curation exists;
+      predicted rows visibly marked as unconfirmed
+- [ ] aggregate cross-check: curated count matches FHRS applied
+      institution overlays
+- [ ] originals byte-identical (frozen-plane regression check)
+
+### O6 — Project about from source (owner requirement, 2026-12-24)
+The project-level view (`/project`) should show the project's about/description
+populated from the original source (ENA project records / NCBI BioProject),
+not hand-written copy.
+
+Data path: sync pulls per-study descriptions (ENA portal `study_abstract`
+or NCBI BioProject description — bounded: 774 studies, small payload) →
+additive `studies.description` column (quota-safe migration) → `/project`
+renders an About section with source attribution (ENA/NCBI + retrieval
+date) and a "read more on ENA/NCBI" external link.
+
+Hygiene: strip HTML to plain text, truncate with disclosure for long
+abstracts; description absent → honest "no description available" state
+(missing-value semantics, P1-⑦ convention); description is source data —
+displayed as-is, never rewritten (frozen-plane discipline).
+
+Acceptance:
+- [ ] `/project` shows the source description with attribution + link
+- [ ] additive migration applies quota-safe; sync refreshes descriptions
+      incrementally (watermark on description changes where ENA exposes one)
+- [ ] long abstracts truncate with disclosure; absent descriptions degrade
+      honestly
+- [ ] descriptions render safely (no HTML injection — plain-text sanitised
+      at ingest)
+
 ## 6. Quota & cost analysis
 
 - All new reads happen at **sync time** (off-peak) or via **R2
@@ -158,10 +219,17 @@ export as CORRECTIONS-plane triples. Acceptance:
 | Facet counts drift from search totals | O2 acceptance cross-checks 3 habitats against filtered-search counts |
 | Overlay/KG plane divergence | existing two-plane export discipline; fhrs-rdf regression tests extended to annotations |
 
-## 8. Open questions (for the owner)
+## 8. Owner decisions (resolved 2026-12-24)
 
-1. Start O1 on `feat/rdf-linked-data` (KG territory) or a fresh branch
-   off main after the UI branch merges?
-2. ENVO edition to vendor (latest release vs. a pinned snapshot)?
-3. Should environment facets also surface on /institution and /compare
-   pages, or search/explore only for the first pass?
+1. **Branch**: O1 starts on `feat/ontology-enrichment`, a fresh branch
+   off `main` (trunk-based; `feat/rdf-linked-data` stays focused on KG
+   serving). — resolved by agent per owner delegation ("choose the best
+   approach").
+2. **ENVO edition**: latest release, vendored as a pinned snapshot at O1
+   time (commit/date recorded in the mapping file).
+3. **Facet scope**: ALL result surfaces — search/explore plus
+   institution/compare.
+4. **Institution names**: curated vs predicted state must be visible and
+   highlighted everywhere institutions appear (→ O5).
+5. **Project about**: populated from the original source (ENA/NCBI),
+   with attribution (→ O6).
