@@ -73,8 +73,8 @@ function ProjectTooltip({ active, payload }: {
 function clickKey(d: unknown): string | null {
   if (!d || typeof d !== "object") return null;
   const o = d as Record<string, unknown>;
-  const cand = (o.name ?? (o.payload as Record<string, unknown> | undefined)?.name)
-    ?? (o.key as string | undefined);
+  const payload = o.payload as Record<string, unknown> | undefined;
+  const cand = o.name ?? payload?.name ?? o.key ?? payload?.key;
   return cand == null ? null : String(cand);
 }
 
@@ -180,6 +180,8 @@ export function CrossFilterExplorer() {
   if (f.month) activeDims.push({ dim: "month", label: "month", value: f.month });
 
   const scatterData = filtered.slice(0, 800);
+  // Treemap labels/clicks read the `name` field; DimRow carries `key`.
+  const treemapData = habitatRows.map((r) => ({ ...r, name: r.key }));
 
   return (
     <div className="space-y-4">
@@ -208,7 +210,7 @@ export function CrossFilterExplorer() {
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartPanel title="Habitats (ENVO)" hint="click a tile to filter">
           <ResponsiveContainer width="100%" height={300}>
-            <Treemap data={habitatRows} dataKey="runs" stroke="var(--surface)"
+            <Treemap data={treemapData} dataKey="runs" stroke="var(--surface)"
               isAnimationActive={false}
               onClick={(d: unknown) => {
                 const k = clickKey(d);
