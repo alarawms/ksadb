@@ -138,15 +138,23 @@ def _build_institutions(rows, cmap):
                 m["state"] = "curated"
             if saudi:
                 m["is_saudi"] = True
-            m["is_institution"] = m["is_institution"] and isi
+            m["_inst"][0 if isi else 1] += 1
             if len(m["raw_variants"]) < 60:
                 m["raw_variants"].append(raw)
         else:
             merged[key] = {"name": canon, "runs": runs, "studies": studies,
                            "total_bases": bases, "state": state,
-                           "is_saudi": saudi, "is_institution": isi,
-                           "raw_variants": [raw]}
-    out = sorted(merged.values(), key=lambda r: -r["runs"])
+                           "is_saudi": saudi, "raw_variants": [raw],
+                           "_inst": [1 if isi else 0, 0 if isi else 1]}
+    out = []
+    for m in merged.values():
+        t, f = m.pop("_inst")
+        # non-institute only on a STRICT false majority: one noisy source
+        # must not taint a canonical the rest of the evidence calls an
+        # institution (observed: KAIMRC, 12 true sources vs 1 false).
+        m["is_institution"] = not (f > t)
+        out.append(m)
+    out.sort(key=lambda r: -r["runs"])
     return out[:200]
 
 

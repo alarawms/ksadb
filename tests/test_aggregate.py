@@ -107,6 +107,29 @@ def test_build_institutions_unmapped_and_empty_map():
     assert out[0]["state"] == "unmapped"
 
 
+def test_build_institutions_non_institute_needs_false_majority():
+    cmap = {
+        "A Lab": {"canonical": "Some Institute", "state": "predicted",
+                  "is_institution": True, "is_saudi": True},
+        "B Lab": {"canonical": "Some Institute", "state": "predicted",
+                  "is_institution": True, "is_saudi": True},
+        "C SUB": {"canonical": "Some Institute", "state": "predicted",
+                  "is_institution": False, "is_saudi": True},  # noisy outlier
+        "D Corp": {"canonical": "Some Company", "state": "predicted",
+                   "is_institution": False, "is_saudi": False},
+        "E Corp": {"canonical": "Some Company", "state": "predicted",
+                   "is_institution": False, "is_saudi": False},
+    }
+    rows = [{"name": k, "runs": 10, "studies": 1, "bytes": 100} for k in cmap]
+    out = _build_institutions(rows, cmap)
+    by_name = {r["name"]: r for r in out}
+    # 2T/1F -> institution: one noisy false must not taint the canonical
+    # (observed in prod data: KAIMRC, 12 true sources vs 1 false)
+    assert by_name["Some Institute"]["is_institution"] is True
+    # 0T/2F -> non-institute: strict false majority keeps the badge honest
+    assert by_name["Some Company"]["is_institution"] is False
+
+
 def test_load_center_name_map_reads_committed_artifact():
     cmap = _load_center_name_map()
     if cmap:  # artifact present in the repo
