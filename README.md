@@ -93,3 +93,14 @@ Pushes to any branch other than `main` run the full test gate (typecheck +
 vitest + pytest) and deploy a per-branch preview to Cloudflare Pages
 (`.github/workflows/preview.yml`). Pushes to `main` run the same gate before
 deploying production.
+
+## License
+
+KSADB is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See [LICENSE](LICENSE).
+
+The catalogued data originates from the public ENA and NCBI SRA archives and
+remains under the terms of those sources; this license covers the KSADB
+platform code (sync pipeline, API, and web UI).

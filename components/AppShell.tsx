@@ -114,6 +114,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
         <main id="main" className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
       </div>
+
+      <footer className="border-t px-4 py-3 text-[11px]"
+        style={{ borderColor: "var(--border)", background: "var(--surface)",
+                 color: "var(--text-dim)" }}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>KSADB — KSA Sequencing Database</span>
+          <span aria-hidden>·</span>
+          <span>
+            Source under{" "}
+            <a href="https://www.gnu.org/licenses/gpl-3.0.html"
+              className="underline hover:opacity-80">
+              GNU GPL-3.0-or-later
+            </a>
+          </span>
+          <span aria-hidden>·</span>
+          <a href="https://github.com/alarawms/ksadb"
+            className="underline hover:opacity-80">
+            Repository
+          </a>
+          <span aria-hidden>·</span>
+          <span>Data: ENA / NCBI SRA public archives</span>
+        </div>
+      </footer>
     </div>
   );
 }
