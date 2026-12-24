@@ -70,6 +70,86 @@ def _merge_submitter_rows(rows):
     return out[:100]
 
 
+# Harmonized institution leaderboard: same join as by-submitter but WITHOUT
+# the LIMIT 100 (we need every center_name so canonical grouping is exact —
+# KAUST alone absorbs 180+ raw center_names incl. resolved SUB-ids). Run once
+# per sync; the result is a precomputed R2 aggregate, never a hot-path query.
+INSTITUTIONS_SQL = (
+    "SELECT sub.center_name AS name, COUNT(*) AS runs, "
+    "COUNT(DISTINCT r.study_accession) AS studies, "
+    "COALESCE(SUM(r.bytes),0) AS bytes "
+    "FROM ena_runs r "
+    "JOIN samples s ON s.biosample_accession = r.biosample_accession "
+    "JOIN studies st ON st.accession = r.study_accession "
+    "JOIN submitters sub ON sub.id = st.submitter_id "
+    "WHERE s.country = 'SA' "
+    "GROUP BY sub.center_name"
+)
+
+
+def _load_center_name_map():
+    """Load sync/curation/center-name-map.json (raw center_name -> canonical
+    institution + curated/predicted state). Returns {} when absent so the
+    aggregate degrades to bare-name rows instead of failing the sync."""
+    p = Path(__file__).resolve().parent / "curation" / "center-name-map.json"
+    try:
+        return json.loads(p.read_text()).get("center_names", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _build_institutions(rows, cmap):
+    """Group raw center_name rows into harmonized canonical institutions.
+
+    Applies the center-name map (SUB-id resolution + name harmonization):
+    rows whose center_name maps to a canonical are summed under it; the
+    canonical's state is 'curated' if any contributing row is a deterministic
+    dictionary match, else 'predicted'. Unmapped center_names keep their bare
+    name with state 'unmapped'. NULL names are dropped.
+    """
+    merged: dict[str, dict] = {}
+    for row in rows:
+        raw = row.get("name")
+        if not raw:
+            continue
+        v = cmap.get(raw) if cmap else None
+        if v and v.get("canonical"):
+            canon = v["canonical"]
+            state = v.get("state", "predicted")
+            isi = v.get("is_institution", True)
+            saudi = bool(v.get("is_saudi", False))
+        else:
+            canon = _bare_center_name(raw) or str(raw)
+            state = "unmapped"
+            isi = True
+            saudi = False
+        if not canon:
+            continue
+        runs = int(row.get("runs") or 0)
+        studies = int(row.get("studies") or 0)
+        bases = int(row.get("bytes") or 0)
+        key = canon.casefold()
+        if key in merged:
+            m = merged[key]
+            m["runs"] += runs
+            m["studies"] += studies
+            m["total_bases"] += bases
+            if state == "curated":
+                m["state"] = "curated"
+            if saudi:
+                m["is_saudi"] = True
+            m["is_institution"] = m["is_institution"] and isi
+            if len(m["raw_variants"]) < 60:
+                m["raw_variants"].append(raw)
+        else:
+            merged[key] = {"name": canon, "runs": runs, "studies": studies,
+                           "total_bases": bases, "state": state,
+                           "is_saudi": saudi, "is_institution": isi,
+                           "raw_variants": [raw]}
+    out = sorted(merged.values(), key=lambda r: -r["runs"])
+    return out[:200]
+
+
 def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
                    base_url=DEFAULT_BASE_URL, batch=None):
     out = []
@@ -92,4 +172,25 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
         else:
             path.write_text(json.dumps(rows))
         out.append(path)
+
+    # Harmonized institution leaderboard — needs the center-name map, so it
+    # is built here (not from the AGGREGATES SQL loop). Best-effort: a failure
+    # here must NOT break the nightly sync (the core aggregates matter more),
+    # and it degrades to bare-name rows when the map is absent.
+    try:
+        cmap = _load_center_name_map()
+        r = http.post(url, headers=headers,
+                      json={"batch": [{"sql": INSTITUTIONS_SQL}]}, timeout=120)
+        r.raise_for_status()
+        body = r.json()
+        result = body["result"][0]
+        if not result.get("success"):
+            raise RuntimeError(body.get("errors"))
+        inst_rows = _build_institutions(result.get("results", []), cmap)
+        path = Path(out_dir) / "institutions.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(inst_rows))
+        out.append(path)
+    except Exception as exc:  # noqa: BLE001 — non-fatal by design
+        print(f"WARNING: institutions aggregate skipped (non-fatal): {exc}")
     return out

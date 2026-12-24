@@ -53,3 +53,62 @@ def test_merge_submitter_rows_aliases():
          "runs": 11513, "studies": 55},
         {"name": "WDRC KAUST", "runs": 2574, "studies": 55},
     ]
+
+
+from sync.aggregate import (_build_institutions, INSTITUTIONS_SQL,
+                             _load_center_name_map)
+
+
+def test_institutions_sql_is_saudi_scoped():
+    assert "JOIN samples s" in INSTITUTIONS_SQL
+    assert "s.country = 'SA'" in INSTITUTIONS_SQL
+    assert "GROUP BY sub.center_name" in INSTITUTIONS_SQL
+    # no LIMIT — canonical grouping needs every center_name (KAUST alone
+    # absorbs 180+ raw center_names incl. resolved SUB-ids)
+    assert "LIMIT" not in INSTITUTIONS_SQL
+
+
+def test_build_institutions_merges_and_resolves():
+    cmap = {
+        "KAUST": {"canonical": "King Abdullah University of Science and Technology",
+                  "state": "curated", "is_institution": True, "is_saudi": True},
+        "WDRC KAUST": {"canonical": "King Abdullah University of Science and Technology",
+                       "state": "curated", "is_institution": True, "is_saudi": True},
+        "SUB14861649": {"canonical": "King Abdulaziz University",
+                        "state": "curated", "is_institution": True, "is_saudi": True},
+        "KAIMRC": {"canonical": "King Abdullah International Medical Research Center",
+                   "state": "curated", "is_institution": True, "is_saudi": True},
+    }
+    rows = [
+        {"name": "KAUST", "runs": 733, "studies": 40, "bytes": 1000},
+        {"name": "WDRC KAUST", "runs": 2574, "studies": 60, "bytes": 2000},
+        {"name": "SUB14861649", "runs": 83, "studies": 5, "bytes": 500},
+        {"name": "KAIMRC", "runs": 196, "studies": 10, "bytes": 300},
+        {"name": None, "runs": 5, "studies": 1, "bytes": 10},
+    ]
+    out = _build_institutions(rows, cmap)
+    by_name = {r["name"]: r for r in out}
+    # KAUST alias variants merge under the canonical
+    assert by_name["King Abdullah University of Science and Technology"]["runs"] == 733 + 2574
+    # SUB-id resolves to its institute via the center-name map
+    assert by_name["King Abdulaziz University"]["runs"] == 83
+    # KAIMRC stays DISTINCT from KAUST / King Abdulaziz University
+    assert by_name["King Abdullah International Medical Research Center"]["runs"] == 196
+    assert len(by_name) == 3
+    # NULL dropped; sorted by runs desc
+    assert out[0]["name"] == "King Abdullah University of Science and Technology"
+    assert not any(r["name"] is None for r in out)
+
+
+def test_build_institutions_unmapped_and_empty_map():
+    rows = [{"name": "Mystery Lab", "runs": 7, "studies": 2, "bytes": 90}]
+    out = _build_institutions(rows, {})  # empty map -> bare-name fallback
+    assert out[0]["name"] == "Mystery Lab"
+    assert out[0]["state"] == "unmapped"
+
+
+def test_load_center_name_map_reads_committed_artifact():
+    cmap = _load_center_name_map()
+    if cmap:  # artifact present in the repo
+        assert cmap["KAUST"]["canonical"] == \
+            "King Abdullah University of Science and Technology"

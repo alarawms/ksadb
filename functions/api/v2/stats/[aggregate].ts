@@ -3,7 +3,7 @@ import { Env, json } from "../../_lib/db";
 
 const ALLOWED = new Set([
   "summary", "by-month", "by-country", "by-region", "by-organism",
-  "by-submitter", "by-platform", "by-strategy",
+  "by-submitter", "by-platform", "by-strategy", "institutions",
 ]);
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {

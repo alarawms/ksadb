@@ -83,6 +83,20 @@ export interface InstitutionOut {
   unique_bioprojects: number;
 }
 
+// Harmonized institution aggregate (R2, built at sync time from the
+// center-name map). `state`: curated = deterministic dictionary match,
+// predicted = LLM/harmonization suggestion, unmapped = not yet harmonized.
+export interface InstitutionAgg {
+  name: string;
+  runs: number;
+  studies: number;
+  total_bases: number;
+  state: "curated" | "predicted" | "unmapped";
+  is_saudi: boolean;
+  is_institution: boolean;
+  raw_variants: string[];
+}
+
 export interface SaudiSplitSide { runs: number; total_bases: number; }
 export interface SaudiSplit { saudi: SaudiSplitSide | null; non_saudi: SaudiSplitSide | null; }
 
