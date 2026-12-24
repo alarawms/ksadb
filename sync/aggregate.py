@@ -86,6 +86,45 @@ INSTITUTIONS_SQL = (
     "GROUP BY sub.center_name"
 )
 
+# Per-project rows: one GROUP BY over (center_name, study). The 766-study
+# corpus keeps the result small; canonical grouping + ontology enrichment
+# happen in Python (offline artifacts), never in SQL.
+INSTITUTION_PROJECTS_SQL = (
+    "SELECT sub.center_name AS name, st.accession AS accession, "
+    "MAX(st.title) AS title, COUNT(*) AS runs, "
+    "COUNT(DISTINCT r.biosample_accession) AS samples, "
+    "COALESCE(SUM(r.bytes),0) AS bytes "
+    "FROM ena_runs r "
+    "JOIN samples s ON s.biosample_accession = r.biosample_accession "
+    "JOIN studies st ON st.accession = r.study_accession "
+    "JOIN submitters sub ON sub.id = st.submitter_id "
+    "WHERE s.country = 'SA' "
+    "GROUP BY sub.center_name, st.accession"
+)
+
+# One (study, organism) scan serves BOTH the per-project top organisms and
+# the global environment profile (sum runs per organism across studies).
+PROJECT_ORGANISMS_SQL = (
+    "SELECT r.study_accession AS accession, s.organism AS organism, "
+    "COUNT(*) AS runs, MAX(s.tax_id) AS tax_id "
+    "FROM ena_runs r "
+    "JOIN samples s ON s.biosample_accession = r.biosample_accession "
+    "WHERE s.country = 'SA' AND s.organism IS NOT NULL "
+    "GROUP BY r.study_accession, s.organism"
+)
+
+
+def _d1_rows(http, url, headers, sql, timeout=120):
+    """POST one statement to the D1 REST endpoint; return its rows."""
+    r = http.post(url, headers=headers, json={"batch": [{"sql": sql}]},
+                  timeout=timeout)
+    r.raise_for_status()
+    body = r.json()
+    result = body["result"][0]
+    if not result.get("success"):
+        raise RuntimeError(body.get("errors"))
+    return result.get("results", [])
+
 
 def _load_center_name_map():
     """Load sync/curation/center-name-map.json (raw center_name -> canonical
@@ -113,6 +152,10 @@ def _build_institutions(rows, cmap):
         if not raw:
             continue
         v = cmap.get(raw) if cmap else None
+        if v is None and cmap:
+            bare0 = _bare_center_name(raw)
+            if bare0 and bare0 != raw:
+                v = cmap.get(bare0)
         if v and v.get("canonical"):
             canon = v["canonical"]
             state = v.get("state", "predicted")
@@ -158,6 +201,181 @@ def _build_institutions(rows, cmap):
     return out[:200]
 
 
+def _load_ontology():
+    """Load the O1 artifacts for keyword/habitat enrichment.
+
+    taxa.json: tax_id -> {name, rank, lineage} where lineage keeps only
+    Linnean ranks (species..phylum) root->leaf, so the deepest specific
+    names can be reversed off for keywords. organism-environment.json:
+    organism string -> {status, envo, label, ...}. Both degrade to {} when
+    absent so the aggregates ship bare rows instead of failing the sync.
+    """
+    base = Path(__file__).resolve().parent / "ontology"
+    taxa: dict = {}
+    org_env: dict = {}
+    try:
+        raw = json.loads((base / "taxa.json").read_text())
+        keep_ranks = {"species", "subspecies", "genus", "family", "order",
+                      "class", "phylum"}
+        for tid, v in raw.items():
+            if not isinstance(v, dict):
+                continue
+            taxa[str(tid)] = {
+                "name": v.get("name"),
+                "rank": v.get("rank"),
+                "lineage": [e.get("name") for e in (v.get("lineage") or [])
+                           if e.get("rank") in keep_ranks and e.get("name")],
+            }
+    except (OSError, ValueError):
+        pass
+    try:
+        org_env = json.loads((base / "organism-environment.json").read_text())
+    except (OSError, ValueError):
+        org_env = {}
+    return taxa, org_env
+
+
+def _organism_entry(organism, runs, tax_id, taxa, org_env):
+    """One organism's enrichment record: run count + taxon keywords + the
+    ENVO habitat label when the O1 map resolved the string to an environment.
+    """
+    ent = {"name": organism, "runs": int(runs or 0),
+           "tax_id": str(tax_id) if tax_id is not None else None,
+           "status": None, "environment": None, "keywords": []}
+    oe = org_env.get(organism) if org_env else None
+    if isinstance(oe, dict):
+        ent["status"] = oe.get("status")
+        if oe.get("status") == "environment" and oe.get("label"):
+            ent["environment"] = oe["label"]
+    t = taxa.get(ent["tax_id"]) if ent["tax_id"] else None
+    if t and t.get("lineage"):
+        # lineage is root->leaf with Linnean ranks only: deepest first, but
+        # skip the organism's own string (species name duplicates it) so the
+        # chips carry the next-specific names (genus, family).
+        org_l = str(organism).lower()
+        kws = [n for n in reversed(t["lineage"]) if n.lower() != org_l]
+        ent["keywords"] = kws[:2]
+    return ent
+
+
+def _build_institution_projects(proj_rows, org_rows, cmap, taxa, org_env,
+                                max_projects=15, max_organisms=5,
+                                max_keywords=8):
+    """Canonical-institution -> BioProject list with keywords + ontology.
+
+    proj_rows: (center_name, study) groups. org_rows: (study, organism)
+    groups. Each project carries its top organisms, the ENVO habitats they
+    resolve to, and keyword chips (deepest taxon names + habitat labels).
+    Projects of raw names sharing a canonical are merged under it; per
+    project the state comes from that raw's map entry.
+    """
+    orgs_by_study: dict = {}
+    for row in org_rows:
+        acc = row.get("accession")
+        org = row.get("organism")
+        if not acc or not org:
+            continue
+        orgs_by_study.setdefault(acc, []).append(
+            _organism_entry(org, row.get("runs"), row.get("tax_id"),
+                           taxa, org_env))
+    for lst in orgs_by_study.values():
+        lst.sort(key=lambda e: -e["runs"])
+
+    projects_by_canon: dict = {}
+    for row in proj_rows:
+        raw = row.get("name")
+        acc = row.get("accession")
+        if not raw or not acc:
+            continue
+        v = cmap.get(raw) if cmap else None
+        if v is None and cmap:
+            # alias-decorated raws ("X;ALIAS", "X (ALIAS)") may postdate the
+            # map build: retry with the bare name before giving up.
+            bare = _bare_center_name(raw)
+            if bare and bare != raw:
+                v = cmap.get(bare)
+        if v and v.get("canonical"):
+            canon = v["canonical"]
+            state = v.get("state", "predicted")
+        else:
+            canon = _bare_center_name(raw) or str(raw)
+            state = "unmapped"
+        if not canon:
+            continue
+        orgs = orgs_by_study.get(acc, [])[:max_organisms]
+        keywords: list = []
+        environments: list = []
+        for e in orgs:
+            for kw in (e.get("keywords") or [e["name"]]):
+                if kw and kw not in keywords and len(keywords) < max_keywords:
+                    keywords.append(kw)
+            env = e.get("environment")
+            if env and env not in environments:
+                environments.append(env)
+        projects_by_canon.setdefault(canon, []).append({
+            "accession": acc,
+            "title": row.get("title"),
+            "runs": int(row.get("runs") or 0),
+            "samples": int(row.get("samples") or 0),
+            "bytes": int(row.get("bytes") or 0),
+            "state": state,
+            "keywords": keywords,
+            "environments": environments,
+            "organisms": [
+                {"name": e["name"], "runs": e["runs"], "tax_id": e["tax_id"],
+                 "status": e["status"], "environment": e["environment"]}
+                for e in orgs
+            ],
+        })
+
+    out: dict = {}
+    for canon, projects in projects_by_canon.items():
+        projects.sort(key=lambda p: -p["runs"])
+        out[canon] = {
+            "runs": sum(p["runs"] for p in projects),
+            "projects_count": len(projects),
+            "projects": projects[:max_projects],
+        }
+    return out
+
+
+def _build_by_environment(org_rows, org_env, top=15):
+    """Runs per ENVO habitat + coverage breakdown from the (study, organism)
+    scan. Organism strings missing from the O1 map count as 'unmapped' —
+    an honest gap signal, not a silent drop.
+    """
+    totals: dict = {}
+    for row in org_rows:
+        org = row.get("organism")
+        if not org:
+            continue
+        totals[org] = totals.get(org, 0) + int(row.get("runs") or 0)
+    coverage = {"total_runs": 0, "environment": 0, "organism_only": 0,
+                "ambiguous": 0, "control": 0, "unmapped": 0}
+    env_runs: dict = {}
+    for org, runs in totals.items():
+        coverage["total_runs"] += runs
+        oe = org_env.get(org) if org_env else None
+        status = oe.get("status") if isinstance(oe, dict) else None
+        if status == "environment":
+            coverage["environment"] += runs
+            label = oe.get("label") or oe.get("envo") or "unknown"
+            key = (label, oe.get("envo"))
+            env_runs[key] = env_runs.get(key, 0) + runs
+        elif status in ("organism_only", "ambiguous", "control"):
+            coverage[status] += runs
+        else:
+            coverage["unmapped"] += runs
+    total = coverage["total_runs"] or 1
+    envs = [{"label": k[0], "envo": k[1], "runs": v,
+             "pct": round(100.0 * v / total, 1)}
+            for k, v in env_runs.items()]
+    envs.sort(key=lambda e: -e["runs"])
+    coverage["environment_pct"] = round(
+        100.0 * coverage["environment"] / total, 1)
+    return {"coverage": coverage, "environments": envs[:top]}
+
+
 def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
                    base_url=DEFAULT_BASE_URL, batch=None):
     out = []
@@ -201,4 +419,26 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
         out.append(path)
     except Exception as exc:  # noqa: BLE001 — non-fatal by design
         print(f"WARNING: institutions aggregate skipped (non-fatal): {exc}")
+
+    # Project-level BioProject lists (keywords + ENVO habitats per project)
+    # and the global environment profile. Two extra Saudi-scoped scans,
+    # enriched offline with the O1 artifacts — same non-fatal discipline.
+    try:
+        cmap = _load_center_name_map()
+        taxa, org_env = _load_ontology()
+        org_rows = _d1_rows(http, url, headers, PROJECT_ORGANISMS_SQL)
+        proj_rows = _d1_rows(http, url, headers, INSTITUTION_PROJECTS_SQL)
+        inst_projects = _build_institution_projects(
+            proj_rows, org_rows, cmap, taxa, org_env)
+        path = Path(out_dir) / "institution-projects.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(inst_projects))
+        out.append(path)
+        env_profile = _build_by_environment(org_rows, org_env)
+        path = Path(out_dir) / "by-environment.json"
+        path.write_text(json.dumps(env_profile))
+        out.append(path)
+    except Exception as exc:  # noqa: BLE001 — non-fatal by design
+        print(f"WARNING: project/environment aggregates skipped "
+              f"(non-fatal): {exc}")
     return out

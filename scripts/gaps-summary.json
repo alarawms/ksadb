@@ -1,0 +1,842 @@
+{
+ "generated_at": "2026-12-23T06:21:52+00:00",
+ "endpoint": "http://100.123.139.125:3033/ksadb/sparql",
+ "gaps": [
+  {
+   "id": "g1_tier_coverage",
+   "name": "Tier coverage",
+   "status": "gap",
+   "interpretation": "108236 samples: A=78644 B=2075 C=27517 (25.4% pending curation)",
+   "action": "Tier C volume drives the nightly fhrs-curate batches.",
+   "data": {
+    "A": 78644,
+    "B": 2075,
+    "C": 27517
+   }
+  },
+  {
+   "id": "g2_curation_queue",
+   "name": "Effective curation queue (overlay-aware)",
+   "status": "gap",
+   "interpretation": "27417 samples still pending; applied overlays: approve_geo=98, flag_for_review=2",
+   "action": "Nightly fhrs-curate --limit 500 works the queue down; flag_for_review events need human resolution via the API.",
+   "data": {
+    "queue": 27417,
+    "applied_actions": [
+     {
+      "action": "approve_geo",
+      "n": "98"
+     },
+     {
+      "action": "flag_for_review",
+      "n": "2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g3_institution_mapping",
+   "name": "Institution mapping coverage",
+   "status": "gap",
+   "interpretation": "14504 samples have a centerName not in the SKOS vocabulary; top: IAU CM, Lei Liu, UBO, KAUST, CDA, Simon Krattinger's group, King Saud Bin Abdulaziz University for Health Sciences",
+   "action": "Extend the country-profile institution list with the top unmapped centers, then re-export the SKOS plane.",
+   "data": {
+    "unmapped": 14504,
+    "top_unmapped": [
+     {
+      "center": "IAU CM",
+      "n": "2615"
+     },
+     {
+      "center": "Lei Liu",
+      "n": "2443"
+     },
+     {
+      "center": "UBO",
+      "n": "418"
+     },
+     {
+      "center": "KAUST, CDA, Simon Krattinger's group",
+      "n": "367"
+     },
+     {
+      "center": "King Saud Bin Abdulaziz University for Health Sciences",
+      "n": "324"
+     },
+     {
+      "center": "Pathogen Genomics, BESE, King Abdullah University of Science and Technology",
+      "n": "316"
+     },
+     {
+      "center": "The University of Melbourne",
+      "n": "306"
+     },
+     {
+      "center": "The Salt Lab - KAUST",
+      "n": "296"
+     },
+     {
+      "center": "University of Melbourne",
+      "n": "284"
+     },
+     {
+      "center": "King Abdullah International Medical Research Center (KAIMRC)",
+      "n": "238"
+     },
+     {
+      "center": "EPFL",
+      "n": "217"
+     },
+     {
+      "center": "UFZ",
+      "n": "208"
+     },
+     {
+      "center": "Justus Liebig University Giessen",
+      "n": "194"
+     },
+     {
+      "center": "Stem cells and diseases, STEMD, Biological and Environmental Science and Engineering Division, BESE, King Abdullah University of Science and Technology, KAUST",
+      "n": "185"
+     },
+     {
+      "center": "pda|susannebhr@orcid",
+      "n": "175"
+     },
+     {
+      "center": "Bigelow Laboratory for Ocean Sciences",
+      "n": "173"
+     },
+     {
+      "center": "University of Southern California",
+      "n": "158"
+     },
+     {
+      "center": "Temple University",
+      "n": "135"
+     },
+     {
+      "center": "Stem cells and diseases laboratory, iological, Environmental Sciences and Engineering, King Abdullah University of Science and Technology",
+      "n": "130"
+     },
+     {
+      "center": "Center for Desert Agriculture, King Abdullah University of Science and Technology",
+      "n": "129"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g4_temporal_coverage",
+   "name": "Temporal coverage",
+   "status": "gap",
+   "interpretation": "16778/149120 samples have no collection date; year range 1760–2922",
+   "action": "Missing dates block temporal facets in the UI and temporal gap analysis; chase via submitter metadata where possible.",
+   "data": {
+    "missing_date": 16778,
+    "by_year": [
+     {
+      "year": "1760",
+      "n": "1"
+     },
+     {
+      "year": "1797",
+      "n": "1"
+     },
+     {
+      "year": "1801",
+      "n": "1"
+     },
+     {
+      "year": "1813",
+      "n": "1"
+     },
+     {
+      "year": "1840",
+      "n": "1"
+     },
+     {
+      "year": "1845",
+      "n": "1"
+     },
+     {
+      "year": "1852",
+      "n": "1"
+     },
+     {
+      "year": "1869",
+      "n": "1"
+     },
+     {
+      "year": "1876",
+      "n": "1"
+     },
+     {
+      "year": "1878",
+      "n": "1"
+     },
+     {
+      "year": "1879",
+      "n": "1"
+     },
+     {
+      "year": "1883",
+      "n": "1"
+     },
+     {
+      "year": "1888",
+      "n": "1"
+     },
+     {
+      "year": "1890",
+      "n": "1"
+     },
+     {
+      "year": "1892",
+      "n": "1"
+     },
+     {
+      "year": "1893",
+      "n": "1"
+     },
+     {
+      "year": "1895",
+      "n": "1"
+     },
+     {
+      "year": "1898",
+      "n": "2"
+     },
+     {
+      "year": "1899",
+      "n": "1"
+     },
+     {
+      "year": "1900",
+      "n": "3"
+     },
+     {
+      "year": "1901",
+      "n": "1"
+     },
+     {
+      "year": "1907",
+      "n": "1"
+     },
+     {
+      "year": "1909",
+      "n": "2"
+     },
+     {
+      "year": "1911",
+      "n": "2"
+     },
+     {
+      "year": "1912",
+      "n": "4"
+     },
+     {
+      "year": "1913",
+      "n": "6"
+     },
+     {
+      "year": "1914",
+      "n": "3"
+     },
+     {
+      "year": "1918",
+      "n": "2"
+     },
+     {
+      "year": "1920",
+      "n": "3"
+     },
+     {
+      "year": "1921",
+      "n": "1"
+     },
+     {
+      "year": "1922",
+      "n": "11"
+     },
+     {
+      "year": "1923",
+      "n": "3"
+     },
+     {
+      "year": "1925",
+      "n": "2"
+     },
+     {
+      "year": "1926",
+      "n": "1"
+     },
+     {
+      "year": "1927",
+      "n": "4"
+     },
+     {
+      "year": "1928",
+      "n": "2"
+     },
+     {
+      "year": "1929",
+      "n": "2"
+     },
+     {
+      "year": "1930",
+      "n": "1"
+     },
+     {
+      "year": "1931",
+      "n": "3"
+     },
+     {
+      "year": "1934",
+      "n": "7"
+     },
+     {
+      "year": "1935",
+      "n": "1"
+     },
+     {
+      "year": "1936",
+      "n": "1"
+     },
+     {
+      "year": "1937",
+      "n": "5"
+     },
+     {
+      "year": "1938",
+      "n": "2"
+     },
+     {
+      "year": "1939",
+      "n": "6"
+     },
+     {
+      "year": "1940",
+      "n": "2"
+     },
+     {
+      "year": "1942",
+      "n": "1"
+     },
+     {
+      "year": "1943",
+      "n": "1"
+     },
+     {
+      "year": "1944",
+      "n": "4"
+     },
+     {
+      "year": "1945",
+      "n": "4"
+     },
+     {
+      "year": "1946",
+      "n": "2"
+     },
+     {
+      "year": "1948",
+      "n": "6"
+     },
+     {
+      "year": "1949",
+      "n": "4"
+     },
+     {
+      "year": "1950",
+      "n": "7"
+     },
+     {
+      "year": "1951",
+      "n": "2"
+     },
+     {
+      "year": "1952",
+      "n": "5"
+     },
+     {
+      "year": "1953",
+      "n": "5"
+     },
+     {
+      "year": "1954",
+      "n": "2"
+     },
+     {
+      "year": "1955",
+      "n": "3"
+     },
+     {
+      "year": "1956",
+      "n": "7"
+     },
+     {
+      "year": "1957",
+      "n": "2"
+     },
+     {
+      "year": "1958",
+      "n": "2"
+     },
+     {
+      "year": "1959",
+      "n": "1"
+     },
+     {
+      "year": "1960",
+      "n": "5"
+     },
+     {
+      "year": "1961",
+      "n": "8"
+     },
+     {
+      "year": "1962",
+      "n": "88"
+     },
+     {
+      "year": "1963",
+      "n": "64"
+     },
+     {
+      "year": "1964",
+      "n": "4"
+     },
+     {
+      "year": "1965",
+      "n": "2"
+     },
+     {
+      "year": "1966",
+      "n": "14"
+     },
+     {
+      "year": "1967",
+      "n": "2"
+     },
+     {
+      "year": "1968",
+      "n": "8"
+     },
+     {
+      "year": "1969",
+      "n": "21"
+     },
+     {
+      "year": "1970",
+      "n": "44"
+     },
+     {
+      "year": "1971",
+      "n": "71"
+     },
+     {
+      "year": "1972",
+      "n": "388"
+     },
+     {
+      "year": "1973",
+      "n": "173"
+     },
+     {
+      "year": "1974",
+      "n": "228"
+     },
+     {
+      "year": "1975",
+      "n": "177"
+     },
+     {
+      "year": "1976",
+      "n": "243"
+     },
+     {
+      "year": "1977",
+      "n": "366"
+     },
+     {
+      "year": "1978",
+      "n": "251"
+     },
+     {
+      "year": "1979",
+      "n": "212"
+     },
+     {
+      "year": "1980",
+      "n": "129"
+     },
+     {
+      "year": "1981",
+      "n": "233"
+     },
+     {
+      "year": "1982",
+      "n": "108"
+     },
+     {
+      "year": "1983",
+      "n": "111"
+     },
+     {
+      "year": "1984",
+      "n": "156"
+     },
+     {
+      "year": "1985",
+      "n": "157"
+     },
+     {
+      "year": "1986",
+      "n": "102"
+     },
+     {
+      "year": "1987",
+      "n": "124"
+     },
+     {
+      "year": "1988",
+      "n": "51"
+     },
+     {
+      "year": "1989",
+      "n": "142"
+     },
+     {
+      "year": "1990",
+      "n": "41"
+     },
+     {
+      "year": "1991",
+      "n": "79"
+     },
+     {
+      "year": "1992",
+      "n": "97"
+     },
+     {
+      "year": "1993",
+      "n": "14"
+     },
+     {
+      "year": "1994",
+      "n": "57"
+     },
+     {
+      "year": "1995",
+      "n": "49"
+     },
+     {
+      "year": "1996",
+      "n": "70"
+     },
+     {
+      "year": "1997",
+      "n": "133"
+     },
+     {
+      "year": "1998",
+      "n": "175"
+     },
+     {
+      "year": "1999",
+      "n": "97"
+     },
+     {
+      "year": "2000",
+      "n": "33"
+     },
+     {
+      "year": "2001",
+      "n": "31"
+     },
+     {
+      "year": "2002",
+      "n": "19"
+     },
+     {
+      "year": "2003",
+      "n": "14"
+     },
+     {
+      "year": "2004",
+      "n": "48"
+     },
+     {
+      "year": "2005",
+      "n": "67"
+     },
+     {
+      "year": "2006",
+      "n": "104"
+     },
+     {
+      "year": "2007",
+      "n": "158"
+     },
+     {
+      "year": "2008",
+      "n": "292"
+     },
+     {
+      "year": "2009",
+      "n": "625"
+     },
+     {
+      "year": "2010",
+      "n": "2078"
+     },
+     {
+      "year": "2011",
+      "n": "4461"
+     },
+     {
+      "year": "2012",
+      "n": "2821"
+     },
+     {
+      "year": "2013",
+      "n": "3316"
+     },
+     {
+      "year": "2014",
+      "n": "2885"
+     },
+     {
+      "year": "2015",
+      "n": "3406"
+     },
+     {
+      "year": "2016",
+      "n": "6702"
+     },
+     {
+      "year": "2017",
+      "n": "5702"
+     },
+     {
+      "year": "2018",
+      "n": "9741"
+     },
+     {
+      "year": "2019",
+      "n": "6373"
+     },
+     {
+      "year": "2020",
+      "n": "10269"
+     },
+     {
+      "year": "2021",
+      "n": "6994"
+     },
+     {
+      "year": "2022",
+      "n": "11898"
+     },
+     {
+      "year": "2023",
+      "n": "19019"
+     },
+     {
+      "year": "2024",
+      "n": "12224"
+     },
+     {
+      "year": "2025",
+      "n": "4931"
+     },
+     {
+      "year": "2026",
+      "n": "155"
+     },
+     {
+      "year": "2027",
+      "n": "2"
+     },
+     {
+      "year": "2028",
+      "n": "2"
+     },
+     {
+      "year": "2029",
+      "n": "2"
+     },
+     {
+      "year": "2030",
+      "n": "2"
+     },
+     {
+      "year": "2031",
+      "n": "2"
+     },
+     {
+      "year": "2032",
+      "n": "2"
+     },
+     {
+      "year": "2922",
+      "n": "4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g5_taxonomy_linkage",
+   "name": "Taxonomy resolution rate (samples)",
+   "status": "ok",
+   "interpretation": "100.0% of FHRS-plane samples carry a taxon link (KSADB-plane enrichment samples carry taxId literals, a different series)",
+   "action": "Unlinked scientificName strings are the alias-curation work queue for the NCBI taxon plane.",
+   "data": {
+    "total": "108236",
+    "linked": "108236",
+    "top_untaxed": []
+   }
+  },
+  {
+   "id": "g6_skos_health",
+   "name": "SKOS vocabulary health",
+   "status": "gap",
+   "interpretation": "704 institution concepts, 673 without altLabels, 0 colliding preferred labels",
+   "action": "Add altLabels (submitters' spellings) to improve mapping coverage; split colliding labels.",
+   "data": {
+    "concepts": 704,
+    "no_alt_label": 673,
+    "colliding": []
+   }
+  },
+  {
+   "id": "g7_linkage_density",
+   "name": "Linkage density & dangling refs",
+   "status": "ok",
+   "interpretation": "1652/1652 study references resolve to materialized FHRS study entities; 774 KSADB study entities (referenced from runs); 0 overlay events point at missing samples; 5000 source events under 32617 PROV entities",
+   "action": "Study plane materialized; dangling overlays would signal an export bug (none expected).",
+   "data": {
+    "study_refs": "1652",
+    "study_resolved": "1652",
+    "ksadb_studies": "774",
+    "dangling_overlays": 0,
+    "source_events": "5000"
+   }
+  },
+  {
+   "id": "g8_overlay_health",
+   "name": "Overlay-plane health",
+   "status": "ok",
+   "interpretation": "Curation events by status: applied=100, open=27517",
+   "action": "Open events are the ingest queue markers; applied events are the correction plane. A spike in errors would signal guard bypass.",
+   "data": {
+    "by_status": [
+     {
+      "status": "applied",
+      "n": "100"
+     },
+     {
+      "status": "open",
+      "n": "27517"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g9_study_completeness",
+   "name": "Study completeness",
+   "status": "gap",
+   "interpretation": "2426 study entities (FHRS 1652 + KSADB 774); 0 unreferenced by any sample/run; 16296/47117 runs lack geo resolution (no lat/latLon on the linked sample). ENVO/publication coverage pending star-schema support.",
+   "action": "Reconcile unreferenced studies; source collection dates/coords for geo-unresolved runs.",
+   "data": {
+    "studies_total": 2426,
+    "studies_ksadb": 774,
+    "studies_unreferenced": 0,
+    "runs_geo_unresolved": 16296,
+    "runs_total": 47117
+   }
+  },
+  {
+   "id": "g10_pathogen_linkage",
+   "name": "Pathogen linkage",
+   "status": "pending",
+   "interpretation": "7 pathogen detection patterns loaded; no detection records yet — becomes actionable once pathogen curation emits detections linked to runs/samples.",
+   "action": "Await pathogen-curation increment (detection records in the star schema).",
+   "data": {
+    "patterns": 7
+   }
+  },
+  {
+   "id": "g11_volume_anomalies",
+   "name": "Data-volume anomalies",
+   "status": "gap",
+   "interpretation": "70 SA runs with 0 reads, 0 without SIZE — the work queue for re-harvest or exclusion.",
+   "action": "Re-fetch or exclude anomalous runs; track decisions via curation overlays (never mutate the original).",
+   "data": {
+    "zero_read_runs": 70,
+    "runs_without_size": 0,
+    "top_studies": [
+     [
+      "https://fhrs.alarawms.com/id/study/PRJEB49260",
+      "13"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJEB30480",
+      "10"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJEB75930",
+      "9"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJEB83983",
+      "9"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJEB65896",
+      "6"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJNA1537229",
+      "6"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJNA1306788",
+      "4"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJNA1139351",
+      "2"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJDB8991",
+      "1"
+     ],
+     [
+      "https://fhrs.alarawms.com/id/study/PRJEB57347",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "g12_cross_plane_linkage",
+   "name": "Cross-plane linkage coverage",
+   "status": "gap",
+   "interpretation": "47117/47117 runs resolve their bioSample link within the KSADB plane; 0 resolve to the FHRS BioSample (SAMEA) plane — the two planes use disjoint INSDC series (SRS/ERS/DRS vs SAMEA). Identity reconciliation is pending.",
+   "action": "Build BioSample<->Sample alias reconciliation (ENA cross-references, owl:sameAs) as a later increment.",
+   "data": {
+    "runs_total": 47117,
+    "in_plane": 47117,
+    "cross_plane": 0
+   }
+  }
+ ],
+ "counts": {
+  "ok": 3,
+  "gap": 8,
+  "pending": 1,
+  "error": 0
+ }
+}

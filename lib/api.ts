@@ -97,6 +97,53 @@ export interface InstitutionAgg {
   raw_variants: string[];
 }
 
+// Per-project enrichment (keywords + ENVO habitats), precomputed at sync
+// time from the O1 ontology artifacts — served via the R2 aggregate path.
+export interface ProjectOrganism {
+  name: string;
+  runs: number;
+  tax_id: string | null;
+  status: string | null;
+  environment: string | null;
+}
+export interface InstitutionProject {
+  accession: string;
+  title: string | null;
+  runs: number;
+  samples: number;
+  bytes: number;
+  state: "curated" | "predicted" | "unmapped";
+  keywords: string[];
+  environments: string[];
+  organisms: ProjectOrganism[];
+}
+export interface InstitutionProjectsEntry {
+  runs: number;
+  projects_count: number;
+  projects: InstitutionProject[];
+}
+export type InstitutionProjectsAgg = Record<string, InstitutionProjectsEntry>;
+
+// Global habitat profile: runs per ENVO term + O1 coverage breakdown.
+export interface EnvironmentRow {
+  label: string;
+  envo: string | null;
+  runs: number;
+  pct: number;
+}
+export interface ByEnvironmentAgg {
+  coverage: {
+    total_runs: number;
+    environment: number;
+    organism_only: number;
+    ambiguous: number;
+    control: number;
+    unmapped: number;
+    environment_pct: number;
+  };
+  environments: EnvironmentRow[];
+}
+
 export interface SaudiSplitSide { runs: number; total_bases: number; }
 export interface SaudiSplit { saudi: SaudiSplitSide | null; non_saudi: SaudiSplitSide | null; }
 

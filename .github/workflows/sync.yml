@@ -99,6 +99,8 @@ jobs:
             r2 object put ksadb-aggregates/aggregates/by-organism.json --file aggregates/by-organism.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-submitter.json --file aggregates/by-submitter.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/institutions.json --file aggregates/institutions.json --content-type application/json
+            r2 object put ksadb-aggregates/aggregates/institution-projects.json --file aggregates/institution-projects.json --content-type application/json
+            r2 object put ksadb-aggregates/aggregates/by-environment.json --file aggregates/by-environment.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-platform.json --file aggregates/by-platform.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-strategy.json --file aggregates/by-strategy.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/v1-summary.json --file aggregates/v1-summary.json --content-type application/json

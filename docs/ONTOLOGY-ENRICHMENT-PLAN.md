@@ -224,6 +224,33 @@ Acceptance:
 - [ ] descriptions render safely (no HTML injection — plain-text sanitised
       at ingest)
 
+### O7 — Institution BioProject lists + data-driven insights (owner requirement, 2026-12-24)
+The institution detail view lists the institution's BioProjects with
+per-project **keywords** (deepest Linnean taxon names of the project's
+organisms, via the O1 taxa artifacts) and **ontologies** (ENVO habitat
+labels where the O1 organism-environment map resolves the sample organisms).
+The Insights tab is regenerated from the aggregates: ranked narrative
+statements (momentum, concentration, Saudi-vs-international, habitat
+profile, scale leader, taxonomic leaders, method mix, curation coverage)
+computed at render time by `lib/insights.ts` — no hardcoded copy.
+
+Data path: two extra Saudi-scoped sync-time scans (study+submitter groups,
+study+organism groups) enriched offline with the committed O1 artifacts →
+`institution-projects.json` (~180 KB) + `by-environment.json` (~1 KB) R2
+aggregates → existing cached stats endpoint. Zero live D1 reads on the new
+UI paths; both builders are non-fatal in `run_aggregates` (same discipline
+as institutions).
+
+Acceptance:
+- [x] institution detail lists BioProjects with keyword + habitat chips
+      (shipped `feat/ontology-enrichment`, verified against the ms01 local
+      D1 replica: KAUST 304 projects, keywords genus/family-level)
+- [x] insights generated from aggregates with real numbers; absent inputs
+      omit statements, never fake them (14 vitest cases)
+- [x] `is_institution` badge uses strict false-majority (one noisy source
+      must not taint a canonical)
+- [ ] prod aggregates land with the first post-quota nightly sync
+
 ## 6. Quota & cost analysis
 
 - All new reads happen at **sync time** (off-peak) or via **R2

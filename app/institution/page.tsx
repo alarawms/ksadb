@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, Suspense } from "react";
 
 import { useQuery } from "@/lib/useQuery";
-import type { InstitutionAgg } from "@/lib/api";
+import type { InstitutionAgg, InstitutionProjectsAgg } from "@/lib/api";
 import { StatCard } from "@/components/StatCard";
 
 // Text-first state badge (P3 convention: the label carries the meaning, the
@@ -157,6 +157,11 @@ function TopInstitutions({ items }: { items: InstitutionAgg[] }) {
 function InstitutionDetail({ inst }: { inst: InstitutionAgg }) {
   const shown = inst.raw_variants.slice(0, 10);
   const rest = inst.raw_variants.length - shown.length;
+  // Quota-safe: the project list (with keywords + ENVO habitats) is
+  // precomputed at sync time into an R2 aggregate and served through the
+  // cached stats endpoint — zero live D1 reads on this page.
+  const projectsQ = useQuery<InstitutionProjectsAgg>("/v2/stats/institution-projects");
+  const entry = projectsQ.data?.[inst.name];
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -176,6 +181,73 @@ function InstitutionDetail({ inst }: { inst: InstitutionAgg }) {
           value={(inst.total_bases / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })} />
         <StatCard label="BioProjects" value={inst.studies.toLocaleString()} />
       </div>
+
+      <div>
+        <h2 className="mb-2 font-semibold">BioProjects</h2>
+        {projectsQ.loading && <p className="text-sm text-dim">Loading…</p>}
+        {projectsQ.error && (
+          <p className="text-sm text-dim">
+            {projectsQ.error.includes("404")
+              ? "The BioProject list is built by the daily sync and is not available yet."
+              : projectsQ.error}
+          </p>
+        )}
+        {!projectsQ.loading && !projectsQ.error &&
+          (!entry || entry.projects.length === 0) && (
+          <p className="text-sm text-dim">No BioProjects found for this institution.</p>
+        )}
+        {entry?.projects.map((p) => (
+          <div key={p.accession} className="card mb-2 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link className="link font-medium"
+                href={`/study?id=${encodeURIComponent(p.accession)}`}>
+                {p.title || p.accession}
+              </Link>
+              <span className="font-mono text-xs text-dim">{p.accession}</span>
+              <StateBadge state={p.state} />
+            </div>
+            <p className="mt-1 text-xs text-dim">
+              {p.runs.toLocaleString()} runs · {p.samples.toLocaleString()} samples ·{" "}
+              {(p.bytes / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })} Gb
+            </p>
+            {(p.environments.length > 0 || p.keywords.length > 0) && (
+              <div className="mt-2 flex flex-wrap gap-1">
+                {p.environments.map((env) => (
+                  <span key={env} className="badge badge-accent"
+                    title="ENVO habitat (ontology-mapped from the sample organisms)">
+                    {env}
+                  </span>
+                ))}
+                {p.keywords.map((kw) => (
+                  <span key={kw} className="chip"
+                    title="Taxon keyword (deepest Linnean names of the project organisms)">
+                    {kw}
+                  </span>
+                ))}
+              </div>
+            )}
+            {p.organisms.length > 0 && (
+              <p className="mt-1 text-xs text-dim">
+                Top organisms:{" "}
+                {p.organisms.slice(0, 3).map((o, idx) => (
+                  <span key={o.name}>
+                    {idx > 0 ? ", " : ""}
+                    {o.name} ({o.runs.toLocaleString()})
+                    {o.environment ? ` · ${o.environment}` : ""}
+                  </span>
+                ))}
+                {p.organisms.length > 3 && ` +${p.organisms.length - 3} more`}
+              </p>
+            )}
+          </div>
+        ))}
+        {entry && entry.projects_count > entry.projects.length && (
+          <p className="text-xs text-dim">
+            Showing top {entry.projects.length} of {entry.projects_count} projects (ranked by runs).
+          </p>
+        )}
+      </div>
+
       {inst.raw_variants.length > 0 && (
         <details className="card p-3 text-sm">
           <summary className="cursor-pointer text-dim">

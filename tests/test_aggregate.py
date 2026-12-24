@@ -135,3 +135,103 @@ def test_load_center_name_map_reads_committed_artifact():
     if cmap:  # artifact present in the repo
         assert cmap["KAUST"]["canonical"] == \
             "King Abdullah University of Science and Technology"
+
+
+from sync.aggregate import (_build_institution_projects, _build_by_environment,
+                            INSTITUTION_PROJECTS_SQL, PROJECT_ORGANISMS_SQL)
+
+
+def test_project_sqls_are_saudi_scoped():
+    for sql in (INSTITUTION_PROJECTS_SQL, PROJECT_ORGANISMS_SQL):
+        assert "JOIN samples s" in sql
+        assert "s.country = 'SA'" in sql
+        assert "GROUP BY" in sql
+
+
+def test_build_institution_projects_merges_and_enriches():
+    cmap = {
+        "KAUST": {"canonical": "King Abdullah University of Science and Technology",
+                  "state": "curated"},
+    }
+    taxa = {"562": {"name": "Escherichia coli", "rank": "species",
+                    "lineage": ["Bacteria", "Pseudomonadota",
+                                "Gammaproteobacteria", "Enterobacterales",
+                                "Enterobacteriaceae", "Escherichia",
+                                "Escherichia coli"]}}
+    org_env = {
+        "coral metagenome": {"status": "environment", "label": "coral reef",
+                            "envo": "ENVO_00000150"},
+        "Escherichia coli": {"status": "organism_only"},
+    }
+    proj_rows = [
+        {"name": "KAUST", "accession": "PRJ1", "title": "T", "runs": 10,
+         "samples": 2, "bytes": 100},
+        # alias-decorated raw postdates the map: bare-name fallback applies
+        {"name": "KAUST;LAB", "accession": "PRJ2", "title": None, "runs": 4,
+         "samples": 1, "bytes": 10},
+    ]
+    org_rows = [
+        {"accession": "PRJ1", "organism": "coral metagenome", "runs": 6,
+         "tax_id": None},
+        {"accession": "PRJ1", "organism": "Escherichia coli", "runs": 4,
+         "tax_id": 562},
+    ]
+    out = _build_institution_projects(proj_rows, org_rows, cmap, taxa, org_env)
+    inst = out["King Abdullah University of Science and Technology"]
+    # both raws merge under the canonical (alias fallback), sorted by runs
+    assert inst["projects_count"] == 2
+    p = inst["projects"][0]
+    assert p["accession"] == "PRJ1" and p["runs"] == 10 and p["samples"] == 2
+    assert p["state"] == "curated"
+    # ontology: habitat label from the O1 map; keywords skip the organism's
+    # own string and carry the next-specific Linnean names
+    assert p["environments"] == ["coral reef"]
+    assert "Escherichia" in p["keywords"]
+    assert "Escherichia coli" not in p["keywords"]
+    # organisms sorted by runs desc, enrichment attached
+    assert p["organisms"][0]["runs"] == 6
+    assert p["organisms"][0]["environment"] == "coral reef"
+    assert inst["projects"][1]["state"] == "curated"  # fallback kept state
+
+
+def test_build_institution_projects_degrades_without_artifacts():
+    proj_rows = [{"name": "Mystery Lab", "accession": "PRJ9", "title": None,
+                 "runs": 3, "samples": 1, "bytes": 0}]
+    org_rows = [{"accession": "PRJ9", "organism": "odd string", "runs": 3,
+                 "tax_id": None}]
+    out = _build_institution_projects(proj_rows, org_rows, {}, {}, {})
+    p = out["Mystery Lab"]["projects"][0]
+    assert p["state"] == "unmapped"
+    assert p["keywords"] == ["odd string"]  # organism string is the keyword
+    assert p["environments"] == []
+
+
+def test_build_by_environment_coverage_and_top():
+    org_env = {
+        "coral metagenome": {"status": "environment", "label": "coral reef",
+                             "envo": "ENVO_00000150"},
+        "soil metagenome": {"status": "environment", "label": "soil",
+                           "envo": "ENVO_00001998"},
+        "Homo sapiens": {"status": "organism_only"},
+    }
+    org_rows = [
+        {"accession": "A", "organism": "coral metagenome", "runs": 6,
+         "tax_id": None},
+        {"accession": "B", "organism": "coral metagenome", "runs": 4,
+         "tax_id": None},
+        {"accession": "A", "organism": "soil metagenome", "runs": 5,
+         "tax_id": None},
+        {"accession": "B", "organism": "Homo sapiens", "runs": 3,
+         "tax_id": None},
+        {"accession": "B", "organism": "new string", "runs": 2, "tax_id": None},
+    ]
+    be = _build_by_environment(org_rows, org_env)
+    c = be["coverage"]
+    assert c["total_runs"] == 20
+    assert c["environment"] == 15
+    assert c["organism_only"] == 3
+    assert c["unmapped"] == 2  # honest gap signal, not a silent drop
+    assert be["environments"][0] == {"label": "coral reef",
+                                     "envo": "ENVO_00000150", "runs": 10,
+                                     "pct": 50.0}
+    assert be["environments"][1]["label"] == "soil"

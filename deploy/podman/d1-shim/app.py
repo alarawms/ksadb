@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, urlparse
 ALLOWED_AGGREGATES = {
     "summary", "v1-summary", "by-month", "by-country", "by-region",
     "by-organism", "by-submitter", "by-platform", "by-strategy",
-    "institutions",
+    "institutions", "institution-projects", "by-environment",
 }
 
 _state = {"db": None, "migrations": None, "aggregates": None}
