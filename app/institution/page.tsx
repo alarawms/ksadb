@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { useState, Suspense } from "react";
 
 import { useQuery } from "@/lib/useQuery";
 import type { InstitutionAgg } from "@/lib/api";
@@ -84,27 +84,51 @@ function InstitutionInner() {
 
 function TopInstitutions({ items }: { items: InstitutionAgg[] }) {
   const saudiCount = items.filter((i) => i.is_saudi).length;
+  const [filter, setFilter] = useState<"all" | "saudi" | "intl">("all");
+  const shown = items.filter((i) =>
+    filter === "all" ? true : filter === "saudi" ? i.is_saudi : !i.is_saudi);
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Institutions</h1>
       <p className="text-sm text-dim">
-        Top {items.length} submitting institutions by run count, harmonized to
-        canonical names ({saudiCount} Saudi). <strong>curated</strong> =
-        dictionary-validated; <strong>predicted</strong> = LLM-suggested.
-        Click one for details.
+        Every row is scoped to samples <strong>collected in Saudi Arabia</strong>{" "}
+        (the site-wide scope), ranked by how many Saudi-collected runs each
+        submitting institution contributed. The Country column shows where the
+        institution itself is based — foreign names are international
+        collaborators (expeditions, joint studies) submitting Saudi-collected
+        samples. <strong>curated</strong> = dictionary-validated;{" "}
+        <strong>predicted</strong> = LLM-suggested.
       </p>
+      <div className="flex flex-wrap gap-2" role="group"
+        aria-label="Filter by institution base">
+        <button type="button"
+          className={`btn ${filter === "all" ? "btn-accent" : ""}`}
+          onClick={() => setFilter("all")}>
+          All ({items.length})
+        </button>
+        <button type="button"
+          className={`btn ${filter === "saudi" ? "btn-accent" : ""}`}
+          onClick={() => setFilter("saudi")}>
+          Saudi institutions ({saudiCount})
+        </button>
+        <button type="button"
+          className={`btn ${filter === "intl" ? "btn-accent" : ""}`}
+          onClick={() => setFilter("intl")}>
+          International ({items.length - saudiCount})
+        </button>
+      </div>
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
           <thead style={{ background: "var(--surface-2)", borderColor: "var(--border)" }} className="border-b">
             <tr>
               <th className="th">Institution</th>
               <th className="th">State</th>
-              <th className="th">Country</th>
-              <th className="th text-right">Runs</th>
+              <th className="th">Base country</th>
+              <th className="th text-right">Saudi-collected runs</th>
             </tr>
           </thead>
           <tbody>
-            {items.map((i) => (
+            {shown.map((i) => (
               <tr key={i.name} className="border-b hover:bg-[var(--surface-2)]"
                 style={{ borderColor: "var(--border)" }}>
                 <td className="p-2">
@@ -119,7 +143,7 @@ function TopInstitutions({ items }: { items: InstitutionAgg[] }) {
                   )}
                 </td>
                 <td className="p-2"><StateBadge state={i.state} /></td>
-                <td className="p-2">{i.is_saudi ? "Saudi Arabia" : "—"}</td>
+                <td className="p-2">{i.is_saudi ? "Saudi Arabia" : "International"}</td>
                 <td className="p-2 text-right tabular-nums">{i.runs.toLocaleString()}</td>
               </tr>
             ))}
