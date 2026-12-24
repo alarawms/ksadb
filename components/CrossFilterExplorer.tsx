@@ -9,7 +9,7 @@ import {
   Treemap, XAxis, YAxis,
 } from "recharts";
 
-import type { ByMonthDimAgg, InstitutionProjectsAgg } from "@/lib/api";
+import type { ByMonthDimAgg, CollectionYearAgg, InstitutionProjectsAgg } from "@/lib/api";
 import { useQuery } from "@/lib/useQuery";
 import { ExplorerProjects } from "@/components/ExplorerProjects";
 import {
@@ -87,8 +87,10 @@ export function CrossFilterExplorer() {
   const q = useQuery<InstitutionProjectsAgg>("/v2/stats/institution-projects");
   const mdQ = useQuery<ByMonthDimAgg>("/v2/stats/by-month-dim");
   const md = mdQ.data ?? null;
+  const cyQ = useQuery<CollectionYearAgg>("/v2/stats/by-collection-year");
   const [timelineView, setTimelineView] =
     useState<"habitats" | "institutions">("habitats");
+  const [timeAxis, setTimeAxis] = useState<"publication" | "sampling">("publication");
   const all = useMemo(() => flattenProjects(q.data), [q.data]);
   const [f, setF] = useState<CrossFilterState>(EMPTY_FILTERS);
   const toggle = (dim: FilterDim, value: string) =>
@@ -295,9 +297,53 @@ export function CrossFilterExplorer() {
         </ChartPanel>
       </div>
 
-      <ChartPanel title="Timeline — runs per study month"
-        hint="click a month to filter" full>
-        {md && timelineData ? (
+      <ChartPanel title={timeAxis === "sampling"
+          ? "Timeline — runs per collection year"
+          : "Timeline — runs per study month"}
+        hint={timeAxis === "sampling"
+          ? "sampling-time lens" : "click a month to filter"}
+        full>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <button type="button"
+            className={`btn text-[11px] ${timeAxis === "publication" ? "btn-accent" : ""}`}
+            onClick={() => setTimeAxis("publication")}>
+            Publication time
+          </button>
+          <button type="button"
+            className={`btn text-[11px] ${timeAxis === "sampling" ? "btn-accent" : ""}`}
+            onClick={() => setTimeAxis("sampling")}>
+            Sampling time
+          </button>
+        </div>
+        {timeAxis === "sampling" ? (
+          cyQ.data && cyQ.data.years.length > 0 ? (
+            <>
+              <ResponsiveContainer width="100%" height={240}>
+                <BarChart data={cyQ.data.years} margin={{ left: 8, right: 8 }}>
+                  <CartesianGrid {...GRID} vertical={false} />
+                  <XAxis dataKey="year" stroke="var(--border)" tick={TICK}
+                    interval={Math.max(0, Math.ceil(cyQ.data.years.length / 14) - 1)} />
+                  <YAxis stroke="var(--border)" tick={TICK} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Bar dataKey="runs" name="runs" fill="var(--accent)"
+                    isAnimationActive={false} />
+                </BarChart>
+              </ResponsiveContainer>
+              <p className="mt-2 text-[11px] text-dim">
+                Sampling lens — runs by sample collection year (ENA free-text
+                dates; {cyQ.data.unparsed_runs.toLocaleString()} runs with
+                unparseable dates are counted, never dropped). Cross-filters
+                still apply to publication time.
+              </p>
+            </>
+          ) : (
+            <p className="text-sm text-dim">
+              {cyQ.error
+                ? "Collection-year data not built yet — the nightly sync builds it."
+                : "Loading…"}
+            </p>
+          )
+        ) : md && timelineData ? (
           <>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button"
@@ -391,7 +437,7 @@ export function CrossFilterExplorer() {
             </BarChart>
           </ResponsiveContainer>
         )}
-        {unknownMonthRuns > 0 && (
+        {timeAxis === "publication" && unknownMonthRuns > 0 && (
           <p className="mt-1 text-[10px] text-dim">
             + {unknownMonthRuns.toLocaleString()} runs from projects with no
             study date (excluded from the timeline, included in totals).

@@ -355,6 +355,25 @@ Acceptance:
       prod (literature.yml dispatch)
 - [ ] /study card CDP-verified with real papers (after the run lands)
 
+### O10 — Collection-date lens (owner-approved 2026-12-24)
+
+**Question:** can the harvest be unlocked from an open date other than 2011 — cover samples before that date?
+
+**Finding (triple-verified):** there is NO date floor in the code — `fetch_country` requests every run with `country="Saudi Arabia"`. The archive itself starts 2011-12-13 (4 runs, one Streptococcus study): ENA country-tagged ≤2011 = 4; ENA location/title text search pre-2012 = 0; NCBI SRA "Saudi Arabia" 1990–2011 = 0. Saudi genomic data effectively did not exist in public archives before Dec 2011.
+**Samples *collected* before 2011 ARE already harvested:** 175 Saudi samples with collection dates < 2011 (ENA portal level: 320 runs), oldest real 1990-10-26 — published 2016–2025, already inside the 47,206 Saudi runs. The timeline started at 2011-12 because it plots publication months.
+**Data-quality finding:** `samples.collection_date` is free text and dirty — 22,413 Saudi samples (55%) carry garbage (empty strings, "restricted access", malformed years like 2922-08-23); only 18,560 have real dates.
+
+**Shipped:**
+- `by-collection-year` aggregate: one Saudi-scoped scan grouping by raw collection_date; deterministic Python normalisation (`_collection_year`: accepts YYYY/YYYY-MM/YYYY-MM-DD in [1900, current+1]; garbage → counted as unparsed, never silently dropped). Raw samples stay frozen — corrections are overlays, not mutations.
+- `tests/test_collection_year.py`: 4 offline tests (normalisation rules, boundary years, counted-not-dropped, empty input).
+- Timeline panel toggle: **Publication time** (existing stacked month view) ↔ **Sampling time** (bars per collection year, descriptive lens; cross-filters still apply to publication time; note shows the unparsed-run count).
+- Allow-lists (worker + shim) + `sync.yml` R2 put line; nightly sync builds it.
+
+- [x] 4 offline tests green
+- [ ] ms01: aggregate run builds by-collection-year.json (1900–2026 buckets visible)
+- [ ] CDP: Sampling time toggle renders bars + note
+- [ ] Prod: nightly sync publishes by-collection-year.json
+
 ## 6. Quota & cost analysis
 
 - All new reads happen at **sync time** (off-peak) or via **R2

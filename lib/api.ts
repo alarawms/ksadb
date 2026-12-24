@@ -155,6 +155,18 @@ export interface PublicationsAgg {
   projects: Record<string, PublicationProject>;
 }
 
+// O10 — collection-year lens: runs per sample collection year. collection_date
+// is free text in ENA; unparseable values are counted (unparsed_*), never
+// silently dropped. Raw samples keep their original values (overlay rule).
+export interface CollectionYearAgg {
+  generated_at?: string;
+  years: { year: number; runs: number }[];
+  dated_runs: number;
+  unparsed_values: number;
+  unparsed_runs: number;
+  note?: string;
+}
+
 // Month × dimension timeline aggregate: runs per study month split by
 // ENVO habitat / canonical institution (top-N per month) / curation state.
 export interface ByMonthDimAgg {

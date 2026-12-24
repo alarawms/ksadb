@@ -1,5 +1,7 @@
 """Precompute dashboard aggregates from D1 into R2-ready JSON files."""
 import json
+import re
+import time
 from pathlib import Path
 
 from sync.d1_push import DEFAULT_BASE_URL
@@ -131,6 +133,67 @@ PROJECT_ORGANISMS_SQL = (
     "WHERE s.country = 'SA' AND s.organism IS NOT NULL "
     "GROUP BY r.study_accession, s.organism"
 )
+
+# O10 — collection-year lens: group by RAW collection_date (ENA free text);
+# normalisation happens in Python with deterministic rules (offline tests).
+# Garbage values are counted as unparsed, never silently dropped; raw samples
+# stay frozen (corrections are overlays, not mutations).
+COLLECTION_YEAR_SQL = (
+    "SELECT s.collection_date AS collection_date, COUNT(*) AS runs "
+    "FROM ena_runs r "
+    "JOIN samples s ON s.biosample_accession = r.biosample_accession "
+    "WHERE s.country = 'SA' "
+    "GROUP BY s.collection_date"
+)
+
+_YEAR_RE = re.compile(r"^(\d{4})")
+
+
+def _collection_year(value, current_year):
+    """Deterministic normalisation of an ENA collection_date free-text value.
+
+    Accepts a leading 4-digit year (YYYY, YYYY-MM, YYYY-MM-DD) within
+    [1900, current_year + 1]; anything else (empty, "restricted access",
+    2922-08-23, …) → None, which callers count as unparsed.
+    """
+    if value is None:
+        return None
+    m = _YEAR_RE.match(str(value).strip())
+    if not m:
+        return None
+    year = int(m.group(1))
+    if 1900 <= year <= current_year + 1:
+        return year
+    return None
+
+
+def _build_collection_year(rows, current_year=None):
+    """Build the by-collection-year aggregate from grouped raw dates."""
+    if current_year is None:
+        current_year = time.gmtime().tm_year
+    years: dict = {}
+    unparsed_values = 0
+    unparsed_runs = 0
+    dated_runs = 0
+    for row in rows:
+        runs = int(row.get("runs") or 0)
+        year = _collection_year(row.get("collection_date"), current_year)
+        if year is None:
+            unparsed_values += 1
+            unparsed_runs += runs
+        else:
+            years[year] = years.get(year, 0) + runs
+            dated_runs += runs
+    return {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "years": [{"year": y, "runs": n} for y, n in sorted(years.items())],
+        "dated_runs": dated_runs,
+        "unparsed_values": unparsed_values,
+        "unparsed_runs": unparsed_runs,
+        "note": ("Collection dates are free text in ENA; values that cannot "
+                 "be parsed are counted as unparsed, never silently dropped. "
+                 "Raw samples keep their original values."),
+    }
 
 
 def _d1_rows(http, url, headers, sql, timeout=120):
@@ -520,6 +583,14 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
         month_dim = _build_month_dim(md_rows, cmap, org_env)
         path = Path(out_dir) / "by-month-dim.json"
         path.write_text(json.dumps(month_dim))
+        out.append(path)
+        # O10 — collection-year lens: one Saudi-scoped scan grouped by raw
+        # collection_date; normalisation is deterministic Python (offline
+        # tests); garbage counted as unparsed, never dropped silently.
+        cy_rows = _d1_rows(http, url, headers, COLLECTION_YEAR_SQL)
+        collection_year = _build_collection_year(cy_rows)
+        path = Path(out_dir) / "by-collection-year.json"
+        path.write_text(json.dumps(collection_year))
         out.append(path)
     except Exception as exc:  # noqa: BLE001 — non-fatal by design
         print(f"WARNING: project/environment aggregates skipped "

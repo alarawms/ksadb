@@ -22,7 +22,7 @@ ALLOWED_AGGREGATES = {
     "summary", "v1-summary", "by-month", "by-country", "by-region",
     "by-organism", "by-submitter", "by-platform", "by-strategy",
     "institutions", "institution-projects", "by-environment",
-    "by-month-dim", "publications",
+    "by-month-dim", "publications", "by-collection-year",
 }
 
 _state = {"db": None, "migrations": None, "aggregates": None}
