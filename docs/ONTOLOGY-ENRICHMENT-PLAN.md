@@ -173,6 +173,15 @@ institution records) → new R2 aggregate `institutions.json` mapping raw
 center_name → { canonical_name, status: curated|predicted, evidence } →
 served like the other aggregates (cachedJson).
 
+**Artifacts landed (2026-12-24)**: `sync/curation/institution-harmonization.json`
+(raw center_name → {canonical, state: curated|predicted, is_institution}) and
+`sync/curation/submitter-resolution.json` (submitters.id → {org, via BioProject})
+are committed and ready to seed the aggregate. Resolution chain: ENA carries
+only the opaque `SUB…` ID (dead end) → NCBI BioProject `Submitter_Organization`
+(1,098/1,099 resolved); harmonization = Saudi dictionary + LLM residual +
+consolidation + raw-keyed corrections (see `sync/curation/README.md`). KAUST
+collapses 25 variants → one; KAIMRC stays distinct.
+
 UI: `/institution` page, the table's submitter cells, the preview drawer
 and the compare page all badge the state — "curated" (confirmed) vs
 "predicted" (raw/auto) — with the canonical name shown when one exists;

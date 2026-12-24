@@ -1,0 +1,73 @@
+# Submitter / institution curation
+
+Curated mapping from raw ENA/NCBI submitter names (and opaque `SUB…`
+submitter IDs) to harmonized institution names. Feeds **O5** (institution
+facets with curated/predicted states) in
+`docs/ONTOLOGY-ENRICHMENT-PLAN.md`.
+
+## Artifacts
+
+| file | what |
+|---|---|
+| `institution-harmonization.json` | raw center_name → `{canonical, state, is_institution, confidence, saudi_runs}` |
+| `submitter-resolution.json` | D1 `submitters.id` → `{org, via}` (BioProject-resolved) |
+| `scripts/resolve_submitters.py` | step 1: resolve `SUB…` IDs → organization |
+| `scripts/harmonize.py` | step 2: dictionary + LLM + consolidation + corrections |
+
+`state`: `curated` = deterministic dictionary match; `predicted` = LLM-resolved
+(review recommended). `is_institution=false` flags companies / consortia /
+named individuals that are not institutes.
+
+## The resolution problem
+
+ENA carries **only the opaque `SUB…` ID** in both `read_run` and `read_study`
+`center_name` — it is a dead end. The working source is **NCBI BioProject**:
+`submitters.center_name` (a `SUB…` ID) → the submitter's `studies.accession`
+(a `PRJNA…`) → NCBI `esearch(db=bioproject)` → `esummary` →
+**`Submitter_Organization`**. Verified: `SUB14861649` → PRJNA1187299 →
+"king Abdulaziz University". 1,098 of 1,099 SUB-IDs with studies resolve;
+the 239 unresolved are zero-study orphans that never surface in Saudi views.
+
+## The harmonization method
+
+Three passes, cheapest and most reproducible first:
+
+1. **Deterministic dictionary** — the curated `SAUDI_INSTITUTION_KEYWORDS`
+   (+ KAUST sub-centres: Red Sea Research Center, BSE). Short acronym keywords
+   match on **word boundaries** so `nbu` does not fire inside `edinburgh`.
+2. **LLM residual** — everything the dictionary missed, batched through the
+   local reasoning model (`qwen3.8-27b`, `enable_thinking:false`) with an
+   *is this an institution?* gate and a never-merge-distinct-institutes rule
+   (KAUST ≠ KAIMRC ≠ King Abdulaziz University).
+3. **Consolidation** — the model reconciles distinct canonical names that are
+   the same institution (e.g. all KAUST variants → the formal name).
+
+Then a **curated corrections layer** (raw-keyed, so it is robust to whatever
+the consolidation model hallucinates) pins known traps — e.g. KAIMRC is
+repeatedly confused with the similarly-named *King Abdulaziz Medical City*;
+the correction forces `kaimrc` / `king abdullah international medical` →
+**King Abdullah International Medical Research Center**. Honest `Unknown (...)`
+refusals become `state=unresolved` rather than polluting the canonical space.
+
+## Verified results
+
+- **KAUST**: 25 raw variants (`KAUST`, `WDRC KAUST`, `…;KAUST`, `…(KAUST)`,
+  `…& Technology`, `4700 …`, double-space, `BCL, KAUST`, `Red Sea Research
+  Center`, even the `Abudullah` typo) → **one** canonical, 28,423 Saudi runs.
+- **KAIMRC** stays **distinct** from KAUST (566 runs).
+- `University of Edinburgh` / `Royal Botanic Garden Edinburgh` no longer
+  mis-route to Northern Border University.
+- 568 mappings: 57 curated + 511 predicted; 54 non-institutions flagged.
+
+## Regenerating
+
+Scripts are one-shot curation tools (not part of the nightly sync). They need:
+
+- the **ms01 D1 replica** (read-only, `immutable=1`) for the submitter extract;
+- internet access to NCBI eutils (batched, cached in `resolved-cache.json`);
+- the local **vLLM** endpoint (`FHRS_LLM_BASE_URL`, default `:11434`).
+
+`harmonize.py` is incremental — it resumes from `harmonized-partial.json`, so
+re-running after a partial failure is cheap. Corrections live inline in
+`harmonize.py` (`raw_correction` / `CORRECTIONS`); add a raw-keyed entry to fix
+a newly-spotted error, never edit the model output by hand.

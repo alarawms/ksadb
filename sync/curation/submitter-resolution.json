@@ -1,0 +1,4401 @@
+{
+ "_meta": {
+  "generated_at": "2026-12-24T06:29:40+00:00",
+  "source": "NCBI BioProject esummary Submitter_Organization (via study accession of each submitter)",
+  "note": "ENA center_name carries only the SUB-id (dead end); NCBI BioProject resolves it. submitter_id is the D1 submitters.id."
+ },
+ "resolution": {
+  "463": {
+   "org": "Voolstra lab",
+   "via": "PRJNA1027610"
+  },
+  "1255": {
+   "org": "Cheikh Anta Diop University",
+   "via": "PRJNA1027484"
+  },
+  "155": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1026919"
+  },
+  "646": {
+   "org": "National University of Singapore",
+   "via": "PRJNA1026719"
+  },
+  "968": {
+   "org": "Instituto de Biologia, Universidad Nacional Autonoma de Mexico",
+   "via": "PRJNA1025353"
+  },
+  "46": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1023960"
+  },
+  "342": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1023480"
+  },
+  "631": {
+   "org": "Prince Sattam Bin Abdulaziz University",
+   "via": "PRJNA1023073"
+  },
+  "558": {
+   "org": "Taibah University",
+   "via": "PRJNA1022861"
+  },
+  "510": {
+   "org": "Prince Sattam Bin Abdulaziz University",
+   "via": "PRJNA1021968"
+  },
+  "1254": {
+   "org": "Cheikh Anta Diop University",
+   "via": "PRJNA1021647"
+  },
+  "818": {
+   "org": "NYU Abu Dhabi",
+   "via": "PRJNA1021337"
+  },
+  "153": {
+   "org": "Aalborg University",
+   "via": "PRJNA1019951"
+  },
+  "390": {
+   "org": "BIOPOLIS/CIBIO-InBIO",
+   "via": "PRJNA1018879"
+  },
+  "682": {
+   "org": "Asayil AlGhamdi, Sari Sabban, Aala A. Abulfaraj, Sherif Edris",
+   "via": "PRJNA1018299"
+  },
+  "307": {
+   "org": "Universite de Sherbrooke",
+   "via": "PRJNA1015678"
+  },
+  "1101": {
+   "org": "Stony Brook University, NY, USA",
+   "via": "PRJNA1015255"
+  },
+  "1213": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1013708"
+  },
+  "245": {
+   "org": "Joint Microbiome Facility",
+   "via": "PRJNA1013122"
+  },
+  "509": {
+   "org": "Kaust",
+   "via": "PRJNA1011006"
+  },
+  "1483": {
+   "org": "Natural History Museum Vienna",
+   "via": "PRJNA1008877"
+  },
+  "1018": {
+   "org": "G10K",
+   "via": "PRJNA1008134"
+  },
+  "982": {
+   "org": "G10K",
+   "via": "PRJNA1008133"
+  },
+  "1017": {
+   "org": "G10K",
+   "via": "PRJNA1008101"
+  },
+  "1212": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1007291"
+  },
+  "1019": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA1005941"
+  },
+  "723": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1001615"
+  },
+  "1412": {
+   "org": "UoN",
+   "via": "PRJNA1001601"
+  },
+  "275": {
+   "org": "Yale School of Public Health",
+   "via": "PRJNA1001374"
+  },
+  "462": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1000118"
+  },
+  "166": {
+   "org": "CIRAD",
+   "via": "PRJNA1058874"
+  },
+  "725": {
+   "org": "Zhejiang university",
+   "via": "PRJNA1056672"
+  },
+  "1215": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA1055107"
+  },
+  "724": {
+   "org": "Al Ain University",
+   "via": "PRJNA1053769"
+  },
+  "162": {
+   "org": "PNU",
+   "via": "PRJNA1053658"
+  },
+  "1216": {
+   "org": "Dasman Diabetes Institute/Ministry of Health",
+   "via": "PRJNA1053497"
+  },
+  "1367": {
+   "org": "Harvard University",
+   "via": "PRJNA1052627"
+  },
+  "975": {
+   "org": "Museum fur Naturkunde",
+   "via": "PRJNA1051517"
+  },
+  "1152": {
+   "org": "Barcelona Supercomputing Center",
+   "via": "PRJNA1050898"
+  },
+  "1139": {
+   "org": "Smithsonian Institution",
+   "via": "PRJNA1050796"
+  },
+  "1432": {
+   "org": "Central South University",
+   "via": "PRJNA1050741"
+  },
+  "1214": {
+   "org": "New York Medical College",
+   "via": "PRJNA1049858"
+  },
+  "759": {
+   "org": "UAE University",
+   "via": "PRJNA1049129"
+  },
+  "511": {
+   "org": "KAUST",
+   "via": "PRJNA1048397"
+  },
+  "819": {
+   "org": "Washington State University",
+   "via": "PRJNA1047574"
+  },
+  "159": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1047108"
+  },
+  "976": {
+   "org": "University of Vienna",
+   "via": "PRJNA1046055"
+  },
+  "277": {
+   "org": "Centre of Biotechnology of Sfax",
+   "via": "PRJNA1044584"
+  },
+  "1070": {
+   "org": "Washington University in St. Louis",
+   "via": "PRJNA1043714"
+  },
+  "30": {
+   "org": "CosmosID",
+   "via": "PRJNA1043691"
+  },
+  "728": {
+   "org": "Institute of Evolutionary Biology",
+   "via": "PRJNA1043593"
+  },
+  "1102": {
+   "org": "University of British Columbia",
+   "via": "PRJNA1040016"
+  },
+  "158": {
+   "org": "CIRAD",
+   "via": "PRJNA1037340"
+  },
+  "395": {
+   "org": "MNHN",
+   "via": "PRJNA1035432"
+  },
+  "1399": {
+   "org": "Harvey Mudd College",
+   "via": "PRJNA1035147"
+  },
+  "394": {
+   "org": "University of Liverpool",
+   "via": "PRJNA1031942"
+  },
+  "206": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1031940"
+  },
+  "156": {
+   "org": "The University of Hong Kong",
+   "via": "PRJNA1030328"
+  },
+  "393": {
+   "org": "MNHN",
+   "via": "PRJNA1028866"
+  },
+  "592": {
+   "org": "University of Alaska Fairbanks",
+   "via": "PRJNA1028788"
+  },
+  "248": {
+   "org": "University of Alabama",
+   "via": "PRJNA1077370"
+  },
+  "448": {
+   "org": "Majmaah University",
+   "via": "PRJNA1077343"
+  },
+  "404": {
+   "org": "UNIVERSITY OF TABUK",
+   "via": "PRJNA1077244"
+  },
+  "1355": {
+   "org": "Universidad de La Laguna",
+   "via": "PRJNA1076904"
+  },
+  "668": {
+   "org": "King Saud University",
+   "via": "PRJNA1075656"
+  },
+  "1247": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA1075504"
+  },
+  "1473": {
+   "org": "UTSW",
+   "via": "PRJNA1075309"
+  },
+  "820": {
+   "org": "UAE University",
+   "via": "PRJNA1075203"
+  },
+  "938": {
+   "org": "UAE University",
+   "via": "PRJNA1075202"
+  },
+  "401": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1074537"
+  },
+  "168": {
+   "org": "Rosenstiel School of Marine, Atmospheric, and Earth Science",
+   "via": "PRJNA1073546"
+  },
+  "566": {
+   "org": "King Faisal University",
+   "via": "PRJNA1073520"
+  },
+  "302": {
+   "org": "King Saud University",
+   "via": "PRJNA1072982"
+  },
+  "778": {
+   "org": "University of sharjah",
+   "via": "PRJNA1072073"
+  },
+  "301": {
+   "org": "AAFC-AAC",
+   "via": "PRJNA1071499"
+  },
+  "1345": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1071109"
+  },
+  "1392": {
+   "org": "AAFC-AAC",
+   "via": "PRJNA1070565"
+  },
+  "400": {
+   "org": "King Saud University",
+   "via": "PRJNA1069970"
+  },
+  "745": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1068844"
+  },
+  "741": {
+   "org": "Institute of Evolutionary Biology",
+   "via": "PRJNA1068073"
+  },
+  "1217": {
+   "org": "Kuwait",
+   "via": "PRJNA1067840"
+  },
+  "512": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1065643"
+  },
+  "1325": {
+   "org": "The Pirbright Institute",
+   "via": "PRJNA1065466"
+  },
+  "399": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1063583"
+  },
+  "167": {
+   "org": "Cawthron",
+   "via": "PRJNA1063439"
+  },
+  "727": {
+   "org": "UAEU",
+   "via": "PRJNA1063249"
+  },
+  "726": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1062789"
+  },
+  "398": {
+   "org": "MNHN",
+   "via": "PRJNA1061359"
+  },
+  "890": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1060910"
+  },
+  "164": {
+   "org": "King Abdulaziz Univesity",
+   "via": "PRJNA1059526"
+  },
+  "37": {
+   "org": "Cawthron",
+   "via": "PRJNA1103941"
+  },
+  "731": {
+   "org": "Chulalongkorn University",
+   "via": "PRJNA1103356"
+  },
+  "1322": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1102956"
+  },
+  "531": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1101860"
+  },
+  "1021": {
+   "org": "National Centre for Infectious Diseases",
+   "via": "PRJNA1101204"
+  },
+  "1218": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA1100291"
+  },
+  "331": {
+   "org": "MNHN",
+   "via": "PRJNA1099423"
+  },
+  "1372": {
+   "org": "Ocean Genomes",
+   "via": "PRJNA1098793"
+  },
+  "461": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1096827"
+  },
+  "35": {
+   "org": "Saudi Food and Drug Authority",
+   "via": "PRJNA1096000"
+  },
+  "329": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1094883"
+  },
+  "637": {
+   "org": "University of Dhaka",
+   "via": "PRJNA1094692"
+  },
+  "799": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1093406"
+  },
+  "1370": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA1091853"
+  },
+  "54": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1091214"
+  },
+  "1344": {
+   "org": "Daniel Blackburn, Assoc. Professor,  Department of Soils, Water and Agricultural Engineering - SQU",
+   "via": "PRJNA1090321"
+  },
+  "1379": {
+   "org": "Daniel Blackburn, Assoc. Professor,  Department of Soils, Water and Agricultural Engineering - SQU",
+   "via": "PRJNA1088719"
+  },
+  "639": {
+   "org": "University of Arkansas",
+   "via": "PRJNA1086848"
+  },
+  "822": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1086706"
+  },
+  "33": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA1086576"
+  },
+  "328": {
+   "org": "Imam Abdulrahman Bin Faisal University",
+   "via": "PRJNA1085253"
+  },
+  "1111": {
+   "org": "Broad Institute",
+   "via": "PRJNA1085240"
+  },
+  "1249": {
+   "org": "Kuwait University",
+   "via": "PRJNA1083093"
+  },
+  "32": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1082127"
+  },
+  "528": {
+   "org": "The Connecticut Agricultural Experiment Station",
+   "via": "PRJNA1081855"
+  },
+  "675": {
+   "org": "UCSC",
+   "via": "PRJNA1080681"
+  },
+  "31": {
+   "org": "Washington State University",
+   "via": "PRJNA1080677"
+  },
+  "403": {
+   "org": "CIRAD",
+   "via": "PRJNA1078326"
+  },
+  "1012": {
+   "org": "Qatar University",
+   "via": "PRJNA1078125"
+  },
+  "1261": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA1077636"
+  },
+  "466": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1121395"
+  },
+  "1465": {
+   "org": "Universitat Autonoma de Barcelona",
+   "via": "PRJNA1121119"
+  },
+  "893": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1119919"
+  },
+  "1454": {
+   "org": "UNESCO",
+   "via": "PRJNA1119392"
+  },
+  "332": {
+   "org": "University of Tabuk",
+   "via": "PRJNA1119051"
+  },
+  "647": {
+   "org": "University of Dhaka",
+   "via": "PRJNA1119014"
+  },
+  "1359": {
+   "org": "University of Groningen",
+   "via": "PRJNA1118901"
+  },
+  "532": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1118458"
+  },
+  "779": {
+   "org": "Maastrciht University - campus Venlo",
+   "via": "PRJNA1118203"
+  },
+  "1262": {
+   "org": "University of Virginia",
+   "via": "PRJNA1117501"
+  },
+  "546": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA1117085"
+  },
+  "178": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1116146"
+  },
+  "408": {
+   "org": "James Cook University",
+   "via": "PRJNA1114898"
+  },
+  "42": {
+   "org": "University of Jeddah",
+   "via": "PRJNA1114798"
+  },
+  "1393": {
+   "org": "University of Hamburg",
+   "via": "PRJNA1114630"
+  },
+  "877": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1113868"
+  },
+  "465": {
+   "org": "University of Sydney",
+   "via": "PRJNA1113812"
+  },
+  "876": {
+   "org": "University of Konstanz",
+   "via": "PRJNA1113312"
+  },
+  "732": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1112130"
+  },
+  "464": {
+   "org": "QASSIM University",
+   "via": "PRJNA1112101"
+  },
+  "41": {
+   "org": "South China Botanical Garden, Chinese Academy of Sciences",
+   "via": "PRJNA1111422"
+  },
+  "979": {
+   "org": "Coral Global Search",
+   "via": "PRJNA1111311"
+  },
+  "626": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1111306"
+  },
+  "1284": {
+   "org": "Walter and Eliza Hall Institute of Medical Research",
+   "via": "PRJNA1110996"
+  },
+  "1368": {
+   "org": "BSF-ALKALOPHILES",
+   "via": "PRJNA1109404"
+  },
+  "47": {
+   "org": "Arab Pangenome Reference",
+   "via": "PRJNA1108179"
+  },
+  "1363": {
+   "org": "University of Nizwa",
+   "via": "PRJNA1108157"
+  },
+  "40": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1105715"
+  },
+  "823": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1105356"
+  },
+  "38": {
+   "org": "Cawthron",
+   "via": "PRJNA1103945"
+  },
+  "1080": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1141623"
+  },
+  "1220": {
+   "org": "Kuwait University, Faculty of Science, Department of Biological Sciences",
+   "via": "PRJNA1141350"
+  },
+  "1244": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA1140636"
+  },
+  "1153": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1140158"
+  },
+  "1138": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1140157"
+  },
+  "1078": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1140156"
+  },
+  "1107": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1140152"
+  },
+  "1137": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1140151"
+  },
+  "1073": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1140150"
+  },
+  "468": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1139351"
+  },
+  "240": {
+   "org": "CDC Coronavirus and Other Respiratory Viruses Laboratory Branch",
+   "via": "PRJNA1138732"
+  },
+  "623": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1138511"
+  },
+  "529": {
+   "org": "King Abdullah University of Science and Technology, Saudi Arabia",
+   "via": "PRJNA1137381"
+  },
+  "49": {
+   "org": "KAUST",
+   "via": "PRJNA1137256"
+  },
+  "1027": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA1137133"
+  },
+  "249": {
+   "org": "Celvia CC AS",
+   "via": "PRJNA1135913"
+  },
+  "1219": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA1135445"
+  },
+  "48": {
+   "org": "Ain Shams University",
+   "via": "PRJNA1134213"
+  },
+  "467": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1133038"
+  },
+  "1082": {
+   "org": "Carnegie Mellon University Qatar",
+   "via": "PRJNA1132804"
+  },
+  "932": {
+   "org": "UAEU",
+   "via": "PRJNA1131975"
+  },
+  "909": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1131122"
+  },
+  "942": {
+   "org": "The University of Adelaide",
+   "via": "PRJNA1130540"
+  },
+  "738": {
+   "org": "New York University",
+   "via": "PRJNA1130109"
+  },
+  "1074": {
+   "org": "Qatar University",
+   "via": "PRJNA1128520"
+  },
+  "1023": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA1127830"
+  },
+  "828": {
+   "org": "NYU ABU DHABI",
+   "via": "PRJNA1126392"
+  },
+  "1394": {
+   "org": "University of Lausanne",
+   "via": "PRJNA1126266"
+  },
+  "443": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1123499"
+  },
+  "236": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1121600"
+  },
+  "914": {
+   "org": "Voolstra lab",
+   "via": "PRJNA1172975"
+  },
+  "1421": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1172270"
+  },
+  "1330": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1171977"
+  },
+  "648": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1170330"
+  },
+  "258": {
+   "org": "Taibah University",
+   "via": "PRJNA1169516"
+  },
+  "52": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1168291"
+  },
+  "1350": {
+   "org": "Universidad Rey Juan Carlos",
+   "via": "PRJNA1167908"
+  },
+  "51": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1167261"
+  },
+  "1222": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1166832"
+  },
+  "1221": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1162699"
+  },
+  "684": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1160988"
+  },
+  "683": {
+   "org": "UAEU",
+   "via": "PRJNA1160853"
+  },
+  "919": {
+   "org": "NIAID LCIM",
+   "via": "PRJNA1159340"
+  },
+  "871": {
+   "org": "Persian Arabian Gulf Invertebrate Genomes",
+   "via": "PRJNA1159183"
+  },
+  "469": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1159017"
+  },
+  "1270": {
+   "org": "Oklahoma State University",
+   "via": "PRJNA1158845"
+  },
+  "250": {
+   "org": "Ain shams University",
+   "via": "PRJNA1158477"
+  },
+  "281": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1158458"
+  },
+  "50": {
+   "org": "Stanford University",
+   "via": "PRJNA1157892"
+  },
+  "533": {
+   "org": "Justus Liebig University Giessen",
+   "via": "PRJNA1157714"
+  },
+  "1404": {
+   "org": "University of Saskatchewan",
+   "via": "PRJNA1156184"
+  },
+  "872": {
+   "org": "Persian Arabian Gulf Invertebrate Genomes",
+   "via": "PRJNA1156034"
+  },
+  "870": {
+   "org": "Persian Arabian Gulf Invertebrate Genomes",
+   "via": "PRJNA1156033"
+  },
+  "1401": {
+   "org": "Washington State University",
+   "via": "PRJNA1154266"
+  },
+  "1167": {
+   "org": "Bird 10,000 Genomes (B10K) consortium",
+   "via": "PRJNA1153307"
+  },
+  "1479": {
+   "org": "CNR - National Research Council of Italy",
+   "via": "PRJNA1152310"
+  },
+  "781": {
+   "org": "Cefas",
+   "via": "PRJNA1143395"
+  },
+  "1123": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1141699"
+  },
+  "1122": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1141624"
+  },
+  "748": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1200243"
+  },
+  "875": {
+   "org": "Neew York University Abu Dhabi",
+   "via": "PRJNA1200230"
+  },
+  "606": {
+   "org": "King Saud University",
+   "via": "PRJNA1200027"
+  },
+  "829": {
+   "org": "UAEU",
+   "via": "PRJNA1199998"
+  },
+  "830": {
+   "org": "UAEU",
+   "via": "PRJNA1199959"
+  },
+  "1024": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1199673"
+  },
+  "747": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1199424"
+  },
+  "746": {
+   "org": "UAEU",
+   "via": "PRJNA1198405"
+  },
+  "336": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1196701"
+  },
+  "337": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1196688"
+  },
+  "211": {
+   "org": "UC Davis",
+   "via": "PRJNA1196610"
+  },
+  "984": {
+   "org": "Qatar University",
+   "via": "PRJNA1195396"
+  },
+  "782": {
+   "org": "National Center for Emerging and Zoonotic Infectious Diseases- Mycotic Diseases Branch",
+   "via": "PRJNA1194187"
+  },
+  "407": {
+   "org": "king Abdulaziz University",
+   "via": "PRJNA1193787"
+  },
+  "475": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1193628"
+  },
+  "640": {
+   "org": "Faculty of Science, Charles University",
+   "via": "PRJNA1193563"
+  },
+  "1369": {
+   "org": "Cornell University",
+   "via": "PRJNA1192329"
+  },
+  "854": {
+   "org": "Coral Global Search",
+   "via": "PRJNA1190223"
+  },
+  "855": {
+   "org": "Coral Global Search",
+   "via": "PRJNA1188806"
+  },
+  "1403": {
+   "org": "Senckenberg Research Institute and Natural History Museum Frankfurt am Main",
+   "via": "PRJNA1188088"
+  },
+  "57": {
+   "org": "king abdulaziz university",
+   "via": "PRJNA1187828"
+  },
+  "335": {
+   "org": "king Abdulaziz University",
+   "via": "PRJNA1187299"
+  },
+  "334": {
+   "org": "Verily Life Sciences",
+   "via": "PRJNA1185803"
+  },
+  "836": {
+   "org": "UAE University",
+   "via": "PRJNA1185440"
+  },
+  "55": {
+   "org": "ANSES",
+   "via": "PRJNA1185132"
+  },
+  "53": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA1181874"
+  },
+  "575": {
+   "org": "KAUST",
+   "via": "PRJNA1181784"
+  },
+  "470": {
+   "org": "KAUST",
+   "via": "PRJNA1179974"
+  },
+  "749": {
+   "org": "ExxonMobil Technology and Engineering Company",
+   "via": "PRJNA1177486"
+  },
+  "1386": {
+   "org": "University of Nizwa",
+   "via": "PRJNA1177197"
+  },
+  "750": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1220707"
+  },
+  "472": {
+   "org": "University of Queensland",
+   "via": "PRJNA1220081"
+  },
+  "473": {
+   "org": "Ministry of agriculture KSA",
+   "via": "PRJNA1219399"
+  },
+  "831": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1219370"
+  },
+  "1453": {
+   "org": "Universitat Autonoma de Barcelona",
+   "via": "PRJNA1219322"
+  },
+  "1170": {
+   "org": "Universidad Complutense de Madrid",
+   "via": "PRJNA1219060"
+  },
+  "60": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1218774"
+  },
+  "471": {
+   "org": "KAUST",
+   "via": "PRJNA1216728"
+  },
+  "797": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1216608"
+  },
+  "796": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1216387"
+  },
+  "762": {
+   "org": "BIOPOLIS/CIBIO",
+   "via": "PRJNA1216069"
+  },
+  "1265": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1215797"
+  },
+  "1154": {
+   "org": "Northumbria University",
+   "via": "PRJNA1214768"
+  },
+  "59": {
+   "org": "King Faisal Specialist Hospital and Research Centre",
+   "via": "PRJNA1214376"
+  },
+  "998": {
+   "org": "Qatar University",
+   "via": "PRJNA1212817"
+  },
+  "653": {
+   "org": "Seoul National University",
+   "via": "PRJNA1212810"
+  },
+  "574": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1211660"
+  },
+  "338": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1210179"
+  },
+  "1417": {
+   "org": "Ludwig Maximilian University",
+   "via": "PRJNA1209683"
+  },
+  "910": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1209551"
+  },
+  "1025": {
+   "org": "Princeton University",
+   "via": "PRJNA1209100"
+  },
+  "1326": {
+   "org": "Arizona State University",
+   "via": "PRJNA1207711"
+  },
+  "526": {
+   "org": "KAUST",
+   "via": "PRJNA1207559"
+  },
+  "1436": {
+   "org": "Ludwig-Maximilians-Universitaet Muenchen",
+   "via": "PRJNA1205674"
+  },
+  "174": {
+   "org": "University of Jeddah",
+   "via": "PRJNA1204080"
+  },
+  "676": {
+   "org": "King Saud University",
+   "via": "PRJNA1203292"
+  },
+  "58": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1202209"
+  },
+  "985": {
+   "org": "Hamad Medical Corporation",
+   "via": "PRJNA1201906"
+  },
+  "1435": {
+   "org": "ETH Zurich",
+   "via": "PRJNA1200624"
+  },
+  "670": {
+   "org": "Faculty of Science, Charles University",
+   "via": "PRJNA1200583"
+  },
+  "65": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1243197"
+  },
+  "176": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1242829"
+  },
+  "928": {
+   "org": "University of Calgary",
+   "via": "PRJNA1242806"
+  },
+  "175": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA1242728"
+  },
+  "304": {
+   "org": "LMU Munich",
+   "via": "PRJNA1242075"
+  },
+  "658": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1240850"
+  },
+  "173": {
+   "org": "King Fahad Medical City",
+   "via": "PRJNA1239910"
+  },
+  "530": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1238256"
+  },
+  "783": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1234659"
+  },
+  "341": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1234051"
+  },
+  "752": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1233823"
+  },
+  "64": {
+   "org": "NSW Department of Primary Industries",
+   "via": "PRJNA1232944"
+  },
+  "536": {
+   "org": "Al Baha University",
+   "via": "PRJNA1232207"
+  },
+  "1371": {
+   "org": "Venatorx Pharmaceuticals",
+   "via": "PRJNA1232128"
+  },
+  "986": {
+   "org": "Qatar University",
+   "via": "PRJNA1231772"
+  },
+  "340": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1231766"
+  },
+  "339": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1231745"
+  },
+  "832": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1231383"
+  },
+  "911": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1231376"
+  },
+  "63": {
+   "org": "Imam Abdulrahman bin Faisal University",
+   "via": "PRJNA1230587"
+  },
+  "62": {
+   "org": "Imam Abdulrahman bin Faisal University",
+   "via": "PRJNA1230583"
+  },
+  "1452": {
+   "org": "Palacky University",
+   "via": "PRJNA1230394"
+  },
+  "445": {
+   "org": "KAUST",
+   "via": "PRJNA1226974"
+  },
+  "1346": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1226907"
+  },
+  "535": {
+   "org": "King Abdulaziz Univirsty",
+   "via": "PRJNA1226627"
+  },
+  "1402": {
+   "org": "University of Nizwa",
+   "via": "PRJNA1225893"
+  },
+  "61": {
+   "org": "University of Jeddah",
+   "via": "PRJNA1224434"
+  },
+  "1414": {
+   "org": "Masaryk University",
+   "via": "PRJNA1221580"
+  },
+  "284": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1221355"
+  },
+  "751": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1221085"
+  },
+  "410": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1277179"
+  },
+  "663": {
+   "org": "University of Torino",
+   "via": "PRJNA1276259"
+  },
+  "838": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1274245"
+  },
+  "918": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1273452"
+  },
+  "1072": {
+   "org": "Eawag: Swiss Federal Institute of Aquatic Science and Technology",
+   "via": "PRJNA1271491"
+  },
+  "68": {
+   "org": "king abdullah university of science and technology",
+   "via": "PRJNA1271416"
+  },
+  "837": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1271284"
+  },
+  "1378": {
+   "org": "James Cook University",
+   "via": "PRJNA1266366"
+  },
+  "1400": {
+   "org": "American Museum of Natural History",
+   "via": "PRJNA1265785"
+  },
+  "552": {
+   "org": "University of Konstanz",
+   "via": "PRJNA1265651"
+  },
+  "912": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1265433"
+  },
+  "1332": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1265125"
+  },
+  "343": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1264681"
+  },
+  "833": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1262123"
+  },
+  "1026": {
+   "org": "Qatar University",
+   "via": "PRJNA1261605"
+  },
+  "67": {
+   "org": "College of Dentistry, Imam abdulrahman bin faisal university",
+   "via": "PRJNA1261572"
+  },
+  "315": {
+   "org": "Bigelow Laboratory for Ocean Sciences",
+   "via": "PRJNA1259050"
+  },
+  "927": {
+   "org": "University of Modern Sciences",
+   "via": "PRJNA1258391"
+  },
+  "554": {
+   "org": "Portuguese Blue Biobank",
+   "via": "PRJNA1256069"
+  },
+  "1480": {
+   "org": "Iridian Genomes",
+   "via": "PRJNA1255802"
+  },
+  "582": {
+   "org": "Aalborg University",
+   "via": "PRJNA1255528"
+  },
+  "1028": {
+   "org": "National Centre for Infectious Diseases",
+   "via": "PRJNA1255389"
+  },
+  "1059": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA1253375"
+  },
+  "251": {
+   "org": "Naturalis Biodiversity Center",
+   "via": "PRJNA1252920"
+  },
+  "1160": {
+   "org": "University of Bahrain",
+   "via": "PRJNA1251100"
+  },
+  "66": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA1249945"
+  },
+  "537": {
+   "org": "University of Bremen",
+   "via": "PRJNA1248719"
+  },
+  "950": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1245627"
+  },
+  "287": {
+   "org": "UKHSA",
+   "via": "PRJNA1245371"
+  },
+  "444": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA1243294"
+  },
+  "627": {
+   "org": "Kaust",
+   "via": "PRJNA1328261"
+  },
+  "414": {
+   "org": "King Abdullah International Medical Research Center",
+   "via": "PRJNA1327098"
+  },
+  "436": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1321291"
+  },
+  "840": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1314772"
+  },
+  "1382": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1312130"
+  },
+  "1161": {
+   "org": "Northumbria University",
+   "via": "PRJNA1311948"
+  },
+  "898": {
+   "org": "Shanghai Maritime University",
+   "via": "PRJNA1310759"
+  },
+  "1055": {
+   "org": "Pontifical Catholic University of Rio Grande do Sul",
+   "via": "PRJNA1308154"
+  },
+  "306": {
+   "org": "Yale University",
+   "via": "PRJNA1308108"
+  },
+  "1064": {
+   "org": "Qatar University",
+   "via": "PRJNA1306804"
+  },
+  "313": {
+   "org": "Boyce Thompson Institute",
+   "via": "PRJNA1306788"
+  },
+  "514": {
+   "org": "King Abdullah University of Science and Technology, BESE, RSRC.",
+   "via": "PRJNA1305227"
+  },
+  "1085": {
+   "org": "Hamad Medical Corporation",
+   "via": "PRJNA1305124"
+  },
+  "259": {
+   "org": "National Center for Wildlife",
+   "via": "PRJNA1301910"
+  },
+  "413": {
+   "org": "McMaster University",
+   "via": "PRJNA1298968"
+  },
+  "913": {
+   "org": "University of Wuerzburg",
+   "via": "PRJNA1298568"
+  },
+  "753": {
+   "org": "UAEU",
+   "via": "PRJNA1297487"
+  },
+  "513": {
+   "org": "KAUST",
+   "via": "PRJNA1296828"
+  },
+  "547": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1290853"
+  },
+  "412": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1288244"
+  },
+  "411": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1286785"
+  },
+  "180": {
+   "org": "Boyce Thompson Institute",
+   "via": "PRJNA1285879"
+  },
+  "999": {
+   "org": "Qatar University",
+   "via": "PRJNA1285217"
+  },
+  "839": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1281856"
+  },
+  "280": {
+   "org": "KAUST",
+   "via": "PRJNA1281361"
+  },
+  "6": {
+   "org": "KAUST",
+   "via": "PRJNA1281327"
+  },
+  "856": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1280677"
+  },
+  "305": {
+   "org": "IOCAS",
+   "via": "PRJNA1279984"
+  },
+  "1106": {
+   "org": "Royal Botanic Gardens Kew",
+   "via": "PRJNA1279621"
+  },
+  "179": {
+   "org": "KAUST",
+   "via": "PRJNA1278712"
+  },
+  "857": {
+   "org": "Alain university",
+   "via": "PRJNA1348873"
+  },
+  "1180": {
+   "org": "Dasman Diabete Institute",
+   "via": "PRJNA1347426"
+  },
+  "1143": {
+   "org": "Qatar University",
+   "via": "PRJNA1346711"
+  },
+  "1004": {
+   "org": "Qatar University",
+   "via": "PRJNA1346708"
+  },
+  "1141": {
+   "org": "Qatar University",
+   "via": "PRJNA1346707"
+  },
+  "1327": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1346685"
+  },
+  "1003": {
+   "org": "Qatar University",
+   "via": "PRJNA1345919"
+  },
+  "1089": {
+   "org": "Qatar University",
+   "via": "PRJNA1345914"
+  },
+  "1093": {
+   "org": "Qatar University",
+   "via": "PRJNA1345910"
+  },
+  "1094": {
+   "org": "Qatar University",
+   "via": "PRJNA1345908"
+  },
+  "1088": {
+   "org": "Qatar University",
+   "via": "PRJNA1345905"
+  },
+  "841": {
+   "org": "UAE University",
+   "via": "PRJNA1345893"
+  },
+  "1448": {
+   "org": "Ludwig Maximilian University",
+   "via": "PRJNA1345055"
+  },
+  "1090": {
+   "org": "Qatar University",
+   "via": "PRJNA1344878"
+  },
+  "1142": {
+   "org": "Qatar University",
+   "via": "PRJNA1344876"
+  },
+  "1113": {
+   "org": "Qatar University",
+   "via": "PRJNA1344871"
+  },
+  "1087": {
+   "org": "Qatar University",
+   "via": "PRJNA1344869"
+  },
+  "1112": {
+   "org": "Qatar University",
+   "via": "PRJNA1344867"
+  },
+  "1293": {
+   "org": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK)",
+   "via": "PRJNA1338490"
+  },
+  "1437": {
+   "org": "OIKOS Genomics",
+   "via": "PRJNA1338100"
+  },
+  "1397": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1337676"
+  },
+  "474": {
+   "org": "University of Tabuk",
+   "via": "PRJNA1335608"
+  },
+  "1058": {
+   "org": "Vallabhbhai Patel Chest Institute",
+   "via": "PRJNA1334599"
+  },
+  "449": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1333376"
+  },
+  "252": {
+   "org": "Palacky University",
+   "via": "PRJNA1331533"
+  },
+  "785": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1331457"
+  },
+  "1356": {
+   "org": "University of Colorado Boulder",
+   "via": "PRJNA1329303"
+  },
+  "1127": {
+   "org": "Sidra",
+   "via": "PRJNA1329010"
+  },
+  "524": {
+   "org": "OIKOS Genomics",
+   "via": "PRJNA1328975"
+  },
+  "685": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1328762"
+  },
+  "899": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1371353"
+  },
+  "345": {
+   "org": "King Faisal Specialist Hospital and Research Centre",
+   "via": "PRJNA1369766"
+  },
+  "972": {
+   "org": "Chicago Botanic Garden",
+   "via": "PRJNA1369518"
+  },
+  "673": {
+   "org": "King Fahad Medical City",
+   "via": "PRJNA1368657"
+  },
+  "1357": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1368620"
+  },
+  "858": {
+   "org": "Coral Global Search",
+   "via": "PRJNA1366390"
+  },
+  "1409": {
+   "org": "Pirbright Institute",
+   "via": "PRJNA1366067"
+  },
+  "988": {
+   "org": "Qatar Environment and Energy Research Institute",
+   "via": "PRJNA1365088"
+  },
+  "181": {
+   "org": "KAIMRC",
+   "via": "PRJNA1364350"
+  },
+  "756": {
+   "org": "GeneKor Medical S.A",
+   "via": "PRJNA1362977"
+  },
+  "900": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1360045"
+  },
+  "754": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1359592"
+  },
+  "1140": {
+   "org": "Qatar University",
+   "via": "PRJNA1358889"
+  },
+  "1005": {
+   "org": "Qatar University",
+   "via": "PRJNA1358841"
+  },
+  "1128": {
+   "org": "Qatar University",
+   "via": "PRJNA1358838"
+  },
+  "69": {
+   "org": "University of Tabuk",
+   "via": "PRJNA1357043"
+  },
+  "314": {
+   "org": "King Saud Bin Abdulaziz University for Health Sciences",
+   "via": "PRJNA1356643"
+  },
+  "615": {
+   "org": "KAUST",
+   "via": "PRJNA1356516"
+  },
+  "786": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1356387"
+  },
+  "344": {
+   "org": "Estidamah",
+   "via": "PRJNA1355486"
+  },
+  "842": {
+   "org": "Solu Healthcare Oy",
+   "via": "PRJNA1354649"
+  },
+  "1091": {
+   "org": "Qatar University",
+   "via": "PRJNA1354622"
+  },
+  "1129": {
+   "org": "Qatar University",
+   "via": "PRJNA1354609"
+  },
+  "1092": {
+   "org": "Qatar University",
+   "via": "PRJNA1354608"
+  },
+  "859": {
+   "org": "Coral Global Search",
+   "via": "PRJNA1354406"
+  },
+  "755": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1353638"
+  },
+  "476": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1353607"
+  },
+  "70": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1348955"
+  },
+  "955": {
+   "org": "Alain university",
+   "via": "PRJNA1348886"
+  },
+  "71": {
+   "org": "KAUST",
+   "via": "PRJNA1348881"
+  },
+  "1086": {
+   "org": "Qatar University",
+   "via": "PRJNA1437059"
+  },
+  "8": {
+   "org": "National Livestock and Fisheries Development program",
+   "via": "PRJNA1432524"
+  },
+  "800": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1431173"
+  },
+  "182": {
+   "org": "University of Helsinki",
+   "via": "PRJNA1430219"
+  },
+  "767": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1430172"
+  },
+  "650": {
+   "org": "KFSHRC",
+   "via": "PRJNA1424439"
+  },
+  "765": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1420462"
+  },
+  "1002": {
+   "org": "Weill Cornell Medicine in Qatar",
+   "via": "PRJNA1420242"
+  },
+  "415": {
+   "org": "KAUST",
+   "via": "PRJNA1418293"
+  },
+  "787": {
+   "org": "Mohammed Bin Rashid University of Medicine and Health Sciences",
+   "via": "PRJNA1417587"
+  },
+  "764": {
+   "org": "University of Arizona",
+   "via": "PRJNA1416920"
+  },
+  "241": {
+   "org": "Institut de Biologia Evolutiva",
+   "via": "PRJNA1416256"
+  },
+  "951": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1415250"
+  },
+  "1225": {
+   "org": "St. Jude Children's Research Hospital",
+   "via": "PRJNA1413425"
+  },
+  "1224": {
+   "org": "St. Jude Children's Research Hospital",
+   "via": "PRJNA1406732"
+  },
+  "689": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1406256"
+  },
+  "687": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1404447"
+  },
+  "760": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1404180"
+  },
+  "346": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA1402053"
+  },
+  "72": {
+   "org": "Umm Al-Qura University",
+   "via": "PRJNA1398916"
+  },
+  "1468": {
+   "org": "National Institute of Allergy and Infectious Diseases, National Institutes of Health",
+   "via": "PRJNA1395251"
+  },
+  "1422": {
+   "org": "University of San Francisco",
+   "via": "PRJNA1394707"
+  },
+  "1029": {
+   "org": "Inner Mongolia Agricultural University",
+   "via": "PRJNA1392773"
+  },
+  "1245": {
+   "org": "Kuwait University",
+   "via": "PRJNA1392042"
+  },
+  "1223": {
+   "org": "Abdullah Al Salem University",
+   "via": "PRJNA1391822"
+  },
+  "686": {
+   "org": "University of Al Dhaid",
+   "via": "PRJNA1377671"
+  },
+  "1163": {
+   "org": "Nuwat for Environmental Research and Education",
+   "via": "PRJNA1377275"
+  },
+  "766": {
+   "org": "Mohammed Bin Rashid University of Medicine and Health Sciences",
+   "via": "PRJNA1376508"
+  },
+  "798": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1373182"
+  },
+  "844": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1371355"
+  },
+  "865": {
+   "org": "UAE University",
+   "via": "PRJNA1478160"
+  },
+  "417": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA1478113"
+  },
+  "1358": {
+   "org": "OGRC/Sultan Qaboos University",
+   "via": "PRJNA1477606"
+  },
+  "1096": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1476338"
+  },
+  "1095": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1476337"
+  },
+  "641": {
+   "org": "National Institute for Public Health and the Environment (RIVM)",
+   "via": "PRJNA1476117"
+  },
+  "589": {
+   "org": "Umm Al-Qura University",
+   "via": "PRJNA1475857"
+  },
+  "1266": {
+   "org": "Ministry of Health",
+   "via": "PRJNA1475391"
+  },
+  "1469": {
+   "org": "University of Salzburg",
+   "via": "PRJNA1473665"
+  },
+  "757": {
+   "org": "Sabitri sciences",
+   "via": "PRJNA1472931"
+  },
+  "416": {
+   "org": "Taibah University",
+   "via": "PRJNA1471676"
+  },
+  "758": {
+   "org": "The Pirbright Institute",
+   "via": "PRJNA1468961"
+  },
+  "1439": {
+   "org": "Harvey Mudd College",
+   "via": "PRJNA1467188"
+  },
+  "789": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1465073"
+  },
+  "1228": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1462490"
+  },
+  "1144": {
+   "org": "Qatar University",
+   "via": "PRJNA1461865"
+  },
+  "184": {
+   "org": "Jamoum University College, Umm Al-Qura University, Makkah 2203, Saudi Arabia",
+   "via": "PRJNA1460981"
+  },
+  "1006": {
+   "org": "Hamad Bin Khalifa University",
+   "via": "PRJNA1457984"
+  },
+  "2971": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1457078"
+  },
+  "1227": {
+   "org": "Dasman Diabete Institute",
+   "via": "PRJNA1453568"
+  },
+  "2978": {
+   "org": "Fordham University",
+   "via": "PRJNA1453494"
+  },
+  "1226": {
+   "org": "Dasman Diabete Institute",
+   "via": "PRJNA1453429"
+  },
+  "516": {
+   "org": "Universite Libre de Bruxelles",
+   "via": "PRJNA1450055"
+  },
+  "183": {
+   "org": "King Saud University",
+   "via": "PRJNA1444579"
+  },
+  "260": {
+   "org": "King Saud University",
+   "via": "PRJNA1444559"
+  },
+  "1328": {
+   "org": "Natural History Museum, University of Oslo",
+   "via": "PRJNA1444514"
+  },
+  "253": {
+   "org": "King Saud University",
+   "via": "PRJNA1444496"
+  },
+  "613": {
+   "org": "King Saud University",
+   "via": "PRJNA1444476"
+  },
+  "1056": {
+   "org": "Hamad Medical Corporation",
+   "via": "PRJNA1440991"
+  },
+  "439": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1439601"
+  },
+  "788": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1542770"
+  },
+  "317": {
+   "org": "KFSHRC-Riyadh",
+   "via": "PRJNA1542442"
+  },
+  "447": {
+   "org": "Global Coral Microbiome Project",
+   "via": "PRJNA1537229"
+  },
+  "1376": {
+   "org": "Seoul National University",
+   "via": "PRJNA1536685"
+  },
+  "846": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1535165"
+  },
+  "1481": {
+   "org": "University of Hohenheim",
+   "via": "PRJNA1532033"
+  },
+  "1164": {
+   "org": "University of Bahrain",
+   "via": "PRJNA1531787"
+  },
+  "790": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1526461"
+  },
+  "254": {
+   "org": "King Saud University",
+   "via": "PRJNA1524342"
+  },
+  "316": {
+   "org": "QASSIM University",
+   "via": "PRJNA1524290"
+  },
+  "11": {
+   "org": "National Institute Agricultural Science",
+   "via": "PRJNA1523053"
+  },
+  "517": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1521687"
+  },
+  "505": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA1520965"
+  },
+  "10": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA1518281"
+  },
+  "616": {
+   "org": "KAUST",
+   "via": "PRJNA1502585"
+  },
+  "1242": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA1498290"
+  },
+  "1374": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1490005"
+  },
+  "1099": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1485012"
+  },
+  "1116": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1484192"
+  },
+  "1388": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA1483688"
+  },
+  "2974": {
+   "org": "UAE University",
+   "via": "PRJNA1482940"
+  },
+  "1115": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1482642"
+  },
+  "1098": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1482641"
+  },
+  "1114": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1482640"
+  },
+  "1009": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1482639"
+  },
+  "1008": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1482638"
+  },
+  "1097": {
+   "org": "Vertebrate Genomes Project",
+   "via": "PRJNA1482221"
+  },
+  "1230": {
+   "org": "University of Nottingham",
+   "via": "PRJNA1480193"
+  },
+  "1007": {
+   "org": "Qatar University",
+   "via": "PRJNA1478775"
+  },
+  "690": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA1478637"
+  },
+  "761": {
+   "org": "University of Sharjah",
+   "via": "PRJNA1561027"
+  },
+  "850": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA1558551"
+  },
+  "1239": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA1550034"
+  },
+  "614": {
+   "org": "King Saud University",
+   "via": "PRJNA1545023"
+  },
+  "1246": {
+   "org": "Faculty of Medicine at Kuwait University",
+   "via": "PRJNA1543293"
+  },
+  "1433": {
+   "org": "Texas A&M University",
+   "via": "PRJNA401643"
+  },
+  "255": {
+   "org": "King Saud University",
+   "via": "PRJNA400674"
+  },
+  "1347": {
+   "org": "niversity of Perpignan Via Domitia",
+   "via": "PRJNA399069"
+  },
+  "1172": {
+   "org": "University of Calgary",
+   "via": "PRJNA398291"
+  },
+  "197": {
+   "org": "University of Queensland",
+   "via": "PRJNA398288"
+  },
+  "802": {
+   "org": "Oregon State University",
+   "via": "PRJNA397297"
+  },
+  "642": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA395653"
+  },
+  "418": {
+   "org": "KAUST",
+   "via": "PRJNA395437"
+  },
+  "187": {
+   "org": "KAUST",
+   "via": "PRJNA394597"
+  },
+  "202": {
+   "org": "King Abdullah University Science and Technology",
+   "via": "PRJNA390234"
+  },
+  "333": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA386850"
+  },
+  "1349": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA386314"
+  },
+  "1348": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA386313"
+  },
+  "1352": {
+   "org": "FABI",
+   "via": "PRJNA385659"
+  },
+  "608": {
+   "org": "Kansas State University",
+   "via": "PRJNA381058"
+  },
+  "1351": {
+   "org": "University of Nizwa",
+   "via": "PRJNA379064"
+  },
+  "186": {
+   "org": "KAUST",
+   "via": "PRJNA352340"
+  },
+  "570": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA350541"
+  },
+  "1124": {
+   "org": "CBS-KNAW Fungal Biodiversity Centre",
+   "via": "PRJNA340065"
+  },
+  "420": {
+   "org": "KAUST",
+   "via": "PRJNA339628"
+  },
+  "853": {
+   "org": "Massachusetts Institute of Technology",
+   "via": "PRJNA327400"
+  },
+  "518": {
+   "org": "CSIRO",
+   "via": "PRJNA323666"
+  },
+  "1434": {
+   "org": "Ecole Polytechnique Federale de Lausanne",
+   "via": "PRJNA317287"
+  },
+  "495": {
+   "org": "KAUST",
+   "via": "PRJNA306572"
+  },
+  "456": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA289734"
+  },
+  "177": {
+   "org": "KAUST",
+   "via": "PRJNA479721"
+  },
+  "549": {
+   "org": "Yale University",
+   "via": "PRJNA477520"
+  },
+  "1477": {
+   "org": "University of Minnesota",
+   "via": "PRJNA473780"
+  },
+  "1297": {
+   "org": "Cornell University",
+   "via": "PRJNA473768"
+  },
+  "1470": {
+   "org": "International Fund for Houbara Conservation",
+   "via": "PRJNA473697"
+  },
+  "586": {
+   "org": "UC Santa Cruz",
+   "via": "PRJNA473382"
+  },
+  "931": {
+   "org": "University of Modern Sciences",
+   "via": "PRJNA471784"
+  },
+  "1389": {
+   "org": "Roots Tubers and Bananas CRP",
+   "via": "PRJNA450532"
+  },
+  "1383": {
+   "org": "University of Perpignan Via Domitia",
+   "via": "PRJNA449458"
+  },
+  "190": {
+   "org": "KAUST",
+   "via": "PRJNA437202"
+  },
+  "191": {
+   "org": "KAUST",
+   "via": "PRJNA436216"
+  },
+  "562": {
+   "org": "IITP RAS",
+   "via": "PRJNA433804"
+  },
+  "803": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA433279"
+  },
+  "1274": {
+   "org": "University of Dayton",
+   "via": "PRJNA433210"
+  },
+  "189": {
+   "org": "KAUST",
+   "via": "PRJNA431874"
+  },
+  "1333": {
+   "org": "Universidad de Alcala",
+   "via": "PRJNA431626"
+  },
+  "768": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA430328"
+  },
+  "296": {
+   "org": "Center for Disease Control and Prevention",
+   "via": "PRJNA428490"
+  },
+  "926": {
+   "org": "New York University AbuDhabi, UAE",
+   "via": "PRJNA428298"
+  },
+  "939": {
+   "org": "College of Food and Agriculture,UAE University,AlAin,UAE",
+   "via": "PRJNA428166"
+  },
+  "1251": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA427666"
+  },
+  "14": {
+   "org": "New York University",
+   "via": "PRJNA422249"
+  },
+  "1110": {
+   "org": "University of Queensland",
+   "via": "PRJNA421388"
+  },
+  "520": {
+   "org": "University of Pisa",
+   "via": "PRJNA420865"
+  },
+  "188": {
+   "org": "Cairo University",
+   "via": "PRJNA419283"
+  },
+  "519": {
+   "org": "KAUST",
+   "via": "PRJNA418099"
+  },
+  "289": {
+   "org": "Real Jardin Botanico, CSIC",
+   "via": "PRJNA415769"
+  },
+  "423": {
+   "org": "KAUST",
+   "via": "PRJNA415044"
+  },
+  "421": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA406873"
+  },
+  "805": {
+   "org": "Oregon State University",
+   "via": "PRJNA403854"
+  },
+  "523": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA494341"
+  },
+  "477": {
+   "org": "KAUST",
+   "via": "PRJNA492998"
+  },
+  "1125": {
+   "org": "University of Oklahoma",
+   "via": "PRJNA492927"
+  },
+  "199": {
+   "org": "University of Florida",
+   "via": "PRJNA492276"
+  },
+  "201": {
+   "org": "Seoul National University of Science and Technology",
+   "via": "PRJNA491597"
+  },
+  "198": {
+   "org": "KAUST",
+   "via": "PRJNA491299"
+  },
+  "426": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA489360"
+  },
+  "1010": {
+   "org": "University of Toronto at Scarborough",
+   "via": "PRJNA489272"
+  },
+  "550": {
+   "org": "AIMS",
+   "via": "PRJNA489143"
+  },
+  "934": {
+   "org": "Chung ang university",
+   "via": "PRJNA488533"
+  },
+  "425": {
+   "org": "King Saud University",
+   "via": "PRJNA488297"
+  },
+  "212": {
+   "org": "Economic Entomology Research Unit (EERU), College of Food and Agriculture, King Saud University",
+   "via": "PRJNA487912"
+  },
+  "590": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA487209"
+  },
+  "318": {
+   "org": "Columbia University",
+   "via": "PRJNA487099"
+  },
+  "196": {
+   "org": "CNRS",
+   "via": "PRJNA486341"
+  },
+  "195": {
+   "org": "CNRS",
+   "via": "PRJNA486340"
+  },
+  "194": {
+   "org": "KAUST",
+   "via": "PRJNA485689"
+  },
+  "1471": {
+   "org": "University of Illinois at Chicago",
+   "via": "PRJNA485502"
+  },
+  "643": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA485025"
+  },
+  "290": {
+   "org": "King Saud University",
+   "via": "PRJNA484692"
+  },
+  "424": {
+   "org": "UCLA",
+   "via": "PRJNA484421"
+  },
+  "268": {
+   "org": "Md. M. A. Khan, Saleh M. S. Al-Garni",
+   "via": "PRJNA483993"
+  },
+  "866": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA482276"
+  },
+  "193": {
+   "org": "KAUST",
+   "via": "PRJNA482223"
+  },
+  "192": {
+   "org": "KAUST",
+   "via": "PRJNA482222"
+  },
+  "358": {
+   "org": "KAUST",
+   "via": "PRJNA482213"
+  },
+  "692": {
+   "org": "University of Modern Sciences",
+   "via": "PRJNA481411"
+  },
+  "571": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA480846"
+  },
+  "804": {
+   "org": "King Abudullah University of Science and Technology",
+   "via": "PRJNA480129"
+  },
+  "1334": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA479727"
+  },
+  "1390": {
+   "org": "Arizona State University",
+   "via": "PRJNA531274"
+  },
+  "214": {
+   "org": "University of California, Los Angeles",
+   "via": "PRJNA526781"
+  },
+  "609": {
+   "org": "University of Southampton",
+   "via": "PRJNA526115"
+  },
+  "1100": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA524476"
+  },
+  "203": {
+   "org": "KAUST",
+   "via": "PRJNA524291"
+  },
+  "710": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA524026"
+  },
+  "213": {
+   "org": "King Faisal Specialist Hospital and Research Centre",
+   "via": "PRJNA522946"
+  },
+  "880": {
+   "org": "The University of Hong Kong",
+   "via": "PRJNA522017"
+  },
+  "1169": {
+   "org": "University of Bahrain",
+   "via": "PRJNA518024"
+  },
+  "1461": {
+   "org": "University of California, Berkeley",
+   "via": "PRJNA517873"
+  },
+  "713": {
+   "org": "New York University AbuDhabi, UAE",
+   "via": "PRJNA517804"
+  },
+  "429": {
+   "org": "king Abdullah university of science and technology (KAUST)",
+   "via": "PRJNA517785"
+  },
+  "261": {
+   "org": "Kansas State University",
+   "via": "PRJNA517692"
+  },
+  "1276": {
+   "org": "Universita Cattolica del Sacro Cuore",
+   "via": "PRJNA516192"
+  },
+  "1277": {
+   "org": "Universita Cattolica del Sacro Cuore",
+   "via": "PRJNA516164"
+  },
+  "617": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA516038"
+  },
+  "292": {
+   "org": "University of Greifswald",
+   "via": "PRJNA508946"
+  },
+  "428": {
+   "org": "KAUST",
+   "via": "PRJNA508596"
+  },
+  "679": {
+   "org": "Curtin University",
+   "via": "PRJNA507921"
+  },
+  "521": {
+   "org": "KAUST",
+   "via": "PRJNA505592"
+  },
+  "851": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA505141"
+  },
+  "704": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA505138"
+  },
+  "567": {
+   "org": "University of Idaho",
+   "via": "PRJNA504894"
+  },
+  "1298": {
+   "org": "Kansas State University",
+   "via": "PRJNA503847"
+  },
+  "200": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA503321"
+  },
+  "573": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA497709"
+  },
+  "367": {
+   "org": "King Saud University",
+   "via": "PRJNA494939"
+  },
+  "291": {
+   "org": "University of Copenhagen",
+   "via": "PRJNA494815"
+  },
+  "902": {
+   "org": "Cornell University",
+   "via": "PRJNA494583"
+  },
+  "708": {
+   "org": "Dublin Dental University Hospital",
+   "via": "PRJNA494507"
+  },
+  "1364": {
+   "org": "Colorado School of Mines",
+   "via": "PRJNA560313"
+  },
+  "1331": {
+   "org": "Texas Biomedical Research Institute",
+   "via": "PRJNA560069"
+  },
+  "1478": {
+   "org": "University of Neuchatel",
+   "via": "PRJNA559981"
+  },
+  "320": {
+   "org": "Kobenhavn Universitet",
+   "via": "PRJNA559876"
+  },
+  "226": {
+   "org": "King Faisal Specialist Hospital and Research Centre",
+   "via": "PRJNA558523"
+  },
+  "13": {
+   "org": "KAUST",
+   "via": "PRJNA557002"
+  },
+  "1267": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA556301"
+  },
+  "1231": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA554702"
+  },
+  "1426": {
+   "org": "IGA Technology Services Srl",
+   "via": "PRJNA554647"
+  },
+  "319": {
+   "org": "Kyungpook National University",
+   "via": "PRJNA554546"
+  },
+  "981": {
+   "org": "Qatar University",
+   "via": "PRJNA554447"
+  },
+  "628": {
+   "org": "University of Florida",
+   "via": "PRJNA553590"
+  },
+  "293": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA551931"
+  },
+  "594": {
+   "org": "University of Konstanz",
+   "via": "PRJNA551401"
+  },
+  "1174": {
+   "org": "University of Toronto",
+   "via": "PRJNA551135"
+  },
+  "961": {
+   "org": "Hackensack-Meridian Health Center for Discovery and Innovation",
+   "via": "PRJNA549322"
+  },
+  "522": {
+   "org": "University of Konstanz",
+   "via": "PRJNA549164"
+  },
+  "433": {
+   "org": "4700 King Abdullah University of Science and Technology",
+   "via": "PRJNA548363"
+  },
+  "960": {
+   "org": "North Carolina State University",
+   "via": "PRJNA548116"
+  },
+  "1175": {
+   "org": "B10K Consortium",
+   "via": "PRJNA545868"
+  },
+  "1291": {
+   "org": "University of Tennessee Knoxville",
+   "via": "PRJNA545514"
+  },
+  "431": {
+   "org": "KAUST",
+   "via": "PRJNA545216"
+  },
+  "1310": {
+   "org": "Karolinska Institutet",
+   "via": "PRJNA544438"
+  },
+  "435": {
+   "org": "king Abdullah university of science and technology (KAUST)",
+   "via": "PRJNA543631"
+  },
+  "1377": {
+   "org": "OMICS and Biotechnology lab, University of Nizwa",
+   "via": "PRJNA542926"
+  },
+  "1205": {
+   "org": "Kuwait University",
+   "via": "PRJNA540061"
+  },
+  "987": {
+   "org": "University of California, Irvine",
+   "via": "PRJNA534338"
+  },
+  "204": {
+   "org": "USDA, Kansas State University",
+   "via": "PRJNA532596"
+  },
+  "691": {
+   "org": "University of Konstanz",
+   "via": "PRJNA532516"
+  },
+  "1384": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA531683"
+  },
+  "1462": {
+   "org": "INRA_EPGV (US1279)",
+   "via": "PRJNA591118"
+  },
+  "484": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA590506"
+  },
+  "347": {
+   "org": "UC Santa Cruz",
+   "via": "PRJNA590458"
+  },
+  "109": {
+   "org": "Ministry of Environment, Water and Agriculture",
+   "via": "PRJNA590277"
+  },
+  "480": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA589953"
+  },
+  "264": {
+   "org": "Harvey Mudd College",
+   "via": "PRJNA588468"
+  },
+  "806": {
+   "org": "NYUAD",
+   "via": "PRJNA588343"
+  },
+  "267": {
+   "org": "Jazan University",
+   "via": "PRJNA587526"
+  },
+  "1272": {
+   "org": "Faculty of Medicine, Kuwait University",
+   "via": "PRJNA587389"
+  },
+  "1188": {
+   "org": "faculty of medicine",
+   "via": "PRJNA587350"
+  },
+  "108": {
+   "org": "KAUST",
+   "via": "PRJNA579138"
+  },
+  "107": {
+   "org": "KAUST",
+   "via": "PRJNA578920"
+  },
+  "807": {
+   "org": "NYUAD",
+   "via": "PRJNA578578"
+  },
+  "1119": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA577539"
+  },
+  "482": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA577392"
+  },
+  "479": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA577376"
+  },
+  "478": {
+   "org": "Okinawa Institute of Science and Technology",
+   "via": "PRJNA576132"
+  },
+  "1131": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA576033"
+  },
+  "1309": {
+   "org": "Smithsonian National Museum of Natural History",
+   "via": "PRJNA575269"
+  },
+  "111": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA574590"
+  },
+  "560": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA565621"
+  },
+  "1030": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA564977"
+  },
+  "664": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA564924"
+  },
+  "936": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA564509"
+  },
+  "225": {
+   "org": "King Saud University",
+   "via": "PRJNA564412"
+  },
+  "104": {
+   "org": "Aligarh Muslim University",
+   "via": "PRJNA562812"
+  },
+  "103": {
+   "org": "University of Nebraska Medical Center",
+   "via": "PRJNA562233"
+  },
+  "559": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA562159"
+  },
+  "1189": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA561929"
+  },
+  "1187": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA561928"
+  },
+  "490": {
+   "org": "KAUST",
+   "via": "PRJNA613842"
+  },
+  "351": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA613780"
+  },
+  "1295": {
+   "org": "American University of Beirut",
+   "via": "PRJNA613441"
+  },
+  "852": {
+   "org": "University of North Carolina at Charlotte",
+   "via": "PRJNA613076"
+  },
+  "561": {
+   "org": "KAUST",
+   "via": "PRJNA612647"
+  },
+  "311": {
+   "org": "KAUST",
+   "via": "PRJNA611941"
+  },
+  "112": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA610593"
+  },
+  "1035": {
+   "org": "University of Antwerpen",
+   "via": "PRJNA609881"
+  },
+  "770": {
+   "org": "NYUAD",
+   "via": "PRJNA607385"
+  },
+  "265": {
+   "org": "University of Vermont",
+   "via": "PRJNA606801"
+  },
+  "1419": {
+   "org": "Utah State University",
+   "via": "PRJNA606596"
+  },
+  "350": {
+   "org": "Temple University",
+   "via": "PRJNA605810"
+  },
+  "349": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA605469"
+  },
+  "1312": {
+   "org": "SULTAN QABOOS UNIVERSITY",
+   "via": "PRJNA603760"
+  },
+  "1472": {
+   "org": "UTSW",
+   "via": "PRJNA603097"
+  },
+  "113": {
+   "org": "University of Konstanz",
+   "via": "PRJNA602678"
+  },
+  "956": {
+   "org": "UAE University",
+   "via": "PRJNA602576"
+  },
+  "712": {
+   "org": "Zayed University",
+   "via": "PRJNA602372"
+  },
+  "599": {
+   "org": "National Institute of Agricultural Science, RDA",
+   "via": "PRJNA601245"
+  },
+  "540": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA599933"
+  },
+  "1031": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA599387"
+  },
+  "1032": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA599369"
+  },
+  "1166": {
+   "org": "EPFL",
+   "via": "PRJNA598947"
+  },
+  "1427": {
+   "org": "International Crops Research Institute for the Semi-Arid Tropics (ICRISAT)",
+   "via": "PRJNA598805"
+  },
+  "1311": {
+   "org": "Museum and Institute of Zoology",
+   "via": "PRJNA598135"
+  },
+  "591": {
+   "org": "KAUST",
+   "via": "PRJNA593704"
+  },
+  "110": {
+   "org": "KAUST",
+   "via": "PRJNA592571"
+  },
+  "348": {
+   "org": "KAUST",
+   "via": "PRJNA592266"
+  },
+  "644": {
+   "org": "New York University AbuDhabi, UAE",
+   "via": "PRJNA591919"
+  },
+  "622": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA591296"
+  },
+  "538": {
+   "org": "University of Konstanz",
+   "via": "PRJNA638625"
+  },
+  "282": {
+   "org": "king abdullah university of science and technology",
+   "via": "PRJNA638039"
+  },
+  "227": {
+   "org": "Royal Prince Alfred Hospital",
+   "via": "PRJNA636894"
+  },
+  "354": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA636773"
+  },
+  "116": {
+   "org": "KAUST",
+   "via": "PRJNA636200"
+  },
+  "808": {
+   "org": "Khalifa University",
+   "via": "PRJNA634990"
+  },
+  "1034": {
+   "org": "University of Toronto at Scarborough",
+   "via": "PRJNA634701"
+  },
+  "1232": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA633289"
+  },
+  "883": {
+   "org": "Friedrich-Loeffler-Institut",
+   "via": "PRJNA632993"
+  },
+  "1191": {
+   "org": "Kuwait university",
+   "via": "PRJNA632581"
+  },
+  "115": {
+   "org": "KAUST",
+   "via": "PRJNA632549"
+  },
+  "618": {
+   "org": "KAUST",
+   "via": "PRJNA631865"
+  },
+  "352": {
+   "org": "KAUST",
+   "via": "PRJNA631224"
+  },
+  "1168": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA631048"
+  },
+  "1158": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA631037"
+  },
+  "1165": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA630911"
+  },
+  "1192": {
+   "org": "Kuwait university",
+   "via": "PRJNA630112"
+  },
+  "381": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA629068"
+  },
+  "1445": {
+   "org": "Institution of Microbiology",
+   "via": "PRJNA628809"
+  },
+  "991": {
+   "org": "Qatar University",
+   "via": "PRJNA628513"
+  },
+  "1259": {
+   "org": "University of Nottingham",
+   "via": "PRJNA627590"
+  },
+  "1288": {
+   "org": "Qpex Biopharma",
+   "via": "PRJNA627433"
+  },
+  "706": {
+   "org": "Henan Academy of Agricultural Sciences",
+   "via": "PRJNA626474"
+  },
+  "957": {
+   "org": "UAE University",
+   "via": "PRJNA625126"
+  },
+  "1190": {
+   "org": "Kuwait University",
+   "via": "PRJNA624912"
+  },
+  "1420": {
+   "org": "University of Stirling",
+   "via": "PRJNA622454"
+  },
+  "705": {
+   "org": "Nottingham Trent University",
+   "via": "PRJNA621094"
+  },
+  "481": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA616121"
+  },
+  "353": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA616073"
+  },
+  "990": {
+   "org": "Weill Cornell Medicine-Qatar",
+   "via": "PRJNA613915"
+  },
+  "1040": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA667192"
+  },
+  "1315": {
+   "org": "Central Public Health Laboratories",
+   "via": "PRJNA665121"
+  },
+  "966": {
+   "org": "Swansea University",
+   "via": "PRJNA663037"
+  },
+  "772": {
+   "org": "Sapienza Univeristy of Rome",
+   "via": "PRJNA662924"
+  },
+  "1410": {
+   "org": "University of Nizwa",
+   "via": "PRJNA661707"
+  },
+  "1279": {
+   "org": "Dasman Diabetes Institute",
+   "via": "PRJNA661583"
+  },
+  "1482": {
+   "org": "Universite de Montpellier",
+   "via": "PRJNA661201"
+  },
+  "1395": {
+   "org": "University of Tartu",
+   "via": "PRJNA659159"
+  },
+  "709": {
+   "org": "UAEU",
+   "via": "PRJNA658726"
+  },
+  "308": {
+   "org": "King Abdullah University of Science & Technology",
+   "via": "PRJNA657951"
+  },
+  "492": {
+   "org": "University of Konstanz",
+   "via": "PRJNA657469"
+  },
+  "1039": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA656934"
+  },
+  "1037": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA656914"
+  },
+  "1240": {
+   "org": "United States Air Force School of Aerospace Medicine",
+   "via": "PRJNA655789"
+  },
+  "1335": {
+   "org": "University of Colorado - Boulder",
+   "via": "PRJNA655565"
+  },
+  "965": {
+   "org": "Royal Botanic Gardens, Kew",
+   "via": "PRJNA649856"
+  },
+  "357": {
+   "org": "Newcastle University,UK",
+   "via": "PRJNA649099"
+  },
+  "977": {
+   "org": "Museum fuer Naturkunde",
+   "via": "PRJNA647791"
+  },
+  "630": {
+   "org": "Hawai'i Institute of Marine Biology",
+   "via": "PRJNA647728"
+  },
+  "356": {
+   "org": "King Faisal University",
+   "via": "PRJNA647692"
+  },
+  "118": {
+   "org": "Smithonian intitution",
+   "via": "PRJNA643162"
+  },
+  "1361": {
+   "org": "Lab of Molecular Systematics and Ecology",
+   "via": "PRJNA642909"
+  },
+  "1148": {
+   "org": "University of Oklahoma",
+   "via": "PRJNA641794"
+  },
+  "355": {
+   "org": "University of Melbourne",
+   "via": "PRJNA641723"
+  },
+  "539": {
+   "org": "University of Central Florida",
+   "via": "PRJNA640135"
+  },
+  "771": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA639925"
+  },
+  "980": {
+   "org": "Qatar University",
+   "via": "PRJNA639864"
+  },
+  "297": {
+   "org": "USDA ARS and Washington State University",
+   "via": "PRJNA639210"
+  },
+  "266": {
+   "org": "Dublin Dental University Hospital",
+   "via": "PRJNA638834"
+  },
+  "117": {
+   "org": "University of Konstanz",
+   "via": "PRJNA638633"
+  },
+  "1283": {
+   "org": "Changwon National University",
+   "via": "PRJNA693055"
+  },
+  "873": {
+   "org": "Cefas",
+   "via": "PRJNA691754"
+  },
+  "368": {
+   "org": "Temple University",
+   "via": "PRJNA691555"
+  },
+  "1438": {
+   "org": "Royal Botanic Garden Edinburgh",
+   "via": "PRJNA690948"
+  },
+  "1317": {
+   "org": "Aix-Marseille Universite",
+   "via": "PRJNA689941"
+  },
+  "148": {
+   "org": "Tennessee Tech University",
+   "via": "PRJNA689880"
+  },
+  "995": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA689664"
+  },
+  "994": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA688708"
+  },
+  "848": {
+   "org": "G42 Healthcare",
+   "via": "PRJNA687136"
+  },
+  "992": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA685111"
+  },
+  "952": {
+   "org": "University of Oklahoma",
+   "via": "PRJNA684433"
+  },
+  "1316": {
+   "org": "Claremont Graduate University",
+   "via": "PRJNA681690"
+  },
+  "878": {
+   "org": "The University of Hong Kong",
+   "via": "PRJNA681684"
+  },
+  "867": {
+   "org": "University of Wollongong",
+   "via": "PRJNA681420"
+  },
+  "122": {
+   "org": "University of Konstanz",
+   "via": "PRJNA681108"
+  },
+  "978": {
+   "org": "None",
+   "via": "PRJNA680375"
+  },
+  "811": {
+   "org": "UAE University",
+   "via": "PRJNA675973"
+  },
+  "366": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA675829"
+  },
+  "365": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA675634"
+  },
+  "1133": {
+   "org": "Qatar University",
+   "via": "PRJNA675322"
+  },
+  "129": {
+   "org": "BCL, KAUST",
+   "via": "PRJNA674723"
+  },
+  "810": {
+   "org": "UAE University",
+   "via": "PRJNA673661"
+  },
+  "364": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA673296"
+  },
+  "363": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA673078"
+  },
+  "362": {
+   "org": "king  abdulaziz university",
+   "via": "PRJNA673073"
+  },
+  "361": {
+   "org": "KING ABDULAZIZ UNIVERSITY",
+   "via": "PRJNA671600"
+  },
+  "1194": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA669200"
+  },
+  "1193": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA669035"
+  },
+  "119": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA667599"
+  },
+  "359": {
+   "org": "King Saud University",
+   "via": "PRJNA667587"
+  },
+  "715": {
+   "org": "Zoonosis Science Center",
+   "via": "PRJNA720292"
+  },
+  "940": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA719367"
+  },
+  "494": {
+   "org": "University of Alaska Fairbanks",
+   "via": "PRJNA716671"
+  },
+  "127": {
+   "org": "King Abdullah University of Science and technology",
+   "via": "PRJNA715972"
+  },
+  "996": {
+   "org": "Qatar University",
+   "via": "PRJNA714822"
+  },
+  "126": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA714198"
+  },
+  "1016": {
+   "org": "Weill Cornell Medicine in Qatar",
+   "via": "PRJNA707370"
+  },
+  "1398": {
+   "org": "York University",
+   "via": "PRJNA705977"
+  },
+  "1318": {
+   "org": "Arizona State University",
+   "via": "PRJNA705402"
+  },
+  "1336": {
+   "org": "North Carolina State Univeristy",
+   "via": "PRJNA705194"
+  },
+  "1380": {
+   "org": "Texas A&M University",
+   "via": "PRJNA704990"
+  },
+  "1423": {
+   "org": "Texas A&M University",
+   "via": "PRJNA704916"
+  },
+  "370": {
+   "org": "Sun Yat-sen University",
+   "via": "PRJNA704507"
+  },
+  "885": {
+   "org": "Lund University",
+   "via": "PRJNA702831"
+  },
+  "601": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA701879"
+  },
+  "1456": {
+   "org": "Real Jardin Botanico",
+   "via": "PRJNA701536"
+  },
+  "493": {
+   "org": "KAUST",
+   "via": "PRJNA701475"
+  },
+  "1162": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA701372"
+  },
+  "958": {
+   "org": "UAE University",
+   "via": "PRJNA701365"
+  },
+  "915": {
+   "org": "UAE University",
+   "via": "PRJNA701364"
+  },
+  "937": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA700414"
+  },
+  "1252": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA699560"
+  },
+  "1117": {
+   "org": "Weill Cornell Medicine in Qatar",
+   "via": "PRJNA699251"
+  },
+  "1015": {
+   "org": "Weill Cornell Medicine in Qatar",
+   "via": "PRJNA698478"
+  },
+  "503": {
+   "org": "University of Konstanz",
+   "via": "PRJNA698462"
+  },
+  "125": {
+   "org": "KAUST",
+   "via": "PRJNA694427"
+  },
+  "1046": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA693430"
+  },
+  "711": {
+   "org": "The University of Hong Kong",
+   "via": "PRJNA693401"
+  },
+  "1041": {
+   "org": "SIDRA MEDICINE",
+   "via": "PRJNA693107"
+  },
+  "1282": {
+   "org": "Changwon National University",
+   "via": "PRJNA693058"
+  },
+  "1126": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA743597"
+  },
+  "1337": {
+   "org": "University of Colorado - Boulder",
+   "via": "PRJNA743134"
+  },
+  "632": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA742166"
+  },
+  "128": {
+   "org": "University of Konstanz",
+   "via": "PRJNA741490"
+  },
+  "1238": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA741078"
+  },
+  "659": {
+   "org": "King Abdulaziz university",
+   "via": "PRJNA739754"
+  },
+  "1197": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA739293"
+  },
+  "1237": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA739171"
+  },
+  "246": {
+   "org": "salim bougouffa",
+   "via": "PRJNA737587"
+  },
+  "773": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA737193"
+  },
+  "1446": {
+   "org": "Royal Botanic Gardens, Kew",
+   "via": "PRJNA735954"
+  },
+  "577": {
+   "org": "Scripps Institution of Oceanography",
+   "via": "PRJNA734786"
+  },
+  "1253": {
+   "org": "Kuwait Institute for Scientific Research (KISR)",
+   "via": "PRJNA734451"
+  },
+  "568": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA733892"
+  },
+  "451": {
+   "org": "University of Sydney",
+   "via": "PRJNA733525"
+  },
+  "716": {
+   "org": "Robert Koch Institute",
+   "via": "PRJNA733297"
+  },
+  "665": {
+   "org": "Chungnam National University",
+   "via": "PRJNA732003"
+  },
+  "1391": {
+   "org": "Central Public Health Laboratories",
+   "via": "PRJNA730402"
+  },
+  "1450": {
+   "org": "York University",
+   "via": "PRJNA729035"
+  },
+  "1171": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA728972"
+  },
+  "371": {
+   "org": "Global MiDAS consortium",
+   "via": "PRJNA728873"
+  },
+  "1458": {
+   "org": "RBG Kew",
+   "via": "PRJNA728569"
+  },
+  "441": {
+   "org": "king Abdullah university of science and technology (KAUST)",
+   "via": "PRJNA726843"
+  },
+  "406": {
+   "org": "Umm Al-Qura University",
+   "via": "PRJNA725418"
+  },
+  "651": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA725018"
+  },
+  "1260": {
+   "org": "Kuwait institute for scientific research",
+   "via": "PRJNA723731"
+  },
+  "1457": {
+   "org": "Institute of Microbiology",
+   "via": "PRJNA723508"
+  },
+  "945": {
+   "org": "National Center for Emerging and Zoonotic Infectious Diseases- Mycotic Diseases Branch",
+   "via": "PRJNA722434"
+  },
+  "1463": {
+   "org": "University of Florida",
+   "via": "PRJNA721471"
+  },
+  "405": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA720541"
+  },
+  "541": {
+   "org": "Yale University",
+   "via": "PRJNA767441"
+  },
+  "1068": {
+   "org": "Barcelona Supercomputing Center",
+   "via": "PRJNA767198"
+  },
+  "1292": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA766761"
+  },
+  "1195": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA766336"
+  },
+  "131": {
+   "org": "Cornell University",
+   "via": "PRJNA764236"
+  },
+  "868": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA763903"
+  },
+  "272": {
+   "org": "Hellenic Centre for Marine Research",
+   "via": "PRJNA763342"
+  },
+  "619": {
+   "org": "University of Queensland",
+   "via": "PRJNA762607"
+  },
+  "813": {
+   "org": "UAE University",
+   "via": "PRJNA762598"
+  },
+  "1079": {
+   "org": "Carnegie Mellon University-Qatar (CMU-Q)",
+   "via": "PRJNA762188"
+  },
+  "886": {
+   "org": "UPPA",
+   "via": "PRJNA762061"
+  },
+  "719": {
+   "org": "UPPA",
+   "via": "PRJNA762024"
+  },
+  "669": {
+   "org": "King Abdulaziz university",
+   "via": "PRJNA761521"
+  },
+  "375": {
+   "org": "King Abdulaziz university",
+   "via": "PRJNA761099"
+  },
+  "374": {
+   "org": "King Abdulaziz university",
+   "via": "PRJNA760299"
+  },
+  "777": {
+   "org": "UNC Charlotte",
+   "via": "PRJNA758554"
+  },
+  "22": {
+   "org": "University of Konstanz",
+   "via": "PRJNA757245"
+  },
+  "21": {
+   "org": "KAUST",
+   "via": "PRJNA755949"
+  },
+  "1281": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA754103"
+  },
+  "1290": {
+   "org": "Shandong University",
+   "via": "PRJNA753984"
+  },
+  "812": {
+   "org": "UAE University",
+   "via": "PRJNA753691"
+  },
+  "19": {
+   "org": "University of Konstanz",
+   "via": "PRJNA753662"
+  },
+  "717": {
+   "org": "UAEU",
+   "via": "PRJNA752710"
+  },
+  "600": {
+   "org": "Cairo University",
+   "via": "PRJNA752657"
+  },
+  "269": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA751432"
+  },
+  "372": {
+   "org": "KAIMRC AMR WGS_Based Surveillance Program",
+   "via": "PRJNA751257"
+  },
+  "775": {
+   "org": "Mohammed Bin Rashid University of Medicine and Health Sciences",
+   "via": "PRJNA750471"
+  },
+  "774": {
+   "org": "Kobenhavn Universitet",
+   "via": "PRJNA750412"
+  },
+  "1476": {
+   "org": "Sichuan Agricultural University",
+   "via": "PRJNA749489"
+  },
+  "497": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA748390"
+  },
+  "948": {
+   "org": "University of Sharjah",
+   "via": "PRJNA797561"
+  },
+  "967": {
+   "org": "University OF Benin",
+   "via": "PRJNA796778"
+  },
+  "1043": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA796567"
+  },
+  "1200": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA796566"
+  },
+  "1199": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA796511"
+  },
+  "1354": {
+   "org": "DYNAMIC",
+   "via": "PRJNA793764"
+  },
+  "1121": {
+   "org": "Carnegie Mellon University-Qatar (CMU-Q)",
+   "via": "PRJNA793184"
+  },
+  "578": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA791657"
+  },
+  "1250": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA791537"
+  },
+  "1077": {
+   "org": "Carnegie Mellon University-Qatar (CMU-Q)",
+   "via": "PRJNA791460"
+  },
+  "620": {
+   "org": "QASSIM University",
+   "via": "PRJNA790006"
+  },
+  "20": {
+   "org": "Department of Biological Sciences, Faculty of Science, King Abdulaziz University, Jeddah, Saudi Arab",
+   "via": "PRJNA789454"
+  },
+  "634": {
+   "org": "Unaizah College of Pharmacy",
+   "via": "PRJNA789430"
+  },
+  "270": {
+   "org": "Kansas State University",
+   "via": "PRJNA787276"
+  },
+  "1459": {
+   "org": "University of California",
+   "via": "PRJNA787274"
+  },
+  "324": {
+   "org": "QASSIM University",
+   "via": "PRJNA787254"
+  },
+  "323": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA786350"
+  },
+  "1198": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA784175"
+  },
+  "1196": {
+   "org": "Kuwait University, Faculty of Science",
+   "via": "PRJNA783270"
+  },
+  "322": {
+   "org": "EPFL",
+   "via": "PRJNA780469"
+  },
+  "892": {
+   "org": "University of Illinois at Urbana-Champaign",
+   "via": "PRJNA780295"
+  },
+  "230": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA779577"
+  },
+  "667": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA779563"
+  },
+  "1416": {
+   "org": "University of liege, Gemboux Agro-bio Tech",
+   "via": "PRJNA777477"
+  },
+  "1474": {
+   "org": "Plant Evolution and Biodiversity group",
+   "via": "PRJNA774956"
+  },
+  "1385": {
+   "org": "Xiamen university",
+   "via": "PRJNA774540"
+  },
+  "1413": {
+   "org": "Xiamen university",
+   "via": "PRJNA774510"
+  },
+  "1339": {
+   "org": "University of houston",
+   "via": "PRJNA771947"
+  },
+  "824": {
+   "org": "Simon Fraser University",
+   "via": "PRJNA767692"
+  },
+  "1338": {
+   "org": "University of houston",
+   "via": "PRJNA767523"
+  },
+  "849": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA823575"
+  },
+  "137": {
+   "org": "Universiti Malaysia Terengganu",
+   "via": "PRJNA821426"
+  },
+  "231": {
+   "org": "Universiti Malaysia Terengganu",
+   "via": "PRJNA821368"
+  },
+  "23": {
+   "org": "Universiti Malaysia Terengganu",
+   "via": "PRJNA821365"
+  },
+  "273": {
+   "org": "U.S. Department of Agriculture, Agricultural Research Service",
+   "via": "PRJNA820050"
+  },
+  "1209": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA819259"
+  },
+  "325": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA819214"
+  },
+  "499": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA817028"
+  },
+  "136": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA816670"
+  },
+  "1203": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA816075"
+  },
+  "385": {
+   "org": "KAUST",
+   "via": "PRJNA813530"
+  },
+  "924": {
+   "org": "Zhejiang University",
+   "via": "PRJNA813374"
+  },
+  "1396": {
+   "org": "UoN",
+   "via": "PRJNA812030"
+  },
+  "959": {
+   "org": "Museum fuer Naturkunde",
+   "via": "PRJNA811764"
+  },
+  "1425": {
+   "org": "UoN",
+   "via": "PRJNA811739"
+  },
+  "1467": {
+   "org": "National Taiwan University",
+   "via": "PRJNA809503"
+  },
+  "621": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA809188"
+  },
+  "271": {
+   "org": "University of Torino",
+   "via": "PRJNA808188"
+  },
+  "1387": {
+   "org": "Sichuan Agricultural University",
+   "via": "PRJNA807126"
+  },
+  "286": {
+   "org": "Osnabruck University",
+   "via": "PRJNA806513"
+  },
+  "501": {
+   "org": "University of Konstanz",
+   "via": "PRJNA805399"
+  },
+  "604": {
+   "org": "Universidade Federal de Sao Paulo",
+   "via": "PRJNA805272"
+  },
+  "135": {
+   "org": "KAUST",
+   "via": "PRJNA805060"
+  },
+  "1202": {
+   "org": "Kuwait University",
+   "via": "PRJNA805035"
+  },
+  "953": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA803330"
+  },
+  "498": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA802702"
+  },
+  "1201": {
+   "org": "University of British Columbia",
+   "via": "PRJNA801482"
+  },
+  "579": {
+   "org": "King Saud University",
+   "via": "PRJNA800246"
+  },
+  "678": {
+   "org": "Unaizah College of Pharmacy (Qassim University)",
+   "via": "PRJNA800244"
+  },
+  "887": {
+   "org": "University of Sharjah",
+   "via": "PRJNA797581"
+  },
+  "1045": {
+   "org": "Canisius-Wilhelmina Hospital",
+   "via": "PRJNA851035"
+  },
+  "794": {
+   "org": "Murdoch University",
+   "via": "PRJNA850926"
+  },
+  "455": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA848948"
+  },
+  "1464": {
+   "org": "Johannes Gutenberg University Mainz",
+   "via": "PRJNA848764"
+  },
+  "386": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA846859"
+  },
+  "941": {
+   "org": "University of North Carolina",
+   "via": "PRJNA846775"
+  },
+  "917": {
+   "org": "Faculty of Science, Charles Univiersity",
+   "via": "PRJNA846559"
+  },
+  "1323": {
+   "org": "UF/IFA CREC University of Florida",
+   "via": "PRJNA844917"
+  },
+  "257": {
+   "org": "Saudi Food and Drug Authority",
+   "via": "PRJNA844392"
+  },
+  "597": {
+   "org": "Saudi Food and Drug Authority",
+   "via": "PRJNA844381"
+  },
+  "935": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA844213"
+  },
+  "596": {
+   "org": "KAU",
+   "via": "PRJNA843965"
+  },
+  "24": {
+   "org": "KAUST",
+   "via": "PRJNA843040"
+  },
+  "906": {
+   "org": "UAE University",
+   "via": "PRJNA842664"
+  },
+  "793": {
+   "org": "UAE University",
+   "via": "PRJNA842422"
+  },
+  "905": {
+   "org": "UAE University",
+   "via": "PRJNA842421"
+  },
+  "907": {
+   "org": "UAE University",
+   "via": "PRJNA842419"
+  },
+  "244": {
+   "org": "UMARU MUSA YARADUA UNIVERSITY, KATSINA",
+   "via": "PRJNA842226"
+  },
+  "825": {
+   "org": "NYU Abu Dhabi",
+   "via": "PRJNA841046"
+  },
+  "817": {
+   "org": "UAE University",
+   "via": "PRJNA838117"
+  },
+  "383": {
+   "org": "University of Melbourne",
+   "via": "PRJNA837703"
+  },
+  "916": {
+   "org": "Johannes Gutenberg-University Mainz",
+   "via": "PRJNA836854"
+  },
+  "1044": {
+   "org": "Canisius-Wilhelmina Hospital",
+   "via": "PRJNA833395"
+  },
+  "1234": {
+   "org": "Monash University",
+   "via": "PRJNA832417"
+  },
+  "382": {
+   "org": "King Abdulaziz City for Science and Technology",
+   "via": "PRJNA832293"
+  },
+  "816": {
+   "org": "United Arab Emirates University",
+   "via": "PRJNA827495"
+  },
+  "138": {
+   "org": "Hackensack-Meridian Health Center for Discovery and Innovation",
+   "via": "PRJNA824880"
+  },
+  "140": {
+   "org": "University of Chicago",
+   "via": "PRJNA824087"
+  },
+  "814": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA823745"
+  },
+  "815": {
+   "org": "New York University Abu Dhabi",
+   "via": "PRJNA823732"
+  },
+  "826": {
+   "org": "Biology Dept. College of Science, UAEU",
+   "via": "PRJNA904511"
+  },
+  "1264": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA902692"
+  },
+  "889": {
+   "org": "NYUAD",
+   "via": "PRJNA902492"
+  },
+  "1366": {
+   "org": "INRAE",
+   "via": "PRJNA901374"
+  },
+  "527": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA899789"
+  },
+  "1321": {
+   "org": "University of Oxford",
+   "via": "PRJNA899512"
+  },
+  "387": {
+   "org": "King Abdullah International Medical Research Center (KAIMRC)",
+   "via": "PRJNA897916"
+  },
+  "146": {
+   "org": "Dublin Dental University Hospital",
+   "via": "PRJNA896922"
+  },
+  "39": {
+   "org": "Danish Technical University",
+   "via": "PRJNA894337"
+  },
+  "312": {
+   "org": "Trinity College Dublin",
+   "via": "PRJNA892278"
+  },
+  "278": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA891101"
+  },
+  "680": {
+   "org": "King Faisal University",
+   "via": "PRJNA890665"
+  },
+  "144": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA889753"
+  },
+  "734": {
+   "org": "Zayed University",
+   "via": "PRJNA888571"
+  },
+  "143": {
+   "org": "College of Sciences, King Abdulaziz University",
+   "via": "PRJNA886974"
+  },
+  "780": {
+   "org": "UAE University",
+   "via": "PRJNA886871"
+  },
+  "232": {
+   "org": "Annamalai University",
+   "via": "PRJNA886430"
+  },
+  "1460": {
+   "org": "University of Zurich",
+   "via": "PRJNA885283"
+  },
+  "1343": {
+   "org": "Sultan Qaboos University",
+   "via": "PRJNA876644"
+  },
+  "141": {
+   "org": "King  Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA875600"
+  },
+  "1320": {
+   "org": "University of houston",
+   "via": "PRJNA874746"
+  },
+  "142": {
+   "org": "Saudi Food and Drug Authority",
+   "via": "PRJNA872154"
+  },
+  "1431": {
+   "org": "University of Neuchatel",
+   "via": "PRJNA870233"
+  },
+  "1451": {
+   "org": "University of York",
+   "via": "PRJNA865107"
+  },
+  "1269": {
+   "org": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK)",
+   "via": "PRJNA865057"
+  },
+  "1011": {
+   "org": "Qatar University",
+   "via": "PRJNA863945"
+  },
+  "733": {
+   "org": "Zhejiang university",
+   "via": "PRJNA862939"
+  },
+  "1061": {
+   "org": "Hamad bin Khalifa University",
+   "via": "PRJNA862337"
+  },
+  "285": {
+   "org": "UMARU MUSA YARADUA UNIVERSITY, KATSINA",
+   "via": "PRJNA862180"
+  },
+  "326": {
+   "org": "Trinity College Dublin",
+   "via": "PRJNA860785"
+  },
+  "1207": {
+   "org": "Washington University in St. Louis",
+   "via": "PRJNA944649"
+  },
+  "26": {
+   "org": "King Saud University",
+   "via": "PRJNA943415"
+  },
+  "388": {
+   "org": "University of Pavia",
+   "via": "PRJNA943178"
+  },
+  "25": {
+   "org": "Kaust",
+   "via": "PRJNA941206"
+  },
+  "827": {
+   "org": "UAE University",
+   "via": "PRJNA940701"
+  },
+  "279": {
+   "org": "Saudi food and drug authority",
+   "via": "PRJNA939963"
+  },
+  "1362": {
+   "org": "Friedrich Loeffler Institute - Institute of Molecular Pathogenesis",
+   "via": "PRJNA939501"
+  },
+  "944": {
+   "org": "Zhejiang university",
+   "via": "PRJNA938811"
+  },
+  "460": {
+   "org": "Hellenic Centre for Marine Research",
+   "via": "PRJNA937663"
+  },
+  "1447": {
+   "org": "Universitat Autonoma de Barcelona",
+   "via": "PRJNA936872"
+  },
+  "1179": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA934672"
+  },
+  "763": {
+   "org": "New York University Abu Dhabi, UAE",
+   "via": "PRJNA929663"
+  },
+  "1178": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA929096"
+  },
+  "1236": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA928214"
+  },
+  "1268": {
+   "org": "Kuwait institute for scientific research",
+   "via": "PRJNA926248"
+  },
+  "542": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA925301"
+  },
+  "973": {
+   "org": "New York University Abu Dhabi, UAE",
+   "via": "PRJNA924561"
+  },
+  "1159": {
+   "org": "Arabian Gulf University",
+   "via": "PRJNA921925"
+  },
+  "1296": {
+   "org": "Arizona State University",
+   "via": "PRJNA919024"
+  },
+  "672": {
+   "org": "Naturalis Biodiversity Center",
+   "via": "PRJNA917856"
+  },
+  "1177": {
+   "org": "Pohang University of Science and Technology",
+   "via": "PRJNA917470"
+  },
+  "1081": {
+   "org": "Carnegie Mellon University Qatar",
+   "via": "PRJNA915753"
+  },
+  "556": {
+   "org": "Jazan University",
+   "via": "PRJNA915583"
+  },
+  "735": {
+   "org": "UAE University",
+   "via": "PRJNA915407"
+  },
+  "152": {
+   "org": "Senckenberg Centre for Human Genetics",
+   "via": "PRJNA915310"
+  },
+  "565": {
+   "org": "The University of Queensland",
+   "via": "PRJNA912913"
+  },
+  "525": {
+   "org": "King Abdullah University of Science and Technology (KAUST)",
+   "via": "PRJNA910929"
+  },
+  "1176": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA910671"
+  },
+  "1149": {
+   "org": "United States Air Force School of Aerospace Medicine Public Health Submission Group",
+   "via": "PRJNA906462"
+  },
+  "147": {
+   "org": "Hackensack-Meridian Health Center for Discovery and Innovation",
+   "via": "PRJNA906166"
+  },
+  "1210": {
+   "org": "Canisius-Wilhelmina Hospital",
+   "via": "PRJNA982799"
+  },
+  "274": {
+   "org": "Taibah University",
+   "via": "PRJNA982072"
+  },
+  "722": {
+   "org": "Zhejiang university",
+   "via": "PRJNA981417"
+  },
+  "636": {
+   "org": "KAUST",
+   "via": "PRJNA981339"
+  },
+  "389": {
+   "org": "The University of Melbourne",
+   "via": "PRJNA981318"
+  },
+  "1047": {
+   "org": "Tan Tock Seng Hospital",
+   "via": "PRJNA980988"
+  },
+  "504": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA980126"
+  },
+  "901": {
+   "org": "University of North Texas",
+   "via": "PRJNA979930"
+  },
+  "1063": {
+   "org": "Qatar University",
+   "via": "PRJNA978392"
+  },
+  "1324": {
+   "org": "Emory University",
+   "via": "PRJNA977967"
+  },
+  "209": {
+   "org": "University of Torino",
+   "via": "PRJNA977872"
+  },
+  "721": {
+   "org": "Zhejiang university",
+   "via": "PRJNA973558"
+  },
+  "720": {
+   "org": "UAE University",
+   "via": "PRJNA972438"
+  },
+  "869": {
+   "org": "National Center for Biotechnology",
+   "via": "PRJNA970968"
+  },
+  "795": {
+   "org": "UAE University",
+   "via": "PRJNA967649"
+  },
+  "327": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA966908"
+  },
+  "29": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA964583"
+  },
+  "737": {
+   "org": "Maastrciht University - campus Venlo",
+   "via": "PRJNA962831"
+  },
+  "28": {
+   "org": "UMARU MUSA YARADUA UNIVERSITY, KATSINA",
+   "via": "PRJNA962600"
+  },
+  "1014": {
+   "org": "Qatar University",
+   "via": "PRJNA956269"
+  },
+  "1243": {
+   "org": "Kuwait Environment Public Authority",
+   "via": "PRJNA955288"
+  },
+  "27": {
+   "org": "Cawthron",
+   "via": "PRJNA955000"
+  },
+  "908": {
+   "org": "UAE University",
+   "via": "PRJNA950221"
+  },
+  "1408": {
+   "org": "Nanjing Forestry University",
+   "via": "PRJNA949685"
+  },
+  "1208": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA949578"
+  },
+  "1428": {
+   "org": "University of Colorado",
+   "via": "PRJNA948660"
+  },
+  "1233": {
+   "org": "University of Alberta",
+   "via": "PRJNA948421"
+  },
+  "736": {
+   "org": "UAEU",
+   "via": "PRJNA948338"
+  },
+  "545": {
+   "org": "Al-baha university",
+   "via": "PRJNA947168"
+  },
+  "1206": {
+   "org": "Kuwait Institute for Scientific Research",
+   "via": "PRJNA945575"
+  },
+  "1285": {
+   "org": "University of Geneva",
+   "via": "PRJNA999080"
+  },
+  "151": {
+   "org": "Institute of Evolutionary Biology",
+   "via": "PRJNA997916"
+  },
+  "1057": {
+   "org": "Sidra Medicine",
+   "via": "PRJNA997443"
+  },
+  "300": {
+   "org": "University of Hawaii at Manoa",
+   "via": "PRJNA997384"
+  },
+  "507": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA994300"
+  },
+  "543": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA994007"
+  },
+  "506": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA993563"
+  },
+  "150": {
+   "org": "King Abdulaziz University",
+   "via": "PRJNA993259"
+  },
+  "276": {
+   "org": "Leibniz-Institut DSMZ - German Collection of Microorganisms and Cell Cultures GmbH",
+   "via": "PRJNA993115"
+  },
+  "677": {
+   "org": "King Faisal University",
+   "via": "PRJNA991259"
+  },
+  "572": {
+   "org": "Dr. Faten Dhawi",
+   "via": "PRJNA991076"
+  },
+  "1049": {
+   "org": "National Centre for infectious Diseases",
+   "via": "PRJNA990977"
+  },
+  "610": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA988171"
+  },
+  "1048": {
+   "org": "University of Missouri",
+   "via": "PRJNA987755"
+  },
+  "149": {
+   "org": "King Abdullah University of Science and Technology",
+   "via": "PRJNA984813"
+  },
+  "638": {
+   "org": "King Faisal University",
+   "via": "PRJNA983996"
+  },
+  "660": {
+   "org": "King Faisal University",
+   "via": "PRJNA983981"
+  },
+  "593": {
+   "org": "King Faisal University",
+   "via": "PRJNA983959"
+  },
+  "1211": {
+   "org": "Oil and Gas Institute-National Research Institute",
+   "via": "PRJNA983109"
+  }
+ }
+}

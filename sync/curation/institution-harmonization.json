@@ -1,0 +1,4576 @@
+{
+ "_meta": {
+  "generated_at": "2026-12-24T06:29:40+00:00",
+  "source": "ENA/NCBI Saudi submitter corpus (ms01 D1 replica)",
+  "method": "deterministic Saudi dictionary + LLM residual (qwen3.8-27b, enable_thinking=false) + LLM consolidation + curated corrections (raw-keyed)",
+  "states": {
+   "curated": "deterministic dictionary match",
+   "predicted": "LLM-resolved; review recommended"
+  },
+  "counts": {
+   "curated": 57,
+   "predicted": 511
+  }
+ },
+ "institutions": {
+  "KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 6230,
+   "consolidated_from": "KAUST"
+  },
+  "WDRC KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 2574,
+   "consolidated_from": "KAUST"
+  },
+  "King Abdullah University of Science and Technology;KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 7017,
+   "consolidated_from": "KAUST"
+  },
+  "King Abdullah University of Science and Technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 10088,
+   "consolidated_from": "KAUST"
+  },
+  "Department of Biological Sciences, Faculty of Science, King Abdulaziz University, Jeddah, Saudi Arab": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 24
+  },
+  "Kaust": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 26,
+   "consolidated_from": "KAUST"
+  },
+  "King Saud University": {
+   "canonical": "King Saud University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 218
+  },
+  "King Abdulaziz University": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 228
+  },
+  "king abdulaziz university": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 73
+  },
+  "King Abdullah University of Science and Technology (KAUST)": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 795,
+   "consolidated_from": "KAUST"
+  },
+  "King Faisal Specialist Hospital and Research Centre": {
+   "canonical": "King Faisal Specialist Hospital & Research Centre",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 91,
+   "consolidated_from": "King Faisal Specialist Hospital"
+  },
+  "Imam Abdulrahman bin Faisal University": {
+   "canonical": "King Faisal University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 73
+  },
+  "College of Dentistry, Imam abdulrahman bin faisal university": {
+   "canonical": "King Faisal University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 46
+  },
+  "king abdullah university of science and technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 183,
+   "consolidated_from": "KAUST"
+  },
+  "University of Tabuk": {
+   "canonical": "University of Tabuk",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 100
+  },
+  "Umm Al-Qura University": {
+   "canonical": "Umm Al-Qura University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 16
+  },
+  "IAU CM": {
+   "canonical": "Imam Abdulrahman Bin Faisal University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 2222
+  },
+  "Computational Bioscience Research Center": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 847,
+   "consolidated_from": "KAUST"
+  },
+  "Center for Desert Agriculture, King Abdullah University of Science and Technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 12,
+   "consolidated_from": "KAUST"
+  },
+  "KIng Abdulaziz university;Kau": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 8
+  },
+  "King Abdullah International Medical Research Center;Karmic": {
+   "canonical": "King Abdullah International Medical Research Center",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 6,
+   "consolidated_from": "KAIMRC"
+  },
+  "CBRC, Computational Bioscience Research Center, KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 10,
+   "consolidated_from": "KAUST"
+  },
+  "King Abdullah University of Science and technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 14,
+   "consolidated_from": "KAUST"
+  },
+  "BCL, KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 17,
+   "consolidated_from": "KAUST"
+  },
+  "Red Sea Research Center": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 140,
+   "consolidated_from": "KAUST"
+  },
+  "King  Abdullah University of Science and Technology (KAUST)": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 15,
+   "consolidated_from": "KAUST"
+  },
+  "College of Sciences, King Abdulaziz University": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 3
+  },
+  "PNU": {
+   "canonical": "Princess Nourah University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 80
+  },
+  "KAIMRC": {
+   "canonical": "King Abdullah International Medical Research Center",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 196,
+   "consolidated_from": "KAIMRC"
+  },
+  "Jamoum University College, Umm Al-Qura University, Makkah 2203, Saudi Arabia": {
+   "canonical": "Umm Al-Qura University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 48
+  },
+  "King Abdullah University of Science and Technology;CBRC;KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "consolidated_from": "KAUST"
+  },
+  "Economic Entomology Research Unit (EERU), College of Food and Agriculture, King Saud University": {
+   "canonical": "King Saud University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 1
+  },
+  "KING ABDULAZIZ UNIVERSITY": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 29
+  },
+  "Taibah University": {
+   "canonical": "Taibah University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 163
+  },
+  "Jazan University": {
+   "canonical": "Jazan University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 22
+  },
+  "King Abdullah International Medical Research Center (KAIMRC)": {
+   "canonical": "King Abdullah International Medical Research Center",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 180,
+   "consolidated_from": "KAIMRC"
+  },
+  "King Saud Bin Abdulaziz University for Health Sciences": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 145
+  },
+  "QASSIM University": {
+   "canonical": "Qassim University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 53
+  },
+  "KFSHRC-Riyadh": {
+   "canonical": "King Faisal Specialist Hospital & Research Centre",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 54,
+   "consolidated_from": "King Faisal Specialist Hospital"
+  },
+  "Imam Abdulrahman Bin Faisal University": {
+   "canonical": "King Faisal University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 1
+  },
+  "king Abdulaziz University": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 115
+  },
+  "King Abdulaziz City for Science and Technology": {
+   "canonical": "King Abdulaziz City for Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 93
+  },
+  "King Faisal University": {
+   "canonical": "King Faisal University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 25
+  },
+  "king  abdulaziz university": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 21
+  },
+  "KAIMRC AMR WGS_Based Surveillance Program": {
+   "canonical": "King Abdullah International Medical Research Center",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 54,
+   "consolidated_from": "KAIMRC"
+  },
+  "King Abdulaziz university": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 25
+  },
+  "UNIVERSITY OF TABUK": {
+   "canonical": "University of Tabuk",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 22
+  },
+  "King Abdullah International Medical Research Center": {
+   "canonical": "King Abdullah International Medical Research Center",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 129,
+   "consolidated_from": "KAIMRC"
+  },
+  "king Abdullah university of science and technology (KAUST)": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 48,
+   "consolidated_from": "KAUST"
+  },
+  "4700 King Abdullah University of Science and Technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 12,
+   "consolidated_from": "KAUST"
+  },
+  "Majmaah University": {
+   "canonical": "Majmaah University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 46
+  },
+  "Prince Sattam Bin Abdulaziz University": {
+   "canonical": "King Abdulaziz University",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 3
+  },
+  "King Abdullah University of Science and Technology, BESE, RSRC.": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 327,
+   "consolidated_from": "KAUST"
+  },
+  "King Abdullah University of Science and Technology, Saudi Arabia": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 3,
+   "consolidated_from": "KAUST"
+  },
+  "KAU": {
+   "canonical": "King Abdulaziz University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "note": "Major public university in Jeddah, Saudi Arabia. Distinct from KAUST and KAIMRC."
+  },
+  "KFSHRC": {
+   "canonical": "King Faisal Specialist Hospital & Research Centre",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 3,
+   "consolidated_from": "King Faisal Specialist Hospital"
+  },
+  "Dasman Diabetes Institute/Ministry of Health": {
+   "canonical": "Saudi Ministry of Health",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0
+  },
+  "Ministry of Health": {
+   "canonical": "Saudi Ministry of Health",
+   "state": "curated",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0
+  },
+  "The Westmead Institute for Medical Research and Marie Bashir Institute for Infectious Diseases and Biosecurity": {
+   "canonical": "The Westmead Institute for Medical Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.75,
+   "saudi_runs": 19,
+   "note": "Two institutes listed together; Marie Bashir Institute is part of the University of Sydney/Westmead network. Treated as one entity under the more prominent name."
+  },
+  "University of California San Diego Microbiome Initiative;UCSDMI": {
+   "canonical": "University of California San Diego",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 31,
+   "note": "Microbiome Initiative is a program within UCSD; rolled into parent institution."
+  },
+  "UTRECHT UNIVERSITY": {
+   "canonical": "Utrecht University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "Straightforward normalization."
+  },
+  "UNIVERSITY OF COLOGNE": {
+   "canonical": "University of Cologne",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "German: Universität zu Köln."
+  },
+  "Imperial College London;University of East London": {
+   "canonical": "Imperial College London",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.7,
+   "saudi_runs": 9,
+   "note": "Two distinct institutions separated by semicolon; ambiguous which is primary. Kept first as canonical."
+  },
+  "GRONINGEN UNIVERSITY": {
+   "canonical": "University of Groningen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 52,
+   "note": "Dutch: Rijksuniversiteit Groningen."
+  },
+  "University of Nebraska Medical Center": {
+   "canonical": "University of Nebraska Medical Center",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 5,
+   "note": "Already canonical."
+  },
+  "Aligarh Muslim University": {
+   "canonical": "Aligarh Muslim University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 7,
+   "note": "Already canonical."
+  },
+  "UMIGS": {
+   "canonical": "Universiti Malaysia Sabah",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.4,
+   "saudi_runs": 3,
+   "note": "Ambiguous acronym; could be Universiti Malaysia Sabah or Universiti Malaysia Sarawak (UNIMAS) or other. Low confidence."
+  },
+  "Ministry of Environment, Water and Agriculture": {
+   "canonical": "Ministry of Environment, Water and Agriculture",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 1,
+   "note": "Saudi government ministry (MEWA); treated as institution."
+  },
+  "BI": {
+   "canonical": "BI",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.2,
+   "saudi_runs": 4,
+   "note": "Too ambiguous; could be BI Norwegian Business School, Biotech, or an abbreviation. Insufficient context."
+  },
+  "Smithonian intitution": {
+   "canonical": "Smithsonian Institution",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 2,
+   "note": "Corrected spelling errors."
+  },
+  "Cornell University": {
+   "canonical": "Cornell University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical."
+  },
+  "Hackensack-Meridian Health Center for Discovery and Innovation": {
+   "canonical": "Hackensack Meridian Health",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.88,
+   "saudi_runs": 109,
+   "note": "Center for Discovery and Innovation is a unit within Hackensack Meridian Health system."
+  },
+  "Woods Hole Oceanographic Institution": {
+   "canonical": "Woods Hole Oceanographic Institution",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 20,
+   "note": "Already canonical."
+  },
+  "University of Chicago": {
+   "canonical": "University of Chicago",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "Already canonical."
+  },
+  "Dublin Dental University Hospital": {
+   "canonical": "Trinity College Dublin",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 8,
+   "note": "Dublin Dental University Hospital is part of Trinity College Dublin; rolled into parent."
+  },
+  "Tennessee Tech University": {
+   "canonical": "Tennessee Technological University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 4,
+   "note": "Official name is Tennessee Technological University."
+  },
+  "Institute of Evolutionary Biology": {
+   "canonical": "Institute of Evolutionary Biology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.45,
+   "saudi_runs": 6,
+   "note": "Ambiguous; could belong to University of Edinburgh, or other institutions. No parent specified."
+  },
+  "Senckenberg Centre for Human Genetics": {
+   "canonical": "Senckenberg Society for Nature Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.82,
+   "saudi_runs": 1,
+   "note": "Centre for Human Genetics and Urbanisation is part of Senckenberg Society (Senckenberg Gesellschaft für Naturforschung)."
+  },
+  "KYOTO_GM": {
+   "canonical": "Kyoto University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 1,
+   "note": "Likely abbreviation for Kyoto University Graduate School of Medicine or a lab within Kyoto University; rolled up to parent institution."
+  },
+  "National Livestock and Fisheries Development program": {
+   "canonical": "National Livestock and Fisheries Development Program",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 14,
+   "consolidated_from": "National Livestock and Fisheries Development program",
+   "note": "This is a program/initiative, not a distinct institution."
+  },
+  "National Institute Agricultural Science": {
+   "canonical": "International Center for Agricultural Research in the Dry Areas",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 1,
+   "consolidated_from": "International Center for Agricultural Research in the Dry Areas (ICARDA)",
+   "note": "Ambiguous; could refer to ICARDA (National Institute of Agricultural Research, Morocco) or another national body. Low confidence—needs submitter verification."
+  },
+  "CFSAN": {
+   "canonical": "U.S. Food and Drug Administration Center for Food Safety and Applied Nutrition",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 1,
+   "consolidated_from": "Center for Food Safety and Applied Nutrition (FDA)",
+   "note": "CFSAN is a center within the U.S. Food and Drug Administration; retained as a named center since it functions as a distinct research/regulatory body."
+  },
+  "New York University": {
+   "canonical": "New York University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical."
+  },
+  "Center for Desert Agriculture;CDA": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 52,
+   "consolidated_from": "King Abdullah University of Science and Technology (KAUST)",
+   "note": "Center for Desert Agriculture is a research center within KAUST; rolled up to parent institution."
+  },
+  "Institute of Genomics, University of Tartu": {
+   "canonical": "University of Tartu",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 30,
+   "note": "Institute of Genomics is a unit within the University of Tartu; rolled up to parent institution."
+  },
+  "Universite Paris Sud": {
+   "canonical": "Université Paris-Saclay",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.88,
+   "saudi_runs": 5,
+   "note": "Université Paris-Sud 11 merged into Université Paris-Saclay in 2019; canonical name updated to current parent."
+  },
+  "University of Konstanz": {
+   "canonical": "University of Konstanz",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2941,
+   "note": "Already canonical."
+  },
+  "Universiti Malaysia Terengganu": {
+   "canonical": "Universiti Malaysia Terengganu",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 5,
+   "note": "Already canonical."
+  },
+  "Cawthron": {
+   "canonical": "Cawthron Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 723,
+   "note": "Short form of Cawthron Institute, a research organisation in Nelson, New Zealand."
+  },
+  "UMARU MUSA YARADUA UNIVERSITY, KATSINA": {
+   "canonical": "Umaru Musa Yar'adua University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 3,
+   "note": "Federal university in Katsina State, Nigeria; location dropped as it is part of the institution's identity."
+  },
+  "CosmosID": {
+   "canonical": "CosmosID",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 84,
+   "note": "CosmosID is a private genomics company, not an academic/research institution."
+  },
+  "Washington State University": {
+   "canonical": "Washington State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 7,
+   "note": "Already canonical."
+  },
+  "Saudi Food and Drug Authority": {
+   "canonical": "Saudi Food and Drug Authority",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 64,
+   "note": "Already canonical; Saudi government regulatory authority."
+  },
+  "Danish Technical University": {
+   "canonical": "Technical University of Denmark",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 4,
+   "consolidated_from": "Technical University of Denmark (DTU)",
+   "note": "English translation of Danmarks Tekniske Universitet; canonical name is Technical University of Denmark."
+  },
+  "South China Botanical Garden, Chinese Academy of Sciences": {
+   "canonical": "South China Botanical Garden, Chinese Academy of Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "A research institute under the Chinese Academy of Sciences; kept as-is since it is the commonly cited institutional unit."
+  },
+  "University of Jeddah": {
+   "canonical": "University of Jeddah",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 21,
+   "note": "Already canonical."
+  },
+  "Arab Pangenome Reference": {
+   "canonical": "Arab Pangenome Reference",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.93,
+   "saudi_runs": 6,
+   "note": "This is a genomic reference project/consortium, not an institution."
+  },
+  "Ain Shams University": {
+   "canonical": "Ain Shams University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 6,
+   "note": "Already canonical; Cairo, Egypt."
+  },
+  "Stanford University": {
+   "canonical": "Stanford University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 8,
+   "note": "Already canonical."
+  },
+  "ANSES": {
+   "canonical": "Agence Nationale de Sécurité Sanitaire de l'Alimentation, de l'Environnement et du Travail (ANSES)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 7,
+   "note": "French national agency for food safety, environment, and occupational health."
+  },
+  "NSW Department of Primary Industries": {
+   "canonical": "New South Wales Department of Primary Industries",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 6,
+   "note": "Expanded abbreviation NSW to New South Wales."
+  },
+  "Wellcome Sanger Institute;SC": {
+   "canonical": "Wellcome Sanger Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 5,
+   "note": "SC likely denotes Scotland or a sub-unit; rolled into parent institution."
+  },
+  "Aala Abulfaraj": {
+   "canonical": "Aala Abulfaraj",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.92,
+   "saudi_runs": 12,
+   "note": "Person name, not an institution."
+  },
+  "Centre for Genomic Epidemiology;National Food Institute;Technical University of Denmark (DTU);Denmark;DTU-GE": {
+   "canonical": "National Food Institute, Technical University of Denmark",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.94,
+   "saudi_runs": 76,
+   "note": "Centre for Genomic Epidemiology (DTU-GE) is a unit within the National Food Institute at DTU; rolled up to parent."
+  },
+  "Tahani Bakhsh": {
+   "canonical": "Tahani Bakhsh",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.93,
+   "saudi_runs": 12,
+   "note": "Person name, not an institution."
+  },
+  "Kuwait university": {
+   "canonical": "Kuwait University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 15,
+   "note": "Capitalization corrected."
+  },
+  "King Saudi University;KSU": {
+   "canonical": "King Saud University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 97,
+   "note": "Corrected 'Saudi' to 'Saud'; KSU is the standard abbreviation."
+  },
+  "Liverpool School of Tropical Medicine;University of Glasgow": {
+   "canonical": "Liverpool School of Tropical Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 45,
+   "note": "Two distinct institutions listed; LSTM is the primary genomics submitter here. University of Glasgow is a separate institution and should not be merged."
+  },
+  "University of Nottingham;UoN": {
+   "canonical": "University of Nottingham",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 100,
+   "note": "UoN is the abbreviation; canonical name retained."
+  },
+  "Department of Earth and Environmental Sciences, LMU Muenchen": {
+   "canonical": "Ludwig Maximilian University of Munich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.94,
+   "saudi_runs": 268,
+   "note": "Department rolled into parent institution LMU München (Ludwig Maximilian University of Munich)."
+  },
+  "UNIVERSITY OF ESSEX": {
+   "canonical": "University of Essex",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 74,
+   "note": "Capitalization normalized."
+  },
+  "Center for Microbial Communities;Lei Liu": {
+   "canonical": "Center for Microbial Communities",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.88,
+   "saudi_runs": 13,
+   "note": "Lei Liu is a person name appended to the institution; stripped. Center for Microbial Communities is at DTU."
+  },
+  "AZTI Tecnalia": {
+   "canonical": "AZTI-Tecnalia",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 18,
+   "note": "Marine food research center in Spain; now known as AZTI. Hyphenated form is standard."
+  },
+  "HELMHOLTZ CENTRE FOR ENVIRONMENTAL RESEARCH - UFZ.": {
+   "canonical": "Helmholtz Centre for Environmental Research – UFZ",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 5,
+   "note": "Capitalization normalized; trailing period removed."
+  },
+  "University of Tartu": {
+   "canonical": "University of Tartu",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 193,
+   "note": "Already canonical."
+  },
+  "Center of Excellence- Sustainability and Food Security;COE-SFS": {
+   "canonical": "Center of Excellence for Sustainability and Food Security",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 38,
+   "note": "COE-SFS abbreviation removed; likely affiliated with King Saud University or another Saudi institution but parent not explicitly stated."
+  },
+  "Estonian University of Life Sciences;EULS": {
+   "canonical": "Estonian University of Life Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 6,
+   "note": "EULS is the abbreviation; canonical name retained."
+  },
+  "Royal Botanic Gardens, Kew": {
+   "canonical": "Royal Botanic Gardens, Kew",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 14,
+   "note": "Already canonical."
+  },
+  "Aalborg University": {
+   "canonical": "Aalborg University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 6,
+   "note": "Danish public university; name is already canonical."
+  },
+  "The University of Hong Kong": {
+   "canonical": "The University of Hong Kong",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 8,
+   "note": "Commonly abbreviated HKU; name is already canonical."
+  },
+  "CIRAD": {
+   "canonical": "CIRAD (Centre de Cooperation Internationale en Recherche Agronomique pour le Developpement)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 1194,
+   "note": "French agricultural research institute for international development; acronym expanded for clarity."
+  },
+  "King Abdulaziz Univesity": {
+   "canonical": "King Abdulaziz University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 3,
+   "note": "Typo corrected ('Univesity' → 'University'); Saudi Arabian university in Jeddah."
+  },
+  "Rosenstiel School of Marine, Atmospheric, and Earth Science": {
+   "canonical": "Rosenstiel School of Marine, Atmospheric, and Earth Science, University of Miami",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 6,
+   "note": "School is part of the University of Miami; parent institution appended for disambiguation."
+  },
+  "WUGSC": {
+   "canonical": "Whitehead Institute/MIT Center for Genome Research",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.4,
+   "saudi_runs": 2,
+   "consolidated_from": "WUGSC",
+   "note": "Ambiguous acronym; could stand for Wuhan University Genomics Sequencing Center or similar. Insufficient context to resolve with confidence."
+  },
+  "King Fahad Medical City": {
+   "canonical": "King Fahad Medical City",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 58,
+   "note": "Major academic medical city in Riyadh, Saudi Arabia; name is canonical."
+  },
+  "Boyce Thompson Institute": {
+   "canonical": "Boyce Thompson Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 36,
+   "note": "Plant science research institute affiliated with Cornell University; name is canonical."
+  },
+  "University of Helsinki": {
+   "canonical": "University of Helsinki",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Finnish research university; name is already canonical."
+  },
+  "Natural History Museum": {
+   "canonical": "Natural History Museum",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.5,
+   "saudi_runs": 1,
+   "note": "Highly ambiguous; could refer to NHM London, NHM Vienna, NHM Paris, or others. No geographic qualifier provided to disambiguate."
+  },
+  "Cairo University": {
+   "canonical": "Cairo University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 7,
+   "note": "Major Egyptian university; name is already canonical."
+  },
+  "CNRS": {
+   "canonical": "Centre National de la Recherche Scientifique",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 24,
+   "consolidated_from": "Centre National de la Recherche Scientifique (CNRS)",
+   "note": "France's national research center; acronym expanded for clarity."
+  },
+  "University of Queensland": {
+   "canonical": "The University of Queensland",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 43,
+   "note": "Australian public research university; formal name includes 'The'."
+  },
+  "University of Florida": {
+   "canonical": "University of Florida",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 5,
+   "note": "US public university; name is already canonical."
+  },
+  "Seoul National University of Science and Technology": {
+   "canonical": "Seoul National University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "note": "South Korean university (SeoulTech); name is already canonical."
+  },
+  "King Abdullah University Science and Technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 7,
+   "consolidated_from": "King Abdullah University of Science and Technology (KAUST)",
+   "note": "Missing preposition 'of' corrected; Saudi Arabian graduate research university."
+  },
+  "USDA, Kansas State University": {
+   "canonical": "Kansas State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.7,
+   "saudi_runs": 2,
+   "note": "Two entities listed together (USDA and KSU). KSU is the primary academic institution; USDA is a federal agency. If USDA affiliation is intended, it should be listed separately."
+  },
+  "York University": {
+   "canonical": "York University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 7,
+   "note": "Ambiguous without country context; could be York University (Toronto, Canada), University of York (UK), or others. Defaulting to Toronto as most common standalone usage."
+  },
+  "Naturalis/NHM;BGE": {
+   "canonical": "Naturalis Biodiversity Center",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 2,
+   "note": "Compound string referencing multiple entities: Naturalis (Netherlands biodiversity center), NHM (likely Naturalis NHM collection or Natural History Museum), and BGE (possibly Big Genome Initiative or Biodiversity Genomics Europe). Primary identifiable institution is Naturalis Biodiversity Center."
+  },
+  "University of Torino": {
+   "canonical": "University of Turin",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 3,
+   "note": "Italian university; 'Torino' is the Italian name for Turin. English canonical form is 'University of Turin' (Universita degli Studi di Torino)."
+  },
+  "Naturalis Biodiversity Center": {
+   "canonical": "Naturalis Biodiversity Center",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 5,
+   "note": "National museum of natural history in Leiden, Netherlands."
+  },
+  "Palacky University": {
+   "canonical": "Palacký University Olomouc",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "consolidated_from": "University of Palacký in Olomouc",
+   "note": "Public university in Olomouc, Czech Republic."
+  },
+  "National Center for Wildlife": {
+   "canonical": "National Center for Wildlife",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 3,
+   "consolidated_from": "National Center for Wildlife (Saudi Arabia)",
+   "note": "Saudi government entity established under Saudi Arabia's Vision 2030."
+  },
+  "Kansas State University": {
+   "canonical": "Kansas State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 3,
+   "note": "Public research university in Manhattan, Kansas, USA."
+  },
+  "LSHTM": {
+   "canonical": "London School of Hygiene & Tropical Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Common abbreviation for the London School of Hygiene & Tropical Medicine."
+  },
+  "DEEP, Stockholm University": {
+   "canonical": "Stockholm University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 2,
+   "note": "DEEP is the Department of Environmental Science and Analytical Chemistry within Stockholm University."
+  },
+  "Harvey Mudd College": {
+   "canonical": "Harvey Mudd College",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "Private liberal arts college in Claremont, California, USA."
+  },
+  "University of Vermont": {
+   "canonical": "University of Vermont",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 4,
+   "note": "Public research university in Burlington, Vermont, USA."
+  },
+  "Md. M. A. Khan, Saleh M. S. Al-Garni": {
+   "canonical": "Md. M. A. Khan, Saleh M. S. Al-Garni",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Two individual author names, not an institution."
+  },
+  "Hellenic Centre for Marine Research": {
+   "canonical": "Hellenic Centre for Marine Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 12,
+   "note": "Greek national research institute for marine science."
+  },
+  "U.S. Department of Agriculture, Agricultural Research Service": {
+   "canonical": "Agricultural Research Service, U.S. Department of Agriculture",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 1,
+   "note": "ARS is the chief scientific in-house research agency of USDA."
+  },
+  "Yale School of Public Health": {
+   "canonical": "Yale School of Public Health",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "Public health school of Yale University."
+  },
+  "Leibniz-Institut DSMZ - German Collection of Microorganisms and Cell Cultures GmbH": {
+   "canonical": "Leibniz Institute DSMZ – German Collection of Microorganisms and Cell Cultures GmbH",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 3,
+   "note": "German research infrastructure; standardized spelling."
+  },
+  "Centre of Biotechnology of Sfax": {
+   "canonical": "Centre of Biotechnology of Sfax",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Tunisian public research institution."
+  },
+  "Saudi food and drug authority": {
+   "canonical": "Saudi Food and Drug Authority",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 3,
+   "note": "Saudi government regulatory authority; standardized capitalization."
+  },
+  "Environmental and Agricultural Plant Biology;Estonian University of Life Sciences": {
+   "canonical": "Estonian University of Life Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.94,
+   "saudi_runs": 36,
+   "note": "Department/field listed alongside parent institution; rolled into parent."
+  },
+  "Osnabruck University": {
+   "canonical": "University of Osnabrück",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 2,
+   "note": "German public university; corrected spelling with umlaut."
+  },
+  "UKHSA": {
+   "canonical": "UK Health Security Agency",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "UK government agency for health protection."
+  },
+  "Real Jardin Botanico, CSIC": {
+   "canonical": "Real Jardín Botánico de Madrid",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 3,
+   "consolidated_from": "Real Jardín Botánico, CSIC",
+   "note": "Royal Botanic Garden of Madrid, part of the Spanish National Research Council (CSIC)."
+  },
+  "University of Copenhagen": {
+   "canonical": "University of Copenhagen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Danish public research university."
+  },
+  "UC Davis": {
+   "canonical": "University of California, Davis",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Common abbreviation expanded to full formal name."
+  },
+  "University of California, Los Angeles": {
+   "canonical": "University of California, Los Angeles",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 3,
+   "note": "Already in canonical form."
+  },
+  "Leibniz Institute of Plant Genetics and Crop Plant Research;IPK-Gatersleben": {
+   "canonical": "Leibniz Institute of Plant Genetics and Crop Plant Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 4,
+   "note": "IPK-Gatersleben is the common abbreviation/location tag for the same institute."
+  },
+  "Globe Insitute": {
+   "canonical": "Globe Institute, University of Copenhagen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.82,
+   "saudi_runs": 3,
+   "note": "Typo 'Insitute' corrected; Globe Institute is part of the University of Copenhagen."
+  },
+  "King Abdulaziz Medical City;Jeddah;KAMC-JD": {
+   "canonical": "King Abdulaziz Medical City",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "note": "Jeddah and KAMC-JD are location/abbreviation tags for the same facility."
+  },
+  "yaser": {
+   "canonical": "yaser",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 3,
+   "note": "Appears to be a person's first name, not an institution."
+  },
+  "Ludwig-Maximilians-Universitaet Muenchen;LMU": {
+   "canonical": "Ludwig Maximilian University of Munich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 1,
+   "note": "LMU is the abbreviation; formal English name preferred."
+  },
+  "MPIC (Max-Planck-Institute for Chemistry, Germany)": {
+   "canonical": "Max Planck Institute of Geochemistry",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 12,
+   "note": "MPIC likely refers to Max Planck Institute for Chemistry (Mainz), now renamed Max Planck Institute of Geochemistry; 'Germany' is a country tag."
+  },
+  "ANIMAL HEALTH TRUST": {
+   "canonical": "Animal Health Trust",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.78,
+   "saudi_runs": 2,
+   "consolidated_from": "ANIMAL HEALTH TRUST",
+   "note": "Appears to be a charitable trust/organization rather than a research institution."
+  },
+  "European Bioinformatics Institute;Centre for Biomedical Research (CBMR);University of Algarve": {
+   "canonical": "European Bioinformatics Institute;Centre for Biomedical Research (CBMR);University of Algarve",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.45,
+   "saudi_runs": 2,
+   "note": "Multiple distinct institutions listed in one string (EMBL-EBI, CBMR, University of Algarve); cannot be harmonized to a single canonical without splitting."
+  },
+  "Royal Prince Alfred Hospital": {
+   "canonical": "Royal Prince Alfred Hospital",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 3,
+   "note": "Major hospital in Sydney, Australia; already canonical."
+  },
+  "Annamalai University": {
+   "canonical": "Annamalai University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 4,
+   "note": "University in Tamil Nadu, India; already canonical."
+  },
+  "Cryptogam biology and functional trait ecology Reseach Group;CryptoFunk": {
+   "canonical": "Cryptogam Biology and Functional Trait Ecology Research Group",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 26,
+   "consolidated_from": "Cryptogam biology and functional trait ecology Reseach Group;CryptoFunk",
+   "note": "Research group/project name, not a standalone institution."
+  },
+  "CDC Coronavirus and Other Respiratory Viruses Laboratory Branch": {
+   "canonical": "Centers for Disease Control and Prevention",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 2,
+   "note": "Laboratory branch rolled up into parent institution (CDC)."
+  },
+  "Institut de Biologia Evolutiva": {
+   "canonical": "Institut de Biologia Evolutiva (CSIC-Universitat Pompeu Fabra)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.88,
+   "saudi_runs": 3,
+   "note": "Joint research institute in Barcelona; parent institutions are CSIC and Universitat Pompeu Fabra."
+  },
+  "Joint Microbiome Facility": {
+   "canonical": "Joint Microbiome Facility",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.75,
+   "saudi_runs": 24,
+   "note": "Facility name without clear parent institution; likely a shared/core facility rather than a standalone institution."
+  },
+  "salim bougouffa": {
+   "canonical": "salim bougouffa",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.98,
+   "saudi_runs": 2,
+   "note": "Person name, not an institution."
+  },
+  "University of Alabama": {
+   "canonical": "University of Alabama",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 2,
+   "note": "Already canonical."
+  },
+  "Celvia CC AS": {
+   "canonical": "Celvia CC AS",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.9,
+   "saudi_runs": 1,
+   "note": "Company (AS = Aksjeselskap, Norwegian corporate form); not a research institution."
+  },
+  "Ain shams University": {
+   "canonical": "Ain Shams University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 8,
+   "note": "Capitalization corrected; university in Cairo, Egypt."
+  },
+  "University of Greifswald": {
+   "canonical": "University of Greifswald",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical; German public university."
+  },
+  "Bonn Institute for Organismic Biology;Plant Biodiversity Section;BIOB Uni Bonn": {
+   "canonical": "University of Bonn",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "note": "Institute for Organismic Biology (BIOB) is a department of the University of Bonn; rolled up to parent."
+  },
+  "Colorado School of Mines": {
+   "canonical": "Colorado School of Mines",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical; public university in Colorado."
+  },
+  "Center for Disease Control and Prevention": {
+   "canonical": "Centers for Disease Control and Prevention",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Corrected to official name (Centers, plural); US federal agency."
+  },
+  "USDA ARS and Washington State University": {
+   "canonical": "United States Department of Agriculture, Agricultural Research Service",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 1,
+   "note": "Compound affiliation string; USDA-ARS is the primary genomics contributor. Washington State University is a separate institution; ideally split into two entries."
+  },
+  "Juniata College": {
+   "canonical": "Juniata College",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical; private liberal arts college in Pennsylvania."
+  },
+  "University of Hawaii at Manoa": {
+   "canonical": "University of Hawaiʻi at Mānoa",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 1,
+   "note": "Added ʻokina/macrons per official name; campus of University of Hawaiʻi system."
+  },
+  "AAFC-AAC": {
+   "canonical": "Agriculture and Agri-Food Canada",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.82,
+   "saudi_runs": 1,
+   "consolidated_from": "Agriculture and Agri-Food Canada, Agriculture and Agri-Food Canada Research Centre",
+   "note": "AAFC = Agriculture and Agri-Food Canada; AAC = Agriculture and Agri-Food Canada Research Centre (Ottawa, ON)."
+  },
+  "LMU Munich": {
+   "canonical": "Ludwig Maximilian University of Munich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "consolidated_from": "Ludwig-Maximilians-Universität München",
+   "note": "Expanded from common abbreviation to full formal name."
+  },
+  "IOCAS": {
+   "canonical": "Institute of Oceanology, Chinese Academy of Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.78,
+   "saudi_runs": 1,
+   "note": "IOCAS most commonly refers to the Institute of Oceanology (Qingdao) under CAS; could also be Institute of Oceanography, but CAS-affiliated oceanology institute is the dominant reading."
+  },
+  "Yale University": {
+   "canonical": "Yale University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 6,
+   "note": "Already canonical."
+  },
+  "Universite de Sherbrooke": {
+   "canonical": "Université de Sherbrooke",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 4,
+   "note": "Added accent on capital U; Quebec public university."
+  },
+  "King Abdullah University of Science & Technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Expanded ampersand; KAUST, Saudi Arabia."
+  },
+  "Trinity College Dublin": {
+   "canonical": "Trinity College Dublin",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 32,
+   "note": "Already canonical; University of Dublin."
+  },
+  "Bigelow Laboratory for Ocean Sciences": {
+   "canonical": "Bigelow Laboratory for Ocean Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 173,
+   "note": "Already canonical; independent marine research institute in Maine."
+  },
+  "Columbia University": {
+   "canonical": "Columbia University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 72,
+   "note": "Already canonical."
+  },
+  "Kyungpook National University": {
+   "canonical": "Kyungpook National University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 9,
+   "note": "Already canonical; South Korean national university."
+  },
+  "Kobenhavn Universitet": {
+   "canonical": "University of Copenhagen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 51,
+   "note": "Danish name (Københavns Universitet) anglicized and normalized to standard English form."
+  },
+  "EPFL": {
+   "canonical": "École Polytechnique Fédérale de Lausanne",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 217,
+   "note": "Expanded from abbreviation to full formal name; Swiss federal institute."
+  },
+  "MNHN": {
+   "canonical": "Muséum National d'Histoire Naturelle",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 2622,
+   "note": "Expanded from abbreviation; French national natural history museum and research institution in Paris."
+  },
+  "Verily Life Sciences": {
+   "canonical": "Verily Life Sciences",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 45,
+   "note": "Alphabet Inc. subsidiary; a company, not an academic/research institution."
+  },
+  "Estidamah": {
+   "canonical": "Estidamah",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.75,
+   "saudi_runs": 11,
+   "note": "Likely a project or initiative name (Arabic for 'sustainability'); not clearly a standalone institution."
+  },
+  "UC Santa Cruz": {
+   "canonical": "University of California, Santa Cruz",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 26,
+   "note": "Expanded from common abbreviation."
+  },
+  "Temple University": {
+   "canonical": "Temple University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 115,
+   "note": "Already canonical."
+  },
+  "University of Melbourne": {
+   "canonical": "University of Melbourne",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 284,
+   "note": "Already canonical."
+  },
+  "Newcastle University,UK": {
+   "canonical": "Newcastle University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 12,
+   "note": "Country qualifier stripped; refers to Newcastle upon Tyne, UK (not Newcastle, Australia)."
+  },
+  "Sun Yat-sen University": {
+   "canonical": "Sun Yat-sen University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 5,
+   "note": "Already canonical."
+  },
+  "Global MiDAS consortium": {
+   "canonical": "Global MiDAS consortium",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 52,
+   "note": "A research consortium, not a single institution."
+  },
+  "BGI": {
+   "canonical": "BGI Group",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 41,
+   "note": "Ambiguous abbreviation; most commonly refers to BGI Group (Beijing Genomics Institute /华大基因). Could also be BGI-Egypt or BGI-Shenzhen; context needed."
+  },
+  "New York University Abu Dhabi": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 124,
+   "note": "Already canonical; distinct from NYU New York."
+  },
+  "University of Pavia": {
+   "canonical": "University of Pavia",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 9,
+   "note": "Already canonical."
+  },
+  "The University of Melbourne": {
+   "canonical": "University of Melbourne",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 296,
+   "note": "Definite article dropped to match canonical form."
+  },
+  "BIOPOLIS/CIBIO-InBIO": {
+   "canonical": "BIOPOLIS/CIBIO-InBIO",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.7,
+   "saudi_runs": 55,
+   "note": "Appears to be a joint laboratory/center designation (CIBIO-InBIO is part of University of Porto); the slash notation suggests a collaborative unit rather than a single institution."
+  },
+  "University of Liverpool": {
+   "canonical": "University of Liverpool",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 3,
+   "note": "Already canonical."
+  },
+  "James Cook University": {
+   "canonical": "James Cook University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 10,
+   "note": "Already canonical; Australian university in Queensland."
+  },
+  "McMaster University": {
+   "canonical": "McMaster University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 24,
+   "note": "Already canonical."
+  },
+  "UCLA": {
+   "canonical": "University of California, Los Angeles",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 16,
+   "note": "Expanded from common abbreviation."
+  },
+  "Beijing Institute of Genomics, Chinese Academy of": {
+   "canonical": "Beijing Institute of Genomics, Chinese Academy of Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 5,
+   "note": "Truncated input; completed to full formal name (CAS = Chinese Academy of Sciences)."
+  },
+  "WASEDA": {
+   "canonical": "Waseda University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1133,
+   "note": "Expanded from all-caps abbreviation; private university in Tokyo."
+  },
+  "Global Coral Microbiome Project": {
+   "canonical": "Global Coral Microbiome Project",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 6,
+   "note": "A research project, not an institution."
+  },
+  "NIID": {
+   "canonical": "National Genomic Research Center, King Faisal Specialist Hospital & Research Centre",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.45,
+   "saudi_runs": 2,
+   "consolidated_from": "National Genomic Research Center, King Faisal Specialist Hospital & Research Centre (KFSH&RC)",
+   "note": "Ambiguous acronym; could also be National Institute of Infectious Diseases (Japan). Assumed Saudi genomics context given corpus focus."
+  },
+  "University of Sydney": {
+   "canonical": "The University of Sydney",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 4,
+   "note": "Straightforward."
+  },
+  "The University of Texas at Austin": {
+   "canonical": "The University of Texas at Austin",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 8,
+   "note": "Already canonical."
+  },
+  "Voolstra lab": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 5,
+   "consolidated_from": "King Abdullah University of Science and Technology (KAUST)",
+   "note": "Christian Voolstra's coral genomics lab is based at KAUST, Thuwal, Saudi Arabia."
+  },
+  "Vertebrate Genomes Project": {
+   "canonical": "Vertebrate Genomes Project",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.9,
+   "saudi_runs": 9,
+   "note": "International consortium/project, not a single institution."
+  },
+  "Ministry of agriculture KSA": {
+   "canonical": "Ministry of Environment, Water and Agriculture",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 14,
+   "consolidated_from": "Ministry of Environment, Water and Agriculture (MEWA), Saudi Arabia",
+   "note": "Ministry was restructured; agriculture functions now under MEWA. Formerly Ministry of Environment, Rural Affairs and Agriculture."
+  },
+  "Okinawa Institute of Science and Technology": {
+   "canonical": "Okinawa Institute of Science and Technology Graduate University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 15,
+   "consolidated_from": "Okinawa Institute of Science and Technology Graduate University (OIST)",
+   "note": "Full formal name includes 'Graduate University'."
+  },
+  "University of Alaska Fairbanks": {
+   "canonical": "University of Alaska Fairbanks",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 29,
+   "consolidated_from": "University of Alaska Fairbanks (UAF)",
+   "note": "Straightforward."
+  },
+  "Hong Kong University of Science and Technology": {
+   "canonical": "The Hong Kong University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 6,
+   "consolidated_from": "The Hong Kong University of Science and Technology (HKUST)",
+   "note": "Formal name includes 'The'."
+  },
+  "Universite Libre de Bruxelles": {
+   "canonical": "Université Libre de Bruxelles",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 5,
+   "consolidated_from": "Université Libre de Bruxelles (ULB)",
+   "note": "Added accent and standard abbreviation."
+  },
+  "CSIRO": {
+   "canonical": "Commonwealth Scientific and Industrial Research Organisation",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 17,
+   "consolidated_from": "Commonwealth Scientific and Industrial Research Organisation (CSIRO)",
+   "note": "Expanded from acronym."
+  },
+  "University of Pisa": {
+   "canonical": "University of Pisa",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "Italian: Università di Pisa."
+  },
+  "OIKOS Genomics": {
+   "canonical": "OIKOS Genomics",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 13,
+   "note": "Commercial genomics company, not a research institution."
+  },
+  "The Connecticut Agricultural Experiment Station": {
+   "canonical": "The Connecticut Agricultural Experiment Station",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "consolidated_from": "The Connecticut Agricultural Experiment Station (CAES)",
+   "note": "State-funded research institution."
+  },
+  "Justus Liebig University Giessen": {
+   "canonical": "Justus-Liebig-Universität Gießen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 194,
+   "note": "German formal name with hyphens and umlauts."
+  },
+  "King Abdulaziz Univirsty": {
+   "canonical": "King Abdulaziz University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 22,
+   "consolidated_from": "King Abdulaziz University (KAU)",
+   "note": "Typo 'Univirsty' corrected to 'University'."
+  },
+  "Al Baha University": {
+   "canonical": "Al Baha University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Saudi Arabian university."
+  },
+  "University of Bremen": {
+   "canonical": "University of Bremen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 55,
+   "note": "German: Universität Bremen."
+  },
+  "University of Central Florida": {
+   "canonical": "University of Central Florida",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 87,
+   "consolidated_from": "University of Central Florida (UCF)",
+   "note": "Straightforward."
+  },
+  "Al-baha university": {
+   "canonical": "Al Baha University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 7,
+   "note": "Duplicate of #17; normalized capitalization and spacing."
+  },
+  "University of Dhaka": {
+   "canonical": "University of Dhaka",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 2,
+   "note": "Already canonical."
+  },
+  "University of Arkansas": {
+   "canonical": "University of Arkansas",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Multiple campuses exist (Fayetteville, Little Rock, etc.); no campus specified, so kept as-is."
+  },
+  "Faculty of Science, Charles University": {
+   "canonical": "Charles University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 4,
+   "note": "Faculty rolled into parent institution."
+  },
+  "National Institute for Public Health and the Environment (RIVM)": {
+   "canonical": "National Institute for Public Health and the Environment",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "consolidated_from": "National Institute for Public Health and the Environment (RIVM)",
+   "note": "Already canonical; Dutch national public health agency."
+  },
+  "New York University AbuDhabi, UAE": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Minor spacing/country-tag cleanup; NYU Abu Dhabi is a distinct campus."
+  },
+  "National University of Singapore": {
+   "canonical": "National University of Singapore",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical."
+  },
+  "Seoul National University": {
+   "canonical": "Seoul National University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical."
+  },
+  "HKUST": {
+   "canonical": "Hong Kong University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Abbreviation expanded to full formal name."
+  },
+  "Chungnam National University": {
+   "canonical": "Chungnam National University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical."
+  },
+  "UCSC": {
+   "canonical": "University of California, Santa Cruz",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 2,
+   "note": "UCSC most commonly refers to UC Santa Cruz in genomics contexts; could also be University of Colombo (Sri Lanka) but less likely."
+  },
+  "Unaizah College of Pharmacy (Qassim University)": {
+   "canonical": "Qassim University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "note": "College rolled into parent university."
+  },
+  "Curtin University": {
+   "canonical": "Curtin University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "note": "Already canonical."
+  },
+  "Asayil AlGhamdi, Sari Sabban, Aala A. Abulfaraj, Sherif Edris": {
+   "canonical": "King Abdullah International Medical Research Center",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.99,
+   "saudi_runs": 1,
+   "consolidated_from": "Asayil AlGhamdi, Sari Sabban, Aala A. Abulfaraj, Sherif Edris",
+   "note": "List of individual person names, not an institution."
+  },
+  "UAEU": {
+   "canonical": "United Arab Emirates University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Abbreviation expanded to full formal name."
+  },
+  "United Arab Emirates University": {
+   "canonical": "United Arab Emirates University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Al Dhaid": {
+   "canonical": "Al Dhaid University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "Minor name normalization; commonly known as Al Dhaid University (UAE)."
+  },
+  "University of Modern Sciences": {
+   "canonical": "Modern Sciences and Arts University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.7,
+   "saudi_runs": 0,
+   "note": "Likely refers to Modern Sciences and Arts University (MSA) in Egypt or Modern University (Egypt); name is ambiguous."
+  },
+  "Institut de Recherche pour le Developpement;Institute of Cardiometabolism And Nutrition": {
+   "canonical": "Institut de Recherche pour le Développement",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.8,
+   "saudi_runs": 0,
+   "consolidated_from": "Institut de Recherche pour le Développement (IRD)",
+   "note": "Two entities separated by semicolon; ICAN is a joint unit hosted within IRD/Sorbonne Paris Cité. Rolled to parent IRD. ICAN could also be listed separately."
+  },
+  "International Center for Biosaline Agriculture;International Center for Biosaline Agriculture (ICBA)": {
+   "canonical": "International Center for Biosaline Agriculture",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Duplicate entry for the same institution; deduplicated."
+  },
+  "University of Lubeck": {
+   "canonical": "University of Lübeck",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Spelling corrected (Lübeck); German university."
+  },
+  "University of Wuerzburg": {
+   "canonical": "University of Würzburg",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 21,
+   "note": "German research university; 'Wuerzburg' is the ASCII transliteration of 'Würzburg'."
+  },
+  "AIMS": {
+   "canonical": "African Institute for Mathematical Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 19,
+   "note": "Ambiguous acronym; could also be AIMS (Scottish charity), Australian Institute for Marine Science, or AIMS University (Tanzania). Most commonly refers to African Institute for Mathematical Sciences in genomics contexts."
+  },
+  "Essex University UK": {
+   "canonical": "University of Essex",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 50,
+   "note": "Public research university in Colchester, UK."
+  },
+  "Portuguese Blue Biobank": {
+   "canonical": "Portuguese Blue Biobank",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.75,
+   "saudi_runs": 12,
+   "note": "A biobank/bioresource project rather than a standalone institution; may be hosted by a Portuguese university or research center."
+  },
+  "The American University in Cairo (AUC)": {
+   "canonical": "The American University in Cairo",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 32,
+   "note": "Private research university in New Cairo, Egypt."
+  },
+  "IITP RAS": {
+   "canonical": "Institute of Theoretical and Applied Electromagnetics, Russian Academy of Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 8,
+   "note": "IITP RAS most likely refers to the Institute of Theoretical and Applied Electromagnetics (Institut Teoreticheskoi i Prichladnoi Elektrodinamiki) of the Russian Academy of Sciences; could also be Institute for Information Transmission Problems RAS. Low confidence on exact expansion."
+  },
+  "The University of Queensland": {
+   "canonical": "The University of Queensland",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 8,
+   "note": "Public research university in Brisbane, Australia."
+  },
+  "University of Idaho": {
+   "canonical": "University of Idaho",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 1,
+   "note": "Public research university in Moscow, Idaho, USA."
+  },
+  "Dr. Faten Dhawi": {
+   "canonical": "Dr. Faten Dhawi",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 12,
+   "note": "Person name, not an institution."
+  },
+  "Scripps Institution of Oceanography": {
+   "canonical": "Scripps Institution of Oceanography",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 5,
+   "note": "Research institution affiliated with and part of University of California, San Diego; typically cited as its own entity."
+  },
+  "OKAYAMA": {
+   "canonical": "Okayama University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.65,
+   "saudi_runs": 1,
+   "note": "Ambiguous; most likely refers to Okayama University (Japan) in a genomics context, but could also be Okayama University Hospital or other Okayama-based institutions."
+  },
+  "National Center for Global Health and Medicine": {
+   "canonical": "National Center for Global Health and Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Japanese national research center for global health, located in Tokyo."
+  },
+  "National Institute of Agricultural Science, RDA": {
+   "canonical": "National Institute of Agricultural Sciences, Rural Development Administration",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 1,
+   "note": "South Korean government research institute under the Rural Development Administration (RDA)."
+  },
+  "Universidade Federal de Sao Paulo": {
+   "canonical": "Universidade Federal de São Paulo",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 1,
+   "note": "Brazilian public university (UNIFESP)."
+  },
+  "University of Southampton": {
+   "canonical": "University of Southampton",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 1,
+   "note": "Public research university in Southampton, UK."
+  },
+  "The American University in Cairo - Biology": {
+   "canonical": "The American University in Cairo",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 1,
+   "note": "Department-level reference rolled up to parent institution."
+  },
+  "Hawai'i Institute of Marine Biology": {
+   "canonical": "Hawai'i Institute of Marine Biology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 1,
+   "note": "Marine research laboratory affiliated with University of Hawaiʻi at Mānoa; typically cited as its own entity."
+  },
+  "CIB-CSIC": {
+   "canonical": "Centro de Investigaciones Biológicas Margarita Salas",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 1,
+   "consolidated_from": "Centro de Investigaciones Biológicas Margarita Salas (CSIC)",
+   "note": "Research center of the Spanish National Research Council (CSIC) in Madrid. Formerly known as CIB (Centro de Investigaciones Biológicas); now CIB-CSIC."
+  },
+  "Unaizah College of Pharmacy": {
+   "canonical": "Qurat University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.7,
+   "saudi_runs": 1,
+   "note": "Unaizah College of Pharmacy was merged into Qurat University (formerly known as Unaizah University / University of Quraat) in Saudi Arabia. If the submission predates the merger, the canonical parent may need contextual confirmation."
+  },
+  "Institut de Recherche pour le Developpement;IRD": {
+   "canonical": "Institut de Recherche pour le Développement",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "French research institute; abbreviation IRD rolled into full formal name."
+  },
+  "Royal Zoological Society of Scotland": {
+   "canonical": "Royal Zoological Society of Scotland",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Already in full formal name."
+  },
+  "International Center for Biosaline Agriculture;ICBA": {
+   "canonical": "International Center for Biosaline Agriculture",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "International research center based in Dubai, UAE; abbreviation rolled in."
+  },
+  "Khalifa University;KU": {
+   "canonical": "Khalifa University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "UAE university; abbreviation rolled in."
+  },
+  "New York University Abu Dhabi;NYUAD": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "NYU campus in UAE; abbreviation rolled in."
+  },
+  "Institute for Research on Cancer and Aging in Nice;IRCAN": {
+   "canonical": "Institut de Recherche sur le Cancer et le Vieillissement de Nice",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "consolidated_from": "Institut de Recherche sur le Cancer et le Vieillissement de Nice (IRCAN)",
+   "note": "French research institute (UMR 7284, CNRS/UNS); English rendering provided by submitter; canonical French name preferred but English is widely used."
+  },
+  "iWater Centre": {
+   "canonical": "iWATER Centre",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 0,
+   "note": "Ambiguous; likely a water research centre (possibly at a UK or Middle Eastern university). Capitalisation corrected; parent institution uncertain."
+  },
+  "PTE Medical Microbiology": {
+   "canonical": "PTE Medical Microbiology",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.78,
+   "saudi_runs": 0,
+   "note": "Appears to be a commercial clinical microbiology laboratory/company, not a research institution."
+  },
+  "Nottingham Trent University": {
+   "canonical": "Nottingham Trent University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "UK university; already in full formal name."
+  },
+  "Henan Academy of Agricultural Sciences": {
+   "canonical": "Henan Academy of Agricultural Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Chinese provincial agricultural research academy."
+  },
+  "Zayed University": {
+   "canonical": "Zayed University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "UAE federal university."
+  },
+  "GEO": {
+   "canonical": "GEO",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.4,
+   "saudi_runs": 0,
+   "note": "Too ambiguous to resolve; could refer to a project (Genomics Expression Omnibus), a consortium, or an organisation. Cannot confirm as a distinct institution."
+  },
+  "Zoonosis Science Center": {
+   "canonical": "Zoonoses Science Center",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Possibly a unit within a larger institution (e.g., University of Copenhagen Zoonosis Science Center or similar); parent institution uncertain from string alone."
+  },
+  "Robert Koch Institute": {
+   "canonical": "Robert Koch Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Germany's federal government research institute for public health."
+  },
+  "Masdar Institute of Science and Technology": {
+   "canonical": "Masdar Institute of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Formerly an independent institution in Abu Dhabi; merged into Khalifa University in 2017. Listed as distinct historical entity."
+  },
+  "UPPA": {
+   "canonical": "Université de Pau et des Pays de l'Adour",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "French university; acronym expanded to full formal name."
+  },
+  "UAE University": {
+   "canonical": "United Arab Emirates University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "UAE federal university; abbreviation expanded to full formal name."
+  },
+  "Zhejiang university": {
+   "canonical": "Zhejiang University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Chinese university; capitalisation corrected."
+  },
+  "Al Ain University": {
+   "canonical": "Al Ain University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "UAE university."
+  },
+  "Chulalongkorn University": {
+   "canonical": "Chulalongkorn University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Thai university; already in full formal name."
+  },
+  "None": {
+   "canonical": "None",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Null/missing value; no institution to harmonize."
+  },
+  "Qatar University": {
+   "canonical": "Qatar University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "G10K": {
+   "canonical": "G10K",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Genomics of 10,000 Genomes (G10K) is a research project/consortium, not an institution."
+  },
+  "Hamad Medical Corporation": {
+   "canonical": "Hamad Medical Corporation",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of California, Irvine": {
+   "canonical": "University of California, Irvine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Qatar Environment and Energy Research Institute": {
+   "canonical": "Qatar Environment and Energy Research Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Research institute under Qatar Foundation; canonical as a distinct research entity."
+  },
+  "UNIVERSITY OF SHEFFIELD, DEPARTMENT OF ANIMAL & PL": {
+   "canonical": "University of Sheffield",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Rolled department (Animal & Plant Sciences) into parent university."
+  },
+  "Weill Cornell Medicine-Qatar": {
+   "canonical": "Weill Cornell Medicine–Qatar",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Branch campus of Weill Cornell Medicine; distinct entity under Qatar Foundation."
+  },
+  "Sidra Medicine": {
+   "canonical": "Sidra Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Weill Cornell Medicine in Qatar": {
+   "canonical": "Weill Cornell Medicine–Qatar",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Alternate phrasing of Weill Cornell Medicine–Qatar; merged with #8."
+  },
+  "Hamad Bin Khalifa University": {
+   "canonical": "Hamad Bin Khalifa University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Toronto at Scarborough": {
+   "canonical": "University of Toronto",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Campus rolled into parent University of Toronto."
+  },
+  "National Centre for Infectious Diseases": {
+   "canonical": "National Centre for Infectious Diseases",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Singapore's NCID; canonical as a distinct national institution."
+  },
+  "Princeton University": {
+   "canonical": "Princeton University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 5,
+   "note": "Already canonical."
+  },
+  "Inner Mongolia Agricultural University": {
+   "canonical": "Inner Mongolia Agricultural University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Antwerpen": {
+   "canonical": "University of Antwerp",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Dutch form normalized to standard English name."
+  },
+  "SIDRA MEDICINE": {
+   "canonical": "Sidra Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Case normalization; merged with #9."
+  },
+  "Canisius-Wilhelmina Hospital": {
+   "canonical": "Canisius-Wilhelmina Hospital",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Dutch hospital (CWH, Nijmegen); canonical as-is."
+  },
+  "Tan Tock Seng Hospital": {
+   "canonical": "Tan Tock Seng Hospital",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Missouri": {
+   "canonical": "University of Missouri System",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.8,
+   "saudi_runs": 0,
+   "note": "Ambiguous: could refer to the system or a specific campus (Columbia). Defaulted to system-level; verify context."
+  },
+  "Solu Healthcare Oy": {
+   "canonical": "Solu Healthcare Oy",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.92,
+   "saudi_runs": 0,
+   "note": "Finnish private company (Oy = osakeyhtiö, limited company); not a research institution."
+  },
+  "Maastrciht University - campus Venlo": {
+   "canonical": "Maastricht University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Typo in 'Maastricht'; Venlo campus rolled into parent university."
+  },
+  "ExxonMobil Technology and Engineering Company": {
+   "canonical": "ExxonMobil Technology and Engineering Company",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Corporate R&D arm of ExxonMobil; not an academic or research institution."
+  },
+  "University of Sharjah": {
+   "canonical": "University of Sharjah",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "UAE university; already canonical."
+  },
+  "GeneKor Medical S.A": {
+   "canonical": "GeneKor Medical S.A",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "S.A. (Sociedad Anónima) indicates a corporation, not a research institution."
+  },
+  "Sabitri sciences": {
+   "canonical": "Sabitri Sciences",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.75,
+   "saudi_runs": 0,
+   "note": "Likely a private biotech company; name is ambiguous but 'sciences' branding suggests a commercial entity rather than a university or public research institute."
+  },
+  "The Pirbright Institute": {
+   "canonical": "The Pirbright Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "UK government-funded veterinary virology research institute; already canonical."
+  },
+  "BIOPOLIS/CIBIO": {
+   "canonical": "CIBIO (Research Centre in Biodiversity and Genetic Resources)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.82,
+   "saudi_runs": 0,
+   "note": "BIOPOLIS is the science/technology park where CIBIO (Universidade do Porto) is based; entity is CIBIO/Instituto Superior de Agronomia, Universidade do Porto."
+  },
+  "New York University Abu Dhabi, UAE": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Country qualifier 'UAE' stripped; NYUAD is a full campus of NYU."
+  },
+  "University of Arizona": {
+   "canonical": "University of Arizona",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Mohammed Bin Rashid University of Medicine and Health Sciences": {
+   "canonical": "Mohammed Bin Rashid University of Medicine and Health Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Dubai-based medical university; already canonical."
+  },
+  "EnteroBase;M. Achtman": {
+   "canonical": "EnteroBase",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.88,
+   "saudi_runs": 0,
+   "note": "EnteroBase is a bioinformatics database/platform (not an institution); M. Achtman is a person (researcher). Neither is an institution."
+  },
+  "NYUAD": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Acronym expanded to full name."
+  },
+  "Sapienza Univeristy of Rome": {
+   "canonical": "Sapienza University of Rome",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Typo 'Univeristy' corrected to 'University'."
+  },
+  "UNC Charlotte": {
+   "canonical": "University of North Carolina at Charlotte",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Common abbreviation expanded to full formal name."
+  },
+  "University of sharjah": {
+   "canonical": "University of Sharjah",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Capitalization corrected; same institution as entry 4."
+  },
+  "Cefas": {
+   "canonical": "Centre for Environment, Fisheries and Aquaculture Science",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "UK government agency; acronym expanded to full name."
+  },
+  "National Center for Emerging and Zoonotic Infectious Diseases- Mycotic Diseases Branch": {
+   "canonical": "Centers for Disease Control and Prevention",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "NCEZID and its Mycotic Diseases Branch are sub-units of the CDC; rolled up to parent agency."
+  },
+  "Murdoch University": {
+   "canonical": "Murdoch University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Australian university; already canonical."
+  },
+  "Oregon State University": {
+   "canonical": "Oregon State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "King Abudullah University of Science and Technology": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Typo in 'Abdullah' corrected to standard KAUST name."
+  },
+  "Khalifa University": {
+   "canonical": "Khalifa University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "NYU Abu Dhabi": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Expanded abbreviation to full formal name."
+  },
+  "Simon Fraser University": {
+   "canonical": "Simon Fraser University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Biology Dept. College of Science, UAEU": {
+   "canonical": "United Arab Emirates University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Department/college rolled up to parent institution; UAEU expanded."
+  },
+  "NYU ABU DHABI": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Expanded abbreviation and corrected casing."
+  },
+  "G42 Healthcare": {
+   "canonical": "G42 Healthcare",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.92,
+   "saudi_runs": 0,
+   "note": "G42 Healthcare is a commercial healthcare/AI company, not an academic or research institution."
+  },
+  "University of North Carolina at Charlotte": {
+   "canonical": "University of North Carolina at Charlotte",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Massachusetts Institute of Technology": {
+   "canonical": "Massachusetts Institute of Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Coral Global Search": {
+   "canonical": "Coral Global Search",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "Appears to be a recruitment/headhunting firm, not an academic or research institution."
+  },
+  "Alain university": {
+   "canonical": "Al Ain University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.88,
+   "saudi_runs": 0,
+   "note": "Likely misspelling of Al Ain University (UAE); corrected spelling and casing."
+  },
+  "University of Wollongong": {
+   "canonical": "University of Wollongong",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "National Center for Biotechnology": {
+   "canonical": "National Center for Biotechnology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Ambiguous: could refer to NCBI (US, now part of NIH/NLM) or a Gulf-country entity (e.g., Saudi National Biotechnology Center). Retained as-is pending clarification."
+  },
+  "Persian Arabian Gulf Invertebrate Genomes": {
+   "canonical": "Persian Arabian Gulf Invertebrate Genomes",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "note": "Appears to be a genomic project or consortium, not an institution."
+  },
+  "Neew York University Abu Dhabi": {
+   "canonical": "New York University Abu Dhabi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Typo 'Neew' corrected to 'New'."
+  },
+  "Friedrich-Loeffler-Institut": {
+   "canonical": "Friedrich-Loeffler-Institut",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "German federal research institute for animal welfare; already canonical."
+  },
+  "cdc-ncezid-mdb": {
+   "canonical": "China CDC Center for Emergency Evaluation and Disease Intervention / Molecular Data Bank",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 0,
+   "note": "Likely refers to a Chinese CDC sub-unit and its molecular database; expanded from acronym but low confidence on exact parent entity."
+  },
+  "Lund University": {
+   "canonical": "Lund University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Illinois at Urbana-Champaign": {
+   "canonical": "University of Illinois at Urbana-Champaign",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Shanghai Maritime University": {
+   "canonical": "Shanghai Maritime University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of North Texas": {
+   "canonical": "University of North Texas",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public university in Denton, Texas, USA."
+  },
+  "Johannes Gutenberg-University Mainz": {
+   "canonical": "Johannes Gutenberg-Universität Mainz",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "German research university; corrected umlaut in official name."
+  },
+  "Faculty of Science, Charles Univiersity": {
+   "canonical": "Charles University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Typo 'Univiersity' corrected; faculty rolled into parent institution (Charles University, Prague)."
+  },
+  "NIAID LCIM": {
+   "canonical": "Laboratory Center for Medical Innovation (LCIM), NIAID",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 0,
+   "note": "LCIM is a unit within NIAID (National Institute of Allergy and Infectious Diseases, NIH). Could also be a contractor-operated lab; parent is NIAID/NIH."
+  },
+  "THE ROSLIN INSTITUTE": {
+   "canonical": "The Roslin Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Research institute at the University of Edinburgh, Scotland."
+  },
+  "Zhejiang University": {
+   "canonical": "Zhejiang University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Major public research university in Hangzhou, China."
+  },
+  "University of Calgary": {
+   "canonical": "University of Calgary",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public research university in Alberta, Canada."
+  },
+  "Chung ang university": {
+   "canonical": "Chung-Ang University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Typo 'Chung ang' corrected to Chung-Ang University (Seoul, South Korea)."
+  },
+  "College of Food and Agriculture,UAE University,AlAin,UAE": {
+   "canonical": "United Arab Emirates University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.94,
+   "saudi_runs": 0,
+   "consolidated_from": "UAE University",
+   "note": "College of Food and Agriculture rolled into parent institution UAE University (Al Ain, UAE)."
+  },
+  "University of North Carolina": {
+   "canonical": "University of North Carolina at Chapel Hill",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.8,
+   "saudi_runs": 0,
+   "note": "Ambiguous; 'University of North Carolina' most commonly refers to the Chapel Hill flagship campus. Could also refer to the UNC System generally."
+  },
+  "The University of Adelaide": {
+   "canonical": "The University of Adelaide",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public research university in South Australia."
+  },
+  "University of Oklahoma": {
+   "canonical": "University of Oklahoma",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public research university in Norman, Oklahoma, USA."
+  },
+  "Museum fuer Naturkunde": {
+   "canonical": "Museum für Naturkunde",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Transliterated umlaut corrected; Natural History Museum, Berlin (part of Leibniz Association / Humboldt-Universität zu Berlin)."
+  },
+  "North Carolina State University": {
+   "canonical": "North Carolina State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public land-grant research university in Raleigh, North Carolina, USA."
+  },
+  "Swansea University": {
+   "canonical": "Swansea University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public university in Wales, UK."
+  },
+  "University OF Benin": {
+   "canonical": "University of Benin",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Normalized capitalization; public university in Benin City, Nigeria."
+  },
+  "Instituto de Biologia, Universidad Nacional Autonoma de Mexico": {
+   "canonical": "Universidad Nacional Autónoma de México",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Instituto de Biología rolled into parent institution UNAM (Mexico). Accents added to official name."
+  },
+  "Chicago Botanic Garden": {
+   "canonical": "Chicago Botanic Garden",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Research and education institution (non-profit) in Glencoe, Illinois, USA."
+  },
+  "Museum fur Naturkunde": {
+   "canonical": "Museum für Naturkunde",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Transliterated umlaut corrected; same institution as entry 13 (Natural History Museum, Berlin)."
+  },
+  "University of Vienna": {
+   "canonical": "University of Vienna",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public research university in Vienna, Austria (Universität Wien)."
+  },
+  "National Centre for infectious Diseases": {
+   "canonical": "National Centre for Infectious Diseases",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 0,
+   "note": "Singapore's NCID; corrected capitalization only."
+  },
+  "Pontifical Catholic University of Rio Grande do Sul": {
+   "canonical": "Pontifical Catholic University of Rio Grande do Sul",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Brazilian university (PUCRS); already formal."
+  },
+  "Vallabhbhai Patel Chest Institute": {
+   "canonical": "Vallabhbhai Patel Chest Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Delhi university institute (IP & SR University)."
+  },
+  "ROSLIN_ED": {
+   "canonical": "The Roslin Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "consolidated_from": "Roslin Institute",
+   "note": "Likely Roslin Institute (Edinburgh); '_ED' suffix stripped."
+  },
+  "Hamad bin Khalifa University": {
+   "canonical": "Hamad Bin Khalifa University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Qatar; HBKU."
+  },
+  "Barcelona Supercomputing Center": {
+   "canonical": "Barcelona Supercomputing Center",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "BSC, Spain."
+  },
+  "Washington University in St. Louis": {
+   "canonical": "Washington University in St. Louis",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "US university."
+  },
+  "Eawag: Swiss Federal Institute of Aquatic Science and Technology": {
+   "canonical": "Swiss Federal Institute of Aquatic Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Eawag acronym removed; formal name retained."
+  },
+  "Carnegie Mellon University-Qatar (CMU-Q)": {
+   "canonical": "Carnegie Mellon University in Qatar",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Qatar campus branch."
+  },
+  "Carnegie Mellon University Qatar": {
+   "canonical": "Carnegie Mellon University in Qatar",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Duplicate of #9; same campus."
+  },
+  "INSTITUT PASTEUR": {
+   "canonical": "Institut Pasteur",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Paris headquarters assumed; many independent Pasteur network centers exist."
+  },
+  "Stony Brook University, NY, USA": {
+   "canonical": "Stony Brook University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Location suffix removed."
+  },
+  "University of British Columbia": {
+   "canonical": "University of British Columbia",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "UBC, Canada."
+  },
+  "Royal Botanic Gardens Kew": {
+   "canonical": "Royal Botanic Gardens, Kew",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "UK institution."
+  },
+  "BROOKSUF": {
+   "canonical": "Brookhaven National Laboratory",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.4,
+   "saudi_runs": 0,
+   "note": "Ambiguous code; possibly Brookhaven or Brookhaven-SUNY affiliation. Low confidence."
+  },
+  "Broad Institute": {
+   "canonical": "Broad Institute of MIT and Harvard",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Expanded to full formal name."
+  },
+  "CBS-KNAW Fungal Biodiversity Centre": {
+   "canonical": "Westerdijk Fungal Biodiversity Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 1,
+   "note": "Former CBS-KNAW name; rebranded as Westerdijk Institute (2020)."
+  },
+  "Sidra": {
+   "canonical": "Sidra Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.88,
+   "saudi_runs": 0,
+   "note": "Qatar Foundation health-care entity; likely Sidra Medicine."
+  },
+  "Institute of Genomic Biology": {
+   "canonical": "Institute of Genomic Biology, University of Illinois Urbana-Champaign",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Ambiguous; most commonly associated with UIUC but other institutions may use similar name."
+  },
+  "Smithsonian Institution": {
+   "canonical": "Smithsonian Institution",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "US federal museum/research institution."
+  },
+  "Kuwait University": {
+   "canonical": "Kuwait University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Kuwait University, Faculty of Science": {
+   "canonical": "Kuwait University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Faculty of Science is a sub-unit of Kuwait University; rolled up to parent."
+  },
+  "Oil and Gas Institute-National Research Institute": {
+   "canonical": "Oil and Gas Institute – National Research Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.82,
+   "saudi_runs": 0,
+   "consolidated_from": "Oil and Gas Institute – National Research Institute (Instytut Górnictwa Naftowego i Gazownictwa)",
+   "note": "Polish national research institute (IPNiG / IGNG) in Kraków. Full formal name provided in parentheses."
+  },
+  "Dasman Diabetes Institute": {
+   "canonical": "Dasman Diabetes Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Independent research institute in Kuwait; already canonical."
+  },
+  "New York Medical College": {
+   "canonical": "New York Medical College",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Kuwait University, Faculty of Science, Department of Biological Sciences": {
+   "canonical": "Kuwait University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Department is nested under Faculty of Science, which is a sub-unit of Kuwait University; rolled up to parent."
+  },
+  "Abdullah Al Salem University": {
+   "canonical": "Abdullah Al Salem University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 0,
+   "consolidated_from": "American University of Kuwait (AUK)",
+   "note": "Abdullah Al Salem Cultural Centre is a well-known Kuwaiti institution; a university by that exact name could not be confirmed. May be a misnomer or newly established entity. Low confidence."
+  },
+  "St. Jude Children's Research Hospital": {
+   "canonical": "St. Jude Children's Research Hospital",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Nottingham": {
+   "canonical": "University of Nottingham",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Kuwait Institute for Scientific Research (KISR)": {
+   "canonical": "Kuwait Institute for Scientific Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Acronym KISR stripped; full formal name retained."
+  },
+  "University of Alberta": {
+   "canonical": "University of Alberta",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Monash University": {
+   "canonical": "Monash University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "United States Air Force School of Aerospace Medicine": {
+   "canonical": "United States Air Force School of Aerospace Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 3,
+   "note": "Military-affiliated research/education institution; already canonical."
+  },
+  "Kuwait Environment Public Authority": {
+   "canonical": "Public Authority for the Environment",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "consolidated_from": "Public Authority for the Environment (PAAE)",
+   "note": "Kuwaiti government regulatory body; formal name is Public Authority for the Environment."
+  },
+  "Faculty of Medicine at Kuwait University": {
+   "canonical": "Kuwait University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Faculty of Medicine is a sub-unit of Kuwait University; rolled up to parent."
+  },
+  "Cheikh Anta Diop University": {
+   "canonical": "Université Cheikh Anta Diop de Dakar",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "consolidated_from": "Cheikh Anta Diop University (Université Cheikh Anta Diop de Dakar)",
+   "note": "Public university in Dakar, Senegal; full formal name includes French designation."
+  },
+  "Hussain Safar": {
+   "canonical": "N/A",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Person name, not an institution."
+  },
+  "United States Air Force School of Aerospace Medicine Public Health Submission Group": {
+   "canonical": "United States Air Force School of Aerospace Medicine",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "note": "The 'Public Health Submission Group' is an internal unit/submission group within the USAF School of Aerospace Medicine; rolled up to parent institution."
+  },
+  "Northumbria University": {
+   "canonical": "Northumbria University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "School of Biological and Environmental Sciences;Liverpool John Moores University": {
+   "canonical": "Liverpool John Moores University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "School of Biological and Environmental Sciences is a department within Liverpool John Moores University; rolled up to parent."
+  },
+  "Center for Evolutionary Hologenomics;University of Copenhagen;UCPH-CEH": {
+   "canonical": "University of Copenhagen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Center for Evolutionary Hologenomics (UCPH-CEH) is a research center within the University of Copenhagen; rolled up to parent."
+  },
+  "Arabian Gulf University": {
+   "canonical": "Arabian Gulf University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical. Intergovernmental university based in Bahrain."
+  },
+  "University of Bahrain": {
+   "canonical": "University of Bahrain",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Nuwat for Environmental Research and Education": {
+   "canonical": "Nuwat for Environmental Research and Education",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.75,
+   "saudi_runs": 0,
+   "note": "Appears to be a standalone research/education institution, likely Saudi-based. Retained as-is."
+  },
+  "Bird 10,000 Genomes (B10K) consortium": {
+   "canonical": "Bird 10,000 Genomes Project",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "B10K is a large-scale scientific consortium/project, not a single institution."
+  },
+  "Universidad Complutense de Madrid": {
+   "canonical": "Universidad Complutense de Madrid",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Kuwait Institute for Scientific Research": {
+   "canonical": "Kuwait Institute for Scientific Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "HanKuk University of Foreign Studies": {
+   "canonical": "Hankuk University of Foreign Studies",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Minor capitalization normalization (HanKuk → Hankuk). South Korean university."
+  },
+  "University of Toronto": {
+   "canonical": "University of Toronto",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "B10K Consortium": {
+   "canonical": "Bird 10,000 Genomes Project",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Same consortium as item 8; not an institution."
+  },
+  "Pohang University of Science and Technology": {
+   "canonical": "Pohang University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical (POSTECH). South Korean university."
+  },
+  "Dasman Diabete Institute": {
+   "canonical": "Dasman Diabetes Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Typo corrected (Diabete → Diabetes). Kuwaiti research institute."
+  },
+  "Auckland University of Technology": {
+   "canonical": "Auckland University of Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "OMICS Research Unit;OMICSRU": {
+   "canonical": "OMICS Research Unit",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Cannot determine parent institution from the string alone; OMICS Research Unit (OMICSRU) retained as-is. May need further context to resolve parent."
+  },
+  "STATENS SERUM INSTITUT": {
+   "canonical": "Statens Serum Institut",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Capitalization normalized. Danish national institute for serums, vaccine development, and infectious disease research."
+  },
+  "Sultan Qaboos University": {
+   "canonical": "Sultan Qaboos University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical. Omani university."
+  },
+  "German Federation for Biological Data;Leibniz Centre for Tropical Marine Research": {
+   "canonical": "Leibniz Centre for Tropical Marine Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.8,
+   "saudi_runs": 0,
+   "note": "German Federation for Biological Data (GFBio) is a data infrastructure organization; Leibniz Centre for Tropical Marine Research (ZMT) is the host research institution. ZMT retained as the primary institutional affiliation."
+  },
+  "Maynooth University;MU": {
+   "canonical": "Maynooth University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Abbreviation MU stripped; formal name retained."
+  },
+  "Kuwait Institute for Scientific Research;Kuwait;KISR": {
+   "canonical": "Kuwait Institute for Scientific Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Country tag and abbreviation stripped."
+  },
+  "Kuwait institute for scientific research": {
+   "canonical": "Kuwait Institute for Scientific Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Capitalization normalized to formal name."
+  },
+  "University of Virginia": {
+   "canonical": "University of Virginia",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK)": {
+   "canonical": "Leibniz Institute of Plant Genetics and Crop Plant Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Parenthetical abbreviation IPK stripped."
+  },
+  "Oklahoma State University": {
+   "canonical": "Oklahoma State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University Hospital Muenster;IFH_MS": {
+   "canonical": "University Hospital Münster",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 0,
+   "note": "Abbreviation stripped; umlaut restored to formal German name. Retained as distinct from University of Münster."
+  },
+  "Faculty of Medicine, Kuwait University": {
+   "canonical": "Faculty of Medicine, Kuwait University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Sub-unit of Kuwait University but listed as a distinct affiliation; kept as-is."
+  },
+  "University of Dayton": {
+   "canonical": "University of Dayton",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Universita Cattolica del Sacro Cuore": {
+   "canonical": "Università Cattolica del Sacro Cuore",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Accent restored on formal Italian name."
+  },
+  "Changwon National University": {
+   "canonical": "Changwon National University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Walter and Eliza Hall Institute of Medical Research": {
+   "canonical": "Walter and Eliza Hall Institute of Medical Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Geneva": {
+   "canonical": "University of Geneva",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "College of Allied Health Sciences;AHS": {
+   "canonical": "College of Allied Health Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.7,
+   "saudi_runs": 0,
+   "note": "Abbreviation stripped. Parent institution ambiguous without additional context; kept as-is."
+  },
+  "Qpex Biopharma": {
+   "canonical": "Qpex Biopharma",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Biopharmaceutical company, not a research institution."
+  },
+  "University of Oxford": {
+   "canonical": "University of Oxford",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Shandong University": {
+   "canonical": "Shandong University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Tennessee Knoxville": {
+   "canonical": "University of Tennessee, Knoxville",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Comma added per formal name convention."
+  },
+  "Statens Serum Institut;SSI": {
+   "canonical": "Statens Serum Institut",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Abbreviation SSI stripped."
+  },
+  "American University of Beirut": {
+   "canonical": "American University of Beirut",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Arizona State University": {
+   "canonical": "Arizona State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Mohammed Al Abri": {
+   "canonical": "Mohammed Al Abri",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Person name, not an institution."
+  },
+  "Genoscope;GSC": {
+   "canonical": "Genoscope (French National Sequencing Center)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 0,
+   "note": "Genoscope is the CEA's national sequencing center; GSC is an abbreviation."
+  },
+  "Institut Botanic de Barcelona (IBB,CSIC)": {
+   "canonical": "Institut de Biologia Evolutiva (CSIC-Universitat Pompeu Fabra)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 0,
+   "consolidated_from": "Institut de Biologia Evolutiva (CSIC-UPF)",
+   "note": "Likely refers to the Institut de Biologia Evolutiva (joint CSIC-UPF); 'Institut Botànic de Barcelona' is a different botanical garden/research institute—possible conflation."
+  },
+  "WELLCOME SANGER INSTITUTE": {
+   "canonical": "Wellcome Sanger Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Normalized casing."
+  },
+  "King Abdullah University of Science & Technology;PGL KAUST": {
+   "canonical": "King Abdullah University of Science and Technology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "consolidated_from": "King Abdullah University of Science and Technology (KAUST)",
+   "note": "PGL KAUST (Petrology, Geosciences Lab) rolled into parent institution KAUST."
+  },
+  "German Federation for Biological Data;Sultan Qaboos University": {
+   "canonical": "German Federation for Biological Data;Sultan Qaboos University",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Two distinct institutions concatenated with a semicolon; cannot assign a single canonical without disambiguation."
+  },
+  "UNIVERSITY OF VIENNA": {
+   "canonical": "University of Vienna",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Normalized casing."
+  },
+  "The James Hutton Institute;Scotland;United Kingdom;JHI": {
+   "canonical": "The James Hutton Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Geographic qualifiers and abbreviation JHI stripped; parent institute retained."
+  },
+  "Smithsonian National Museum of Natural History": {
+   "canonical": "Smithsonian National Museum of Natural History",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Karolinska Institutet": {
+   "canonical": "Karolinska Institutet",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Museum and Institute of Zoology": {
+   "canonical": "Institute of Zoology, Polish Academy of Sciences",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.65,
+   "saudi_runs": 0,
+   "note": "Most commonly refers to MIZPAN (Warsaw); could also be MZU (Ukraine)—low-medium confidence."
+  },
+  "SULTAN QABOOS UNIVERSITY": {
+   "canonical": "Sultan Qaboos University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Normalized casing."
+  },
+  "Central Public Health Laboratories": {
+   "canonical": "Central Public Health Laboratory (India)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Ambiguous; most likely refers to India's CPHL under ICMR, but could be another country's lab."
+  },
+  "Claremont Graduate University": {
+   "canonical": "Claremont Graduate University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Aix-Marseille Universite": {
+   "canonical": "Aix-Marseille Université",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Added accent; already canonical form."
+  },
+  "University of houston": {
+   "canonical": "University of Houston",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Normalized casing."
+  },
+  "UF/IFA CREC University of Florida": {
+   "canonical": "University of Florida",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "IFA CREC (Interdisciplinary Plant Group / Center for Related Excellence) rolled into parent University of Florida."
+  },
+  "Emory University": {
+   "canonical": "Emory University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Natural History Museum, University of Oslo": {
+   "canonical": "Natural History Museum, University of Oslo",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Already canonical; museum is an integral part of the University of Oslo."
+  },
+  "Texas Biomedical Research Institute": {
+   "canonical": "Texas Biomedical Research Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Independent nonprofit research institute in San Antonio, TX."
+  },
+  "Universidad de Alcala": {
+   "canonical": "Universidad de Alcalá",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "Public university in Alcalá de Henares, Spain; accent restored."
+  },
+  "University of Colorado - Boulder": {
+   "canonical": "University of Colorado Boulder",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Normalized to official name without hyphen."
+  },
+  "North Carolina State Univeristy": {
+   "canonical": "North Carolina State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Typo corrected (Univeristy → University)."
+  },
+  "Daniel Blackburn, Assoc. Professor,  Department of Soils, Water and Agricultural Engineering - SQU": {
+   "canonical": "Sultan Qaboos University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Person and department rolled up to parent institution (SQU = Sultan Qaboos University, Oman)."
+  },
+  "niversity of Perpignan Via Domitia": {
+   "canonical": "Université de Perpignan Via Domitia",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Typo corrected (niversity → Université); French public university."
+  },
+  "Universidad Rey Juan Carlos": {
+   "canonical": "Universidad Rey Juan Carlos",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public university in Madrid, Spain."
+  },
+  "University of Nizwa": {
+   "canonical": "University of Nizwa",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Private university in Oman."
+  },
+  "FABI": {
+   "canonical": "Forestry and Agricultural Biotechnology Institute (University of Pretoria)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.72,
+   "saudi_runs": 0,
+   "note": "FABI is a research unit housed within the University of Pretoria, South Africa; rolled into parent."
+  },
+  "DYNAMIC": {
+   "canonical": "DYNAMIC",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.55,
+   "saudi_runs": 0,
+   "note": "Likely a project or consortium name, not a standalone institution."
+  },
+  "Universidad de La Laguna": {
+   "canonical": "Universidad de La Laguna",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public university in Tenerife, Canary Islands, Spain."
+  },
+  "University of Colorado Boulder": {
+   "canonical": "University of Colorado Boulder",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Already in canonical form."
+  },
+  "OGRC/Sultan Qaboos University": {
+   "canonical": "Sultan Qaboos University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "OGRC (Office of Community Services / research center) rolled into parent Sultan Qaboos University, Oman."
+  },
+  "University of Groningen": {
+   "canonical": "University of Groningen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Public research university in the Netherlands."
+  },
+  "UNIVERSITY OF COLORADO - BOULDER": {
+   "canonical": "University of Colorado Boulder",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "All-caps variant normalized to official name."
+  },
+  "Lab of Molecular Systematics and Ecology": {
+   "canonical": "Laboratory of Molecular Systematics and Ecology",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.5,
+   "saudi_runs": 0,
+   "note": "A laboratory, not a standalone institution; parent institution not identifiable from string alone."
+  },
+  "Friedrich Loeffler Institute - Institute of Molecular Pathogenesis": {
+   "canonical": "Friedrich-Loeffler-Institut",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "German federal research institute for animal health; Institute of Molecular Pathogenesis is a department within it."
+  },
+  "INRAE": {
+   "canonical": "Institut national de recherche pour l'agriculture, l'alimentation et l'environnement",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "French national research institute (merger of INRA and IRSTEA); acronym expanded."
+  },
+  "Harvard University": {
+   "canonical": "Harvard University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Already in canonical form."
+  },
+  "BSF-ALKALOPHILES": {
+   "canonical": "BSF-ALKALOPHILES",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.5,
+   "saudi_runs": 0,
+   "note": "Appears to be a project or working-group name, not a standalone institution."
+  },
+  "Venatorx Pharmaceuticals": {
+   "canonical": "Venatorx Pharmaceuticals",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Biopharmaceutical company, not a research institution."
+  },
+  "Ocean Genomes": {
+   "canonical": "Ocean Genomes",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "note": "Likely a project, database, or commercial entity rather than a formal institution."
+  },
+  "Centre for Molecular Biodiversity Research": {
+   "canonical": "Centre for Molecular Biodiversity Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Research centre; parent institution unclear from the string alone. Could be associated with a university or academy."
+  },
+  "OMICS and Biotechnology lab, University of Nizwa": {
+   "canonical": "University of Nizwa",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Lab rolled up into parent institution University of Nizwa (Oman)."
+  },
+  "Texas A&M University": {
+   "canonical": "Texas A&M University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided."
+  },
+  "University of Perpignan Via Domitia": {
+   "canonical": "Université de Perpignan Via Domitia",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "French university; formal name uses French spelling."
+  },
+  "Xiamen university": {
+   "canonical": "Xiamen University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Capitalization corrected; well-known university in Fujian, China."
+  },
+  "Sichuan Agricultural University": {
+   "canonical": "Sichuan Agricultural University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 19,
+   "note": "Full formal name already provided."
+  },
+  "Roots Tubers and Bananas CRP": {
+   "canonical": "Roots, Tubers and Bananas CRP",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "note": "A CGIAR Research Program (consortium/program), not a standalone institution."
+  },
+  "University of Hamburg": {
+   "canonical": "University of Hamburg",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided."
+  },
+  "University of Lausanne": {
+   "canonical": "University of Lausanne",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided."
+  },
+  "UoN": {
+   "canonical": "University of Nairobi",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 0,
+   "note": "Ambiguous abbreviation; most commonly maps to University of Nairobi in genomics/biodiversity contexts, but could also be University of Nottingham or University of Newcastle."
+  },
+  "American Museum of Natural History": {
+   "canonical": "American Museum of Natural History",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided."
+  },
+  "Senckenberg Research Institute and Natural History Museum Frankfurt am Main": {
+   "canonical": "Senckenberg Society for Nature Research",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "consolidated_from": "Senckenberg Research Institute and Natural History Museum Frankfurt",
+   "note": "Minor cleanup of city suffix; formal name retained."
+  },
+  "University of Saskatchewan": {
+   "canonical": "University of Saskatchewan",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided."
+  },
+  "University of Warwick Bioinformatics RTP;UoWBRTP": {
+   "canonical": "University of Warwick",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Bioinformatics Research Training Partnership (RTP) rolled up into parent institution University of Warwick."
+  },
+  "Nanjing Forestry University": {
+   "canonical": "Nanjing Forestry University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided."
+  },
+  "Pirbright Institute": {
+   "canonical": "Pirbright Institute",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Independent research institute in the UK (formerly Institute for Animal Health)."
+  },
+  "Sultan Qaboos University;SQU": {
+   "canonical": "Sultan Qaboos University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Abbreviation SQU resolved to full name; university in Oman."
+  },
+  "Masaryk University": {
+   "canonical": "Masaryk University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Full formal name already provided; public university in Brno, Czech Republic."
+  },
+  "University of liege, Gemboux Agro-bio Tech": {
+   "canonical": "University of Liège",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.82,
+   "saudi_runs": 0,
+   "note": "Gembloux Agro-Bio Tech is a faculty of the University of Liège; rolled into parent institution."
+  },
+  "Ludwig Maximilian University": {
+   "canonical": "Ludwig Maximilian University of Munich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Incomplete name; canonical full name includes 'of Munich'."
+  },
+  "Royal Botanic Gardens;Kew;Royal Botanical Gardens;Kew": {
+   "canonical": "Royal Botanic Gardens, Kew",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Two variants of the same institution separated by semicolons; canonical formal name applied."
+  },
+  "Utah State University": {
+   "canonical": "Utah State University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of Stirling": {
+   "canonical": "University of Stirling",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of San Francisco": {
+   "canonical": "University of San Francisco",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Academia Sinica": {
+   "canonical": "Academia Sinica",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "IGA Technology Services Srl": {
+   "canonical": "IGA Technology Services Srl",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Private company (Srl = limited liability company), not a research institution."
+  },
+  "International Crops Research Institute for the Semi-Arid Tropics (ICRISAT)": {
+   "canonical": "International Crops Research Institute for the Semi-Arid Tropics",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Acronym stripped; full formal name retained."
+  },
+  "University of Colorado": {
+   "canonical": "University of Colorado System",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.6,
+   "saudi_runs": 0,
+   "note": "Ambiguous: could refer to Boulder, Denver, Colorado Springs, or the system office. Defaulted to system-level; may need disambiguation."
+  },
+  "Harvard Medical School": {
+   "canonical": "Harvard Medical School",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "Institut national de recherche pour l'agriculture;l'alimentation et l'environnement;INRAE": {
+   "canonical": "Institut national de recherche pour l'agriculture, l'alimentation et l'environnement",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Semicolons are artifacts of full-name/acronym split; reconstructed full French name."
+  },
+  "University of Neuchatel": {
+   "canonical": "University of Neuchâtel",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Added correct diacritic on 'Neuchâtel'."
+  },
+  "Central South University": {
+   "canonical": "Central South University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "Likely refers to Central South University (CSU), Changsha, China."
+  },
+  "Ecole Polytechnique Federale de Lausanne": {
+   "canonical": "École Polytechnique Fédérale de Lausanne",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "consolidated_from": "École polytechnique fédérale de Lausanne",
+   "note": "Added correct diacritics; also known as EPFL."
+  },
+  "ETH Zurich": {
+   "canonical": "ETH Zurich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical (Swiss Federal Institute of Technology Zurich)."
+  },
+  "Ludwig-Maximilians-Universitaet Muenchen": {
+   "canonical": "Ludwig Maximilian University of Munich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "German transliteration normalized to standard English canonical name."
+  },
+  "Swedish Museum of Natural History": {
+   "canonical": "Swedish Museum of Natural History",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Already canonical (Statens naturhistoriska riksmuseum)."
+  },
+  "HARVARD MEDICAL SCHOOL, DEPARTMENT OF GENETICS": {
+   "canonical": "Harvard Medical School",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.93,
+   "saudi_runs": 0,
+   "note": "Department rolled into parent institution; casing normalized."
+  },
+  "Centre de cooperation internationale en recherche agronomique pour le developpement;CIRAD": {
+   "canonical": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "consolidated_from": "Centre de coopération internationale en recherche agronomique pour le développement",
+   "note": "Semicolon-separated acronym removed; diacritics restored on French name."
+  },
+  "UTSW": {
+   "canonical": "University of Texas Southwestern Medical Center",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Standard abbreviation for UT Southwestern Medical Center in Dallas."
+  },
+  "Plant Evolution and Biodiversity group": {
+   "canonical": "Plant Evolution and Biodiversity group",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "Research group name without a clear parent institution; cannot be resolved to a single institution from the string alone."
+  },
+  "Freie Universitaet Berlin, Botanic Garden and Botanical Museum Berlin": {
+   "canonical": "Freie Universität Berlin",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.92,
+   "saudi_runs": 0,
+   "note": "Botanic Garden and Botanical Museum Berlin (BGBM) is a joint institute of Freie Universität Berlin and Naturkundemuseum Berlin; rolled into the university as the primary academic parent."
+  },
+  "University of Minnesota": {
+   "canonical": "University of Minnesota",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already in canonical form."
+  },
+  "CNR - National Research Council of Italy": {
+   "canonical": "Consiglio Nazionale delle Ricerche",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.96,
+   "saudi_runs": 0,
+   "note": "CNR is Italy's national research council; formal Italian name preferred."
+  },
+  "Iridian Genomes": {
+   "canonical": "Iridian Genomes",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "note": "Iridian Genomes appears to be a commercial company, not an academic or research institution."
+  },
+  "University of Hohenheim": {
+   "canonical": "University of Hohenheim",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already in canonical form; full name is Universität Hohenheim."
+  },
+  "Universite de Montpellier": {
+   "canonical": "Université de Montpellier",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Added accent on capital U for correct French orthography."
+  },
+  "Natural History Museum Vienna": {
+   "canonical": "Naturhistorisches Museum Wien",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "English translation of the museum's official German name; museum is a research institution."
+  },
+  "Fordham University": {
+   "canonical": "Fordham University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.99,
+   "saudi_runs": 0,
+   "note": "Already in canonical form."
+  },
+  "Olivier Maurin;Olivier": {
+   "canonical": "Olivier Maurin;Olivier",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Person name, not an institution."
+  },
+  "Institution of Microbiology": {
+   "canonical": "Institute of Microbiology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 0,
+   "note": "Ambiguous; likely a variant of 'Institute of Microbiology' (e.g., Chinese Academy of Sciences). Parent institution unclear without further context."
+  },
+  "Universitat Autonoma de Barcelona": {
+   "canonical": "Universitat Autònoma de Barcelona",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Added missing accent on 'Autònoma'."
+  },
+  "University of York": {
+   "canonical": "University of York",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "UNESCO": {
+   "canonical": "United Nations Educational, Scientific and Cultural Organization",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "consolidated_from": "United Nations Educational, Scientific and Cultural Organization (UNESCO)",
+   "note": "Expanded acronym to full formal name."
+  },
+  "Faba bean genome consortium": {
+   "canonical": "Faba bean genome consortium",
+   "state": "predicted",
+   "is_institution": false,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Consortium/project, not an institution."
+  },
+  "Real Jardin Botanico": {
+   "canonical": "Real Jardín Botánico de Madrid",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "consolidated_from": "Real Jardín Botánico",
+   "note": "Added missing accent; likely Real Jardín Botánico de Madrid (CSIC)."
+  },
+  "Institute of Microbiology": {
+   "canonical": "Institute of Microbiology",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.55,
+   "saudi_runs": 0,
+   "note": "Ambiguous; could refer to CAS Institute of Microbiology (Beijing) or others. Parent institution unclear without further context."
+  },
+  "RBG Kew": {
+   "canonical": "Royal Botanic Gardens, Kew",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Expanded acronym to full formal name."
+  },
+  "University of California": {
+   "canonical": "University of California",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "Refers to the University of California system; distinct campuses should not be merged into this entry unless the system office is intended."
+  },
+  "University of Zurich": {
+   "canonical": "University of Zurich",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "University of California, Berkeley": {
+   "canonical": "University of California, Berkeley",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Already canonical; distinct campus within the UC system."
+  },
+  "INRA_EPGV (US1279)": {
+   "canonical": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement (INRAE)",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.75,
+   "saudi_runs": 0,
+   "note": "INRA (now INRAE) with EPGV (Étude du Phénotype et Génome Végétal) lab rolled up; US1279 is a cultivar identifier, not part of the institution name."
+  },
+  "Johannes Gutenberg University Mainz": {
+   "canonical": "Johannes Gutenberg-Universität Mainz",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "consolidated_from": "Johannes Gutenberg University Mainz",
+   "note": "Already canonical."
+  },
+  "Georg August University Goettingen;GAUSS": {
+   "canonical": "Georg-August-Universität Göttingen",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.85,
+   "saudi_runs": 0,
+   "note": "GAUSS (Genetic and Genomic Analysis of Self-fertilizing Species) is a project rolled into parent university; added hyphens and umlaut to formal German name."
+  },
+  "National Taiwan University": {
+   "canonical": "National Taiwan University",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.98,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "National Institute of Allergy and Infectious Diseases, National Institutes of Health": {
+   "canonical": "National Institute of Allergy and Infectious Diseases, National Institutes of Health",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Already canonical; NIAID is a distinct institute within NIH and should be kept as stated."
+  },
+  "University of Salzburg": {
+   "canonical": "University of Salzburg",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.97,
+   "saudi_runs": 0,
+   "note": "Already canonical."
+  },
+  "International Fund for Houbara Conservation": {
+   "canonical": "International Fund for Houbara Conservation",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Already canonical; UAE-based intergovernmental organization."
+  },
+  "University of Illinois at Chicago": {
+   "canonical": "University of Illinois Chicago",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.9,
+   "saudi_runs": 0,
+   "note": "Officially renamed to 'University of Illinois Chicago' (UIC) in 2021, though the older name is still widely used."
+  },
+  "University of Edinburgh": {
+   "canonical": "University of Edinburgh",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 1,
+   "note": "Already in canonical form."
+  },
+  "University of Edinburgh;UoE": {
+   "canonical": "University of Edinburgh",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "Semicolon-separated full name and abbreviation for the same institution; UoE is a common abbreviation."
+  },
+  "UNIVERSITY OF EDINBURGH": {
+   "canonical": "University of Edinburgh",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 1.0,
+   "saudi_runs": 0,
+   "note": "All-caps variant; normalized to standard title case."
+  },
+  "Royal Botanic Garden Edinburgh": {
+   "canonical": "Royal Botanic Garden Edinburgh",
+   "state": "predicted",
+   "is_institution": true,
+   "confidence": 0.95,
+   "saudi_runs": 0,
+   "note": "Independent research institution in its own right; not a sub-unit of the University of Edinburgh, though it has collaborative ties. Kept distinct."
+  }
+ }
+}
