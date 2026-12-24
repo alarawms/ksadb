@@ -5,7 +5,7 @@ const ALLOWED = new Set([
   "summary", "by-month", "by-country", "by-region", "by-organism",
   "by-submitter", "by-platform", "by-strategy", "institutions",
   "institution-projects", "by-environment", "by-month-dim", "publications",
-  "by-collection-year",
+  "by-collection-year", "manifest",
 ]);
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {

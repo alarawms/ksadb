@@ -167,6 +167,20 @@ export interface CollectionYearAgg {
   note?: string;
 }
 
+// manifest.json — per-artifact provenance index for the /data open-data page.
+export interface ManifestFile {
+  name: string;
+  file: string;
+  bytes: number;
+  generated_at: string | null;
+}
+
+export interface ManifestAgg {
+  generated_at?: string;
+  scope?: string;
+  files: ManifestFile[];
+}
+
 // Month × dimension timeline aggregate: runs per study month split by
 // ENVO habitat / canonical institution (top-N per month) / curation state.
 export interface ByMonthDimAgg {

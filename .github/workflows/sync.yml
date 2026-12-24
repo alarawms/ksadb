@@ -103,6 +103,7 @@ jobs:
             r2 object put ksadb-aggregates/aggregates/by-environment.json --file aggregates/by-environment.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-month-dim.json --file aggregates/by-month-dim.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-collection-year.json --file aggregates/by-collection-year.json --content-type application/json
+            r2 object put ksadb-aggregates/aggregates/manifest.json --file aggregates/manifest.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-platform.json --file aggregates/by-platform.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/by-strategy.json --file aggregates/by-strategy.json --content-type application/json
             r2 object put ksadb-aggregates/aggregates/v1-summary.json --file aggregates/v1-summary.json --content-type application/json

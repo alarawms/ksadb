@@ -196,6 +196,39 @@ def _build_collection_year(rows, current_year=None):
     }
 
 
+def _build_manifest(out_dir):
+    """manifest.json: per-artifact provenance for the /data open-data page.
+
+    One R2 read serves the page instead of one per file: name, size in
+    bytes, and each artifact's own generated_at (parsed from the file when
+    present). Excludes itself; a file that cannot be parsed still gets a
+    listing entry with generated_at=None (honest, never silently dropped).
+    """
+    files = []
+    for path in sorted(Path(out_dir).glob("*.json")):
+        name = path.stem
+        if name == "manifest":
+            continue
+        generated_at = None
+        try:
+            data = json.loads(path.read_text())
+            if isinstance(data, dict):
+                generated_at = data.get("generated_at")
+        except Exception:  # noqa: BLE001 — provenance optional, listing kept
+            pass
+        files.append({
+            "name": name,
+            "file": path.name,
+            "bytes": path.stat().st_size,
+            "generated_at": generated_at,
+        })
+    return {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "scope": "country=SA (Saudi Arabia) — derived from ENA/NCBI public archives",
+        "files": files,
+    }
+
+
 def _d1_rows(http, url, headers, sql, timeout=120):
     """POST one statement to the D1 REST endpoint; return its rows."""
     r = http.post(url, headers=headers, json={"batch": [{"sql": sql}]},
@@ -595,4 +628,11 @@ def run_aggregates(account_id, database_id, api_token, out_dir, http=requests,
     except Exception as exc:  # noqa: BLE001 — non-fatal by design
         print(f"WARNING: project/environment aggregates skipped "
               f"(non-fatal): {exc}")
+    # manifest.json indexes every artifact above (non-fatal, always last).
+    try:
+        path = Path(out_dir) / "manifest.json"
+        path.write_text(json.dumps(_build_manifest(out_dir), ensure_ascii=False))
+        out.append(path)
+    except Exception as exc:  # noqa: BLE001 — non-fatal by design
+        print(f"WARNING: manifest skipped (non-fatal): {exc}")
     return out
