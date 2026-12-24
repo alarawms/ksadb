@@ -9,13 +9,16 @@ jobs:
     # search (text mentions — the workhorse), NCBI elink (formal links,
     # sparse but authoritative), OpenAlex/Crossref (citation counts).
     # ZERO D1 reads: scope comes from the R2 aggregate, falling back to the
-    # committed flat snapshot. Stdlib-only (urllib) — no pip step.
+    # committed flat snapshot. Only dependency: requests (sync.cli imports it
+    # at module load, so the runner needs it — small, fast pip install).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install requests
+        run: pip install --quiet requests
       - name: Pull project scope from R2 (best effort)
         continue-on-error: true
         uses: cloudflare/wrangler-action@v3
