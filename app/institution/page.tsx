@@ -49,7 +49,16 @@ function InstitutionInner() {
   // (built at sync time), served through the cached stats endpoint — no live
   // D1 COUNT on this page.
   const { data, error } = useQuery<InstitutionAgg[]>("/v2/stats/institutions");
-  if (error) return <p className="text-danger">{error}</p>;
+  if (error) {
+    // Transient by design: the aggregate is precomputed by the daily sync, so
+    // a 404 (not built yet) or 503 (quota) is expected, not a bug.
+    return (
+      <div className="space-y-2">
+        <p className="text-dim">{error}</p>
+        <Link className="link" href="/dashboard">← Dashboard</Link>
+      </div>
+    );
+  }
   if (!data) return <p>Loading…</p>;
   if (!Array.isArray(data) || data.length === 0) {
     return (
