@@ -159,14 +159,24 @@ export function RunTableV2({
     return (
       <tr
         key={r.run_accession}
-        className={`group border-b hover:bg-[var(--surface-2)]${onPreview ? " cursor-pointer" : ""}`}
+        className={`group border-b hover:bg-[var(--surface-2)]${onPreview ? " cursor-pointer focus-visible:outline" : ""}`}
         style={{ borderColor: "var(--border)" }}
+        tabIndex={onPreview ? 0 : undefined}
+        aria-label={onPreview ? `${r.run_accession} — press Enter to preview` : undefined}
+        onKeyDown={onPreview ? (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            const t = e.target as HTMLElement;
+            if (t.closest("a") || t.closest("input")) return; // links & checkbox keep their behavior
+            e.preventDefault();
+            onPreview(r);
+          }
+        } : undefined}
         onClick={onPreview ? (e) => {
           const t = e.target as HTMLElement;
           if (t.closest("a") || t.closest("input")) return; // links & checkbox keep their behavior
           onPreview(r);
         } : undefined}
-        title={onPreview ? "Click to preview" : undefined}
+        title={onPreview ? "Click or press Enter to preview" : undefined}
       >
         <td className={`p-2${inGroup ? " pl-8" : ""}`}>
           <input type="checkbox" aria-label={`Add ${r.run_accession} to collection`}

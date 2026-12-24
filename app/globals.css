@@ -13,6 +13,7 @@
   --accent-dim: #134e4a;
   --on-accent: #04211d;
   --danger: #f87171;
+  --chip-adapt: 30%;
 }
 
 [data-theme="light"] {
@@ -26,6 +27,7 @@
   --accent-dim: #dbe7ff;
   --on-accent: #ffffff;
   --danger: #dc2626;
+  --chip-adapt: 50%;
 }
 
 body {
@@ -116,4 +118,19 @@ body {
     z-index: 10;
     background: var(--surface-2);
   }
+}
+
+/* A11y (audit item 15): visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Chip text adapts to the active theme so palette colours keep WCAG AA
+   contrast on their tinted background: the dark theme lightens toward
+   --text, the light theme darkens (--chip-adapt). The plain color
+   declaration is the fallback where color-mix is unsupported. */
+.chip-adaptive {
+  color: var(--chip-color, currentColor);
+  color: color-mix(in srgb, var(--chip-color) calc(100% - var(--chip-adapt, 30%)), var(--text));
 }

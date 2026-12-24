@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { CollectionItem } from "@/lib/collection";
 import type { V2Run } from "@/lib/api";
@@ -60,6 +60,9 @@ export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props
     return () => { cancelled = true; };
   }, [run]);
 
+  const asideRef = useRef<HTMLElement>(null);
+  useEffect(() => { if (run) asideRef.current?.focus(); }, [run]);
+
   if (!run) return null;
 
   const dim = "text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]";
@@ -67,6 +70,8 @@ export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props
 
   return (
     <aside
+      ref={asideRef}
+      tabIndex={-1}
       className="fixed right-0 top-0 z-50 flex h-full w-[420px] max-w-[92vw] flex-col border-l shadow-2xl"
       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
       aria-label={`Preview of ${run.run_accession}`}
