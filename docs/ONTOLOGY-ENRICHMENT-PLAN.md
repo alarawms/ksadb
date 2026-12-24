@@ -135,14 +135,23 @@ Acceptance:
       coverage ≥90%, rule-application semantics)
 - [x] no UI changes yet (data only)
 
-### O2 — Aggregate extension
-`ontology_annotations` D1 table (additive migration, quota-safe apply) +
-seed from the mapping; `by-environment.json` + `by-taxon-rank.json` in
-`sync/aggregate.py`. Acceptance:
-- [ ] nightly sync produces both aggregates; counts cross-check against
-      filtered-search totals (spot-check 3 habitats)
-- [ ] `/api/v2/stats/by-environment` serves via cachedJson like the others
-- [ ] zero new hot-path D1 reads (aggregate path only)
+### O2 — Aggregate extension  *(path pivoted 2026-12-24 — see note)*
+`by-environment.json` in `sync/aggregate.py`, served via cachedJson.
+Acceptance:
+- [x] nightly sync produces `by-environment.json`; counts cross-check
+      against the explorer's habitat filter totals (soil 5,083 / ocean
+      3,942 / sediment 2,826 runs — ms01 replica)
+- [x] `/api/v2/stats/by-environment` serves via cachedJson like the others
+- [x] zero new hot-path D1 reads (aggregate path only)
+- [ ] `by-taxon-rank.json` — DEFERRED until the facet work needs
+      rank-aware labels
+
+**Pivot note:** the planned `ontology_annotations` D1 table was never
+built. O7's offline scan (one extra Saudi-scoped pass grouping by
+accession/organism/submitter) folds both `institution-projects.json` and
+`by-environment.json` from the committed O1 artifacts — no D1 annotation
+table, no extra hot-path reads, strictly quota-safer. The D1-table row in
+§3 is superseded by this note.
 
 ### O3 — UI facets
 Environment facet on /search + /explore (V2Filters select, counts,
@@ -192,12 +201,18 @@ Overlay discipline: canonical names are overlay events attributed to
 `curated` or `llm-curation`; the star table's raw center_name is frozen.
 
 Acceptance:
-- [ ] every submitter row on /institution carries a curated/predicted state
-- [ ] canonical name shown with evidence link where curation exists;
-      predicted rows visibly marked as unconfirmed
+- [x] every submitter row on /institution carries a curated/predicted state
+      (2bf3bd8); shared `StateBadge` extended to the preview drawer +
+      compare page 2026-12-24 — raw names resolve via `institutions.json`
+      `raw_variants`, unknown names get NO badge (never guessed). Remaining:
+      search-table submitter cells (follow-up).
+- [ ] canonical name shown with evidence link where curation exists
+      (evidence link NOT shipped); predicted rows visibly marked as
+      unconfirmed ✓ (badge-warn amber, dark-theme contrast pass 57dafe5)
 - [ ] aggregate cross-check: curated count matches FHRS applied
-      institution overlays
-- [ ] originals byte-identical (frozen-plane regression check)
+      institution overlays — NOT YET RUN (needs FHRS-side comparison)
+- [ ] originals byte-identical (frozen-plane regression check) —
+      FHRS-side check, not re-verified here
 
 ### O6 — Project about from source (owner requirement, 2026-12-24)
 The project-level view (`/project`) should show the project's about/description
@@ -254,7 +269,58 @@ Acceptance:
       omit statements, never fake them (14 vitest cases)
 - [x] `is_institution` badge uses strict false-majority (one noisy source
       must not taint a canonical)
+- [ ] prod aggregates arrive with the first post-quota nightly sync
+      (PENDING — cron 2026-12-25 00:15 UTC dispatches + verifies all five
+      endpoints; ms01 replica already verified)
+
+### O8 — Insights explorer (owner-approved 2026-12-24, shipped same day)
+Dynamic cross-filtering overview replacing the static Insights charts.
+Design approved in chat ("A + C — explorer now, time-first aggregates as
+fast follow"); everything runs client-side over precomputed aggregates —
+zero new D1 reads, zero new npm dependencies.
+
+- **Cross-filter state machine** (`lib/crossfilter.ts`): one filter state
+  (habitat / institution / state / keyword / month-range), every view
+  aggregates with `except` its own dimension (a view never hides its own
+  selection; clicking the selected value clears it), null-date projects
+  excluded from month ranges but kept in totals. 18 vitest cases.
+- **Explorer** (`components/CrossFilterExplorer.tsx`): habitat treemap,
+  institution bars, month timeline (stacked areas over `by-month-dim.json`
+  with Habitats/Institutions toggle + from/to range selects + ReferenceArea
+  highlight; falls back to fact-table month bars until the aggregate
+  exists), curation-state donut, keyword chips, runs×samples scatter,
+  collapsible institution→habitat Sankey. Filter bar with removable chips
+  + honest "Showing X of Y projects · runs · Tb" status line.
+- **`by-month-dim.json`** (13th aggregate): one extra Saudi-scoped sync
+  scan grouped by (month, center_name, accession, organism) → pivoted to
+  {months, total, habitat, institution (top-15/month), state}; NULL
+  organisms kept so month totals stay consistent with `by-month.json`;
+  non-fatal wiring; worker + shim allow-lists; explicit sync.yml r2 put.
+  ms01: 146 months (2011-12 → 2026-12), all-month total 46,045 = the
+  explorer's run total exactly.
+- **Slice table** (`components/ExplorerProjects.tsx`): "Projects in this
+  slice" — dense table over the same fact table, sort (runs/samples/
+  newest/title), 25/page pagination, expandable rows (ENVO habitat
+  badges, taxon keyword chips, organisms, date range, ENA link),
+  accessions link to /study?id=…, adaptive Gb/Mb sizes.
+- Old insight cards + classic charts preserved in a collapsed `<details>`
+  (nothing removed). Generated insight statements (`lib/insights.ts`)
+  unchanged.
+- Dark-theme contrast pass: badge-warn/badge-danger state badges, visible
+  expand triangles, truncated institution axis labels (tooltip keeps full
+  names). Start-here packs are text-only (no emoji).
+
+Acceptance:
+- [x] every explorer interaction CDP-verified on the ms01 replica:
+      soil → 33 projects/5,083 runs; +month 2024-10 → 1 project/2,067
+      runs; range 2017-08..2020-12 → 2 projects; reset restores 730/
+      46,045/103.03 Tb; screenshots vision-verified (dark + light states)
+- [x] gates: pytest (aggregate 14), vitest (25 files/150 tests incl. 18
+      crossfilter + 4 institution-state), tsc, build
+- [x] degradation honest: missing by-month-dim → fact-table bars, never
+      a fake chart
 - [ ] prod aggregates land with the first post-quota nightly sync
+      (see O7 — pending)
 
 ## 6. Quota & cost analysis
 

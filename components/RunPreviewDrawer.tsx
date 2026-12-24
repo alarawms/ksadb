@@ -1,17 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { CollectionItem } from "@/lib/collection";
-import type { V2Run } from "@/lib/api";
+import type { InstitutionAgg, V2Run } from "@/lib/api";
 import { formatGb, parseFastqBytes } from "@/lib/format";
+import {
+  buildSubmitterStateMap, lookupSubmitterState,
+} from "@/lib/institution-state";
 import {
   matchHref, semanticBadge, semanticTitle, type SemanticMatch,
 } from "@/lib/semanticMatch";
+import { useQuery } from "@/lib/useQuery";
 import { CodeChip } from "./CodeChip";
 import { friendlyPlatform, friendlyStrategy, platformColor, strategyColor } from "@/lib/labels";
 import { OrganismText } from "./OrganismText";
+import { StateBadge } from "./StateBadge";
 import { toCollectionItem } from "./RunTableV2";
 
 interface Props {
@@ -30,6 +35,10 @@ interface Props {
 export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props) {
   const [matches, setMatches] = useState<SemanticMatch[] | null>(null);
   const [semanticError, setSemanticError] = useState(false);
+  // Curation state for the run's raw submitter name — from the precomputed
+  // institutions aggregate (R2, zero D1 reads on this path).
+  const { data: insts } = useQuery<InstitutionAgg[]>("/v2/stats/institutions");
+  const stateMap = useMemo(() => buildSubmitterStateMap(insts), [insts]);
 
   useEffect(() => {
     if (!run) return;
@@ -104,9 +113,15 @@ export function RunPreviewDrawer({ run, inCollection, onClose, onToggle }: Props
             <dt className="text-[var(--text-dim)]">Submitter</dt>
             <dd>
               {run.submitter ? (
-                <Link className="link" href={`/institution?name=${encodeURIComponent(run.submitter)}`}>
-                  {run.submitter}
-                </Link>
+                <span className="inline-flex flex-wrap items-center gap-1">
+                  <Link className="link" href={`/institution?name=${encodeURIComponent(run.submitter)}`}>
+                    {run.submitter}
+                  </Link>
+                  {(() => {
+                    const s = lookupSubmitterState(stateMap, run.submitter);
+                    return s ? <StateBadge state={s.state} /> : null;
+                  })()}
+                </span>
               ) : dash}
             </dd>
             <dt className="text-[var(--text-dim)]">Platform</dt>

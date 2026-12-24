@@ -10,33 +10,7 @@ import type {
 } from "@/lib/api";
 import { Pagination } from "@/components/Pagination";
 import { StatCard } from "@/components/StatCard";
-
-// Text-first state badge (P3 convention: the label carries the meaning, the
-// colour is decoration only). curated = deterministic dictionary match;
-// predicted = LLM/harmonization suggestion; raw = not yet harmonized.
-function StateBadge({ state }: { state: InstitutionAgg["state"] }) {
-  if (state === "curated") {
-    return (
-      <span className="badge badge-accent"
-        title="Harmonized by the curated Saudi dictionary (deterministic)">
-        curated
-      </span>
-    );
-  }
-  if (state === "predicted") {
-    return (
-      <span className="badge badge-warn"
-        title="Harmonized by LLM suggestion — review recommended">
-        predicted
-      </span>
-    );
-  }
-  return (
-    <span className="badge badge-danger" title="Not yet harmonized — shown as submitted">
-      raw
-    </span>
-  );
-}
+import { StateBadge } from "@/components/StateBadge";
 
 export default function InstitutionPage() {
   return (

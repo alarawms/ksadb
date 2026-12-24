@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useQuery } from "@/lib/useQuery";
-import type { InstitutionOut, TopRow } from "@/lib/api";
+import type { InstitutionAgg, InstitutionOut, TopRow } from "@/lib/api";
+import {
+  buildSubmitterStateMap, lookupSubmitterState,
+} from "@/lib/institution-state";
+import { StateBadge } from "@/components/StateBadge";
 
 export default function ComparePage() {
   const { data: insts } = useQuery<TopRow[]>("/stats/top?dimension=institution&n=50");
+  // Curation state for the selected names (R2 aggregate, zero D1 reads).
+  const { data: instAgg } = useQuery<InstitutionAgg[]>("/v2/stats/institutions");
+  const stateMap = useMemo(() => buildSubmitterStateMap(instAgg), [instAgg]);
   const [selected, setSelected] = useState<string[]>([]);
   const [details, setDetails] = useState<InstitutionOut[]>([]);
 
@@ -47,12 +54,16 @@ export default function ComparePage() {
             <option key={i.name} value={i.name}>{i.name}</option>
           ))}
         </select>
-        {selected.map((name) => (
-          <span key={name} className="flex items-center gap-1 chip">
-            {name}
-            <button onClick={() => setSelected(selected.filter((n) => n !== name))}>×</button>
-          </span>
-        ))}
+        {selected.map((name) => {
+          const s = lookupSubmitterState(stateMap, name);
+          return (
+            <span key={name} className="flex items-center gap-1 chip">
+              {name}
+              {s && <StateBadge state={s.state} />}
+              <button onClick={() => setSelected(selected.filter((n) => n !== name))}>×</button>
+            </span>
+          );
+        })}
       </div>
       {details.length > 0 && (
         <div className="overflow-x-auto card">
