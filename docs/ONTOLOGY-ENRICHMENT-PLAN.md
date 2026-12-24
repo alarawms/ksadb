@@ -351,9 +351,9 @@ Acceptance:
 - [x] 8 offline tests (sources merge, dedup, formal-only metadata,
       fail-soft, both scope shapes); pytest 127 total
 - [x] live smoke (GB10): 3 accessions → 3/3 linked, 5 papers, 73 citations
-- [ ] full 730-run completes on ms01 (background job, in flight) and
-      prod (literature.yml dispatch)
-- [ ] /study card CDP-verified with real papers (after the run lands)
+- [x] full 730-run completes on ms01 — **327/730 linked · 474 papers · 19,982 citations** (2026-12-24);
+      prod pending (literature.yml CI dep fix awaiting push)
+- [x] /study card CDP-verified with real papers (PRJNA1061359 → desert-plant paper, mention badge, DOI/PubMed/PMC links)
 
 ### O10 — Collection-date lens (owner-approved 2026-12-24)
 
@@ -370,9 +370,9 @@ Acceptance:
 - Allow-lists (worker + shim) + `sync.yml` R2 put line; nightly sync builds it.
 
 - [x] 4 offline tests green
-- [ ] ms01: aggregate run builds by-collection-year.json (1900–2026 buckets visible)
-- [ ] CDP: Sampling time toggle renders bars + note
-- [ ] Prod: nightly sync publishes by-collection-year.json
+- [x] ms01: aggregate run builds by-collection-year.json — **52 year buckets (1900–2027), 39,338 dated runs, 7,868 unparsed counted**
+- [x] CDP: Sampling time toggle renders 52 bars + note with real unparsed count
+- [ ] Prod: nightly sync publishes by-collection-year.json (00:15 UTC cron 2026-12-25)
 
 ## 6. Quota & cost analysis
 

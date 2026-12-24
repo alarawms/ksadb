@@ -8,8 +8,6 @@ from sync.aggregate import run_aggregates
 from sync.d1_push import (D1Error, cf_base_url, push_rows, sql_literal,
                           write_sql_files)
 from sync.embed import cmd_embed
-from sync.fetch import fetch_ena_changed, pull_rows
-from sync.loader import rows_from_csv
 from sync.portal import COUNTRIES, fetch_country
 from sync.star import row_to_entities
 from sync.star_push import build_statements, filter_new_rows, push_star, write_sql_files as write_star_sql_files
@@ -17,6 +15,25 @@ from sync.star_push import build_statements, filter_new_rows, push_star, write_s
 V2_WATERMARK_KEY = "v2_last_sync"
 # Watermark for the nightly incremental v1 refresh (refresh-v1 command).
 V1_REFRESH_WATERMARK_KEY = "v1_last_refresh"
+
+# PEP 562 lazy module attributes: sync.fetch and sync.loader pull in pandas,
+# which only v1 fetch/seed commands need. Deferring them keeps `literature`
+# (and any stdlib-light subcommand) runnable on minimal CI runners, while
+# `sync.cli.fetch_ena_changed` etc. stay resolvable — and monkeypatchable —
+# exactly like module-level names.
+_LAZY_ATTRS = {
+    "fetch_ena_changed": "sync.fetch",
+    "pull_rows": "sync.fetch",
+    "rows_from_csv": "sync.loader",
+}
+
+
+def __getattr__(name):
+    mod = _LAZY_ATTRS.get(name)
+    if mod is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    import importlib
+    return getattr(importlib.import_module(mod), name)
 
 # First-run bootstrap window: the portal 500s on last_updated in `fields`
 # at full-slice size, so a missing watermark starts from a bounded lookback
