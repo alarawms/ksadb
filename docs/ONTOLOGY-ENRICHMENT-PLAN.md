@@ -109,14 +109,31 @@ sync/aggregate.py  ──────────────►  by-environment
 
 ## 5. Increments
 
-### O1 — Vocabulary mapping (deterministic core)
-Curate the 50-organism facet vocabulary → ENVO classes + taxon/rank
-(via local taxdump). Acceptance:
-- [ ] ≥90% of Saudi runs annotated with ≥1 of {environment, taxon}
-- [ ] mapping file committed with per-row provenance + unit tests
-      (every mapped ENVO term resolves in a vendored ENVO subset; every
-      taxon resolves in taxdump)
-- [ ] no UI changes yet (data only)
+### O1 — Vocabulary mapping (deterministic core) — DONE 2026-12-24
+Curated mapping over the FULL organism vocabulary (917 distinct strings,
+47,206 runs — not just the top-50 facet cap), in two layers:
+- **Taxon layer**: every distinct `samples.tax_id` resolved against a
+  local NCBI taxdump (name, rank, root-to-organism lineage). Bonus
+  discovery: ENA populates `tax_id` on 100% of Saudi samples, and the
+  metagenome strings carry real NCBI nodes under the official
+  "metagenomes" branch (e.g. 410658 → soil metagenome).
+- **Environment layer**: curated string→ENVO rules (`habitat-rules.json`,
+  priority-ordered: body-site 30 > specific habitat 20 > generic host 10 >
+  generic marine 5) + explicit overrides for ambiguous/control strings.
+
+Acceptance:
+- [x] ≥90% of Saudi runs annotated with ≥1 of {environment, taxon}
+      — **100% union** (taxon-resolved covers all 47,206 runs; environment
+      layer adds habitat semantics on 46.1%, ambiguous 13.3% explicitly
+      flagged, control 0.2%)
+- [x] mapping file committed with per-row provenance + unit tests
+      (`sync/ontology/`: build_map.py, habitat-rules.json,
+      vocabulary-snapshot.json fixture, taxa.json,
+      organism-environment.json, envo-subset.json, build-meta.json with
+      ENVO v2026-10-23 + taxdump pins; tests/test_ontology_map.py —
+      8 offline tests incl. subset resolution, rank/lineage shape,
+      coverage ≥90%, rule-application semantics)
+- [x] no UI changes yet (data only)
 
 ### O2 — Aggregate extension
 `ontology_annotations` D1 table (additive migration, quota-safe apply) +

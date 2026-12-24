@@ -1,0 +1,94 @@
+[
+ {
+  "id": "ENVO_00000015",
+  "label": "ocean"
+ },
+ {
+  "id": "ENVO_00000045",
+  "label": "estuary"
+ },
+ {
+  "id": "ENVO_00000057",
+  "label": "mangrove swamp"
+ },
+ {
+  "id": "ENVO_00000097",
+  "label": "desert area"
+ },
+ {
+  "id": "ENVO_00000150",
+  "label": "coral reef"
+ },
+ {
+  "id": "ENVO_00000215",
+  "label": "hydrothermal vent"
+ },
+ {
+  "id": "ENVO_00000873",
+  "label": "freshwater biome"
+ },
+ {
+  "id": "ENVO_00001998",
+  "label": "soil"
+ },
+ {
+  "id": "ENVO_00002001",
+  "label": "waste water"
+ },
+ {
+  "id": "ENVO_00002005",
+  "label": "air"
+ },
+ {
+  "id": "ENVO_00002007",
+  "label": "sediment"
+ },
+ {
+  "id": "ENVO_00002034",
+  "label": "biofilm"
+ },
+ {
+  "id": "ENVO_00002046",
+  "label": "activated sludge"
+ },
+ {
+  "id": "ENVO_00002123",
+  "label": "bioreactor"
+ },
+ {
+  "id": "ENVO_00003064",
+  "label": "drinking water"
+ },
+ {
+  "id": "ENVO_00005801",
+  "label": "rhizosphere"
+ },
+ {
+  "id": "ENVO_01000267",
+  "label": "atmosphere"
+ },
+ {
+  "id": "ENVO_01001001",
+  "label": "plant-associated environment"
+ },
+ {
+  "id": "ENVO_01001002",
+  "label": "animal-associated environment"
+ },
+ {
+  "id": "ENVO_01001964",
+  "label": "seawater"
+ },
+ {
+  "id": "ENVO_06105023",
+  "label": "biofouling"
+ },
+ {
+  "id": "ENVO_2100002",
+  "label": "intestine environment"
+ },
+ {
+  "id": "ENVO_2100003",
+  "label": "skin environment"
+ }
+]

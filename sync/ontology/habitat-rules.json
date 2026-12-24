@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "purpose": "Curated organism-string -> ENVO habitat rules for KSADB O1 (docs/ONTOLOGY-ENRICHMENT-PLAN.md). Each rule maps a substring of the ENA organism string to an ENVO environment class. Matching: among rules whose 'match' occurs in the string, the highest 'priority' wins; ties break by longest match, then list order. Body-site rules (priority 30) beat generic host rules (10) so 'insect gut metagenome' annotates the intestine, not the animal.",
+    "envo_release": "v2026-10-23",
+    "status_semantics": {
+      "environment": "string carries habitat information; ENVO class assigned (source: curated)",
+      "organism_only": "no habitat information in the string (binomial, taxon name, etc.); the taxon side (tax_id -> taxa.json) annotates these runs",
+      "ambiguous": "string could carry habitat info but is too generic (e.g. bare 'metagenome'); flagged for later LLM/curation increment, never auto-asserted",
+      "control": "lab control material, not an organism (e.g. 'blank sample')"
+    }
+  },
+  "rules": [
+    { "match": "coral reef", "envo": "ENVO_00000150", "label": "coral reef", "priority": 20 },
+    { "match": "sea anemone", "envo": "ENVO_00000150", "label": "coral reef", "priority": 20, "note": "reef-associated cnidarian; corpus is coral-monitoring dominated" },
+    { "match": "coral", "envo": "ENVO_00000150", "label": "coral reef", "priority": 20 },
+    { "match": "reef", "envo": "ENVO_00000150", "label": "coral reef", "priority": 20, "note": "generic reef in a coral-monitoring corpus" },
+    { "match": "hydrothermal vent", "envo": "ENVO_00000215", "label": "hydrothermal vent", "priority": 20 },
+    { "match": "drinking water", "envo": "ENVO_00003064", "label": "drinking water", "priority": 20 },
+    { "match": "wastewater", "envo": "ENVO_00002001", "label": "waste water", "priority": 20 },
+    { "match": "seawater", "envo": "ENVO_01001964", "label": "seawater", "priority": 20 },
+    { "match": "sludge", "envo": "ENVO_00002046", "label": "activated sludge", "priority": 20 },
+    { "match": "sediment", "envo": "ENVO_00002007", "label": "sediment", "priority": 20 },
+    { "match": "mangrove", "envo": "ENVO_00000057", "label": "mangrove swamp", "priority": 20 },
+    { "match": "seagrass", "envo": "ENVO_01001001", "label": "plant-associated environment", "priority": 20, "note": "marine flowering plant; ENVO has no seagrass class" },
+    { "match": "rhizosphere", "envo": "ENVO_00005801", "label": "rhizosphere", "priority": 20 },
+    { "match": "root", "envo": "ENVO_00005801", "label": "rhizosphere", "priority": 20, "note": "root-associated environment = rhizosphere" },
+    { "match": "plant", "envo": "ENVO_01001001", "label": "plant-associated environment", "priority": 20 },
+    { "match": "soil", "envo": "ENVO_00001998", "label": "soil", "priority": 20 },
+    { "match": "biofouling", "envo": "ENVO_06105023", "label": "biofouling", "priority": 20 },
+    { "match": "biofilm", "envo": "ENVO_00002034", "label": "biofilm", "priority": 20 },
+    { "match": "bioreactor", "envo": "ENVO_00002123", "label": "bioreactor", "priority": 20 },
+    { "match": "electrolysis cell", "envo": "ENVO_00002123", "label": "bioreactor", "priority": 20, "note": "electrochemical reactor with biofilm" },
+    { "match": "membrane", "envo": "ENVO_00002123", "label": "bioreactor", "priority": 20, "note": "membrane bioreactor" },
+    { "match": "air", "envo": "ENVO_00002005", "label": "air", "priority": 20 },
+    { "match": "atmosphere", "envo": "ENVO_01000267", "label": "atmosphere", "priority": 20 },
+    { "match": "desert", "envo": "ENVO_00000097", "label": "desert area", "priority": 20 },
+    { "match": "freshwater", "envo": "ENVO_00000873", "label": "freshwater biome", "priority": 20 },
+    { "match": "estuar", "envo": "ENVO_00000045", "label": "estuary", "priority": 20 },
+    { "match": "gut", "envo": "ENVO_2100002", "label": "intestine environment", "priority": 30 },
+    { "match": "skin", "envo": "ENVO_2100003", "label": "skin environment", "priority": 30 },
+    { "match": "invertebrate", "envo": "ENVO_01001002", "label": "animal-associated environment", "priority": 10 },
+    { "match": "insect", "envo": "ENVO_01001002", "label": "animal-associated environment", "priority": 10 },
+    { "match": "animal", "envo": "ENVO_01001002", "label": "animal-associated environment", "priority": 10 },
+    { "match": "marine", "envo": "ENVO_00000015", "label": "ocean", "priority": 5, "note": "generic marine; specific habitats (sediment, reef, vent) win on priority" }
+  ],
+  "explicit": {
+    "metagenome": { "status": "ambiguous", "note": "bare 'metagenome' carries no habitat information" },
+    "bacterium": { "status": "ambiguous", "note": "kingdom-level string, no habitat" },
+    "blank sample": { "status": "control", "note": "lab control material, not an organism" },
+    "symbiont metagenome": { "status": "ambiguous", "note": "symbiotic relationship, not a habitat" },
+    "human metagenome": { "status": "ambiguous", "note": "no body site specified; ENVO has no generic human-environment class" },
+    "human lung metagenome": { "status": "ambiguous", "note": "ENVO has no lung/respiratory environment class; Uberon increment later" },
+    "human oral metagenome": { "status": "ambiguous", "note": "ENVO has no oral cavity class; Uberon increment later" },
+    "human nasopharyngeal metagenome": { "status": "ambiguous", "note": "ENVO has no nasopharyngeal class; Uberon increment later" },
+    "oral metagenome": { "status": "ambiguous", "note": "ENVO has no oral cavity class; Uberon increment later" },
+    "human saliva metagenome": { "status": "ambiguous", "note": "ENVO has no saliva/oral class; Uberon increment later" }
+  }
+}

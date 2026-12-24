@@ -1,0 +1,27 @@
+{
+ "envo_release": "v2026-10-23",
+ "envo_source": "https://raw.githubusercontent.com/EnvironmentOntology/envo/v2026-10-23/envo.json",
+ "taxdump": {
+  "dir": "/home/alarawms/.hermes/cache/scratch/o1",
+  "source": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz",
+  "files": {
+   "names.dmp": 366245698,
+   "nodes.dmp": 268673245
+  }
+ },
+ "built_at": "2026-12-24T05:22:28Z",
+ "corpus": {
+  "distinct_strings": 917,
+  "total_runs": 47206,
+  "distinct_tax_ids": 917
+ },
+ "coverage": {
+  "environment_runs": 21774,
+  "organism_only_runs": 19073,
+  "ambiguous_runs": 6288,
+  "control_runs": 71,
+  "taxon_resolved_runs": 47206,
+  "union_runs": 47206,
+  "union_pct": 100.0
+ }
+}

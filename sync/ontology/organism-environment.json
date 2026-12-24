@@ -1,0 +1,4698 @@
+{
+ "metagenome": {
+  "status": "ambiguous",
+  "note": "bare 'metagenome' carries no habitat information",
+  "source": "curated-explicit"
+ },
+ "coral metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000150",
+  "label": "coral reef",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "coral"
+ },
+ "soil metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00001998",
+  "label": "soil",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "soil"
+ },
+ "Homo sapiens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "marine metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000015",
+  "label": "ocean",
+  "note": "generic marine; specific habitats (sediment, reef, vent) win on priority",
+  "source": "curated-rule",
+  "matched": "marine"
+ },
+ "Klebsiella pneumoniae 11227-1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus aureus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "sediment metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002007",
+  "label": "sediment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "sediment"
+ },
+ "Acinetobacter baumannii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "seawater metagenome": {
+  "status": "environment",
+  "envo": "ENVO_01001964",
+  "label": "seawater",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "seawater"
+ },
+ "Pseudomonas aeruginosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "wastewater metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002001",
+  "label": "waste water",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "wastewater"
+ },
+ "marine sediment metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002007",
+  "label": "sediment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "sediment"
+ },
+ "root metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00005801",
+  "label": "rhizosphere",
+  "note": "root-associated environment = rhizosphere",
+  "source": "curated-rule",
+  "matched": "root"
+ },
+ "Severe acute respiratory syndrome coronavirus 2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "bacterium": {
+  "status": "ambiguous",
+  "note": "kingdom-level string, no habitat",
+  "source": "curated-explicit"
+ },
+ "Aedes aegypti": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "coral reef metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000150",
+  "label": "coral reef",
+  "note": "generic reef in a coral-monitoring corpus",
+  "source": "curated-rule",
+  "matched": "reef"
+ },
+ "Phoenix dactylifera": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Minnesota": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "human gut metagenome": {
+  "status": "environment",
+  "envo": "ENVO_2100002",
+  "label": "intestine environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "gut"
+ },
+ "invertebrate metagenome": {
+  "status": "environment",
+  "envo": "ENVO_01001002",
+  "label": "animal-associated environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "invertebrate"
+ },
+ "biofouling metagenome": {
+  "status": "environment",
+  "envo": "ENVO_06105023",
+  "label": "biofouling",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "biofouling"
+ },
+ "Escherichia coli": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "rhizosphere metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00005801",
+  "label": "rhizosphere",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "rhizosphere"
+ },
+ "Salmonella enterica subsp. enterica serovar Enteritidis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella pneumoniae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "gut metagenome": {
+  "status": "environment",
+  "envo": "ENVO_2100002",
+  "label": "intestine environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "gut"
+ },
+ "plant metagenome": {
+  "status": "environment",
+  "envo": "ENVO_01001001",
+  "label": "plant-associated environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "plant"
+ },
+ "seagrass metagenome": {
+  "status": "environment",
+  "envo": "ENVO_01001001",
+  "label": "plant-associated environment",
+  "note": "marine flowering plant; ENVO has no seagrass class",
+  "source": "curated-rule",
+  "matched": "seagrass"
+ },
+ "mangrove metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000057",
+  "label": "mangrove swamp",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "mangrove"
+ },
+ "Platygyra daedalea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "symbiont metagenome": {
+  "status": "ambiguous",
+  "note": "symbiotic relationship, not a habitat",
+  "source": "curated-explicit"
+ },
+ "activated sludge metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002046",
+  "label": "activated sludge",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "sludge"
+ },
+ "air metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002005",
+  "label": "air",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "air"
+ },
+ "hydrothermal vent metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000215",
+  "label": "hydrothermal vent",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "hydrothermal vent"
+ },
+ "bioreactor metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002123",
+  "label": "bioreactor",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "bioreactor"
+ },
+ "insect metagenome": {
+  "status": "environment",
+  "envo": "ENVO_01001002",
+  "label": "animal-associated environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "insect"
+ },
+ "Rhazya stricta": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chenopodium quinoa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amphiprion bicinctus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Avicennia marina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cyanobacteriota": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "human metagenome": {
+  "status": "ambiguous",
+  "note": "no body site specified; ENVO has no generic human-environment class",
+  "source": "curated-explicit"
+ },
+ "Gallus gallus gallus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptococcus agalactiae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "biofilm metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002034",
+  "label": "biofilm",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "biofilm"
+ },
+ "Paracirrhites forsteri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "human lung metagenome": {
+  "status": "ambiguous",
+  "note": "ENVO has no lung/respiratory environment class; Uberon increment later",
+  "source": "curated-explicit"
+ },
+ "human oral metagenome": {
+  "status": "ambiguous",
+  "note": "ENVO has no oral cavity class; Uberon increment later",
+  "source": "curated-explicit"
+ },
+ "human skin metagenome": {
+  "status": "environment",
+  "envo": "ENVO_2100003",
+  "label": "skin environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "skin"
+ },
+ "human nasopharyngeal metagenome": {
+  "status": "ambiguous",
+  "note": "ENVO has no nasopharyngeal class; Uberon increment later",
+  "source": "curated-explicit"
+ },
+ "Arabidopsis thaliana": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudochromis flavivertex": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cenchrus americanus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "blank sample": {
+  "status": "control",
+  "note": "lab control material, not an organism",
+  "source": "curated-explicit"
+ },
+ "Camelus dromedarius": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "insect gut metagenome": {
+  "status": "environment",
+  "envo": "ENVO_2100002",
+  "label": "intestine environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "gut"
+ },
+ "Lithoscaptus sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pocillopora favosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "sea anemone metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000150",
+  "label": "coral reef",
+  "note": "reef-associated cnidarian; corpus is coral-monitoring dominated",
+  "source": "curated-rule",
+  "matched": "sea anemone"
+ },
+ "Candidatus Nitrosopelagicus sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dendrophyllia sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Exaiptasia diaphana": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "fish gut metagenome": {
+  "status": "environment",
+  "envo": "ENVO_2100002",
+  "label": "intestine environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "gut"
+ },
+ "Paracoccaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Coscinaraea monile": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Psammocora profundacella": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "drinking water metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00003064",
+  "label": "drinking water",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "drinking water"
+ },
+ "Rhynchophorus ferrugineus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Pelagibacteraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Oryza sativa Japonica Group": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Betapolyomavirus hominis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ctenactis echinata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Symbiodinium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pomacanthus maculosus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rattus norvegicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nicotiana benthamiana": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "electrolysis cell metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002123",
+  "label": "bioreactor",
+  "note": "electrochemical reactor with biofilm",
+  "source": "curated-rule",
+  "matched": "electrolysis cell"
+ },
+ "membrane metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002123",
+  "label": "bioreactor",
+  "note": "membrane bioreactor",
+  "source": "curated-rule",
+  "matched": "membrane"
+ },
+ "brine metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Anopheles stephensi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mycobacterium riyadhense": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "sludge metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00002046",
+  "label": "activated sludge",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "sludge"
+ },
+ "mouse gut metagenome": {
+  "status": "environment",
+  "envo": "ENVO_2100002",
+  "label": "intestine environment",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "gut"
+ },
+ "Fungia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tubipora sp. 2 LM-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "sponge metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gammaproteobacteria bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "oral metagenome": {
+  "status": "ambiguous",
+  "note": "ENVO has no oral cavity class; Uberon increment later",
+  "source": "curated-explicit"
+ },
+ "Caenorhabditis elegans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "algae metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "fish metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Prochlorococcus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Triticum aestivum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Opecarcinus sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "human saliva metagenome": {
+  "status": "ambiguous",
+  "note": "ENVO has no saliva/oral class; Uberon increment later",
+  "source": "curated-explicit"
+ },
+ "human vaginal metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "synthetic construct": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus paralicheniformis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidozyma auris": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Diploastrea heliopora": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Caranx ignobilis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dascyllus trimaculatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Desulfobulbaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Influenza A virus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudochromis fridmani": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vicia faba": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cryptococcus deneoformans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Desulfobacteraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paracalyptrophora hawaiinensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Desulfobacterales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudochromis olivaceus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tubipora sp. 1 LM-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "feces metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Alphaproteobacteria bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acartia fossae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "viral metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eremalauda dunni": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Symbiodiniaceae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Apis mellifera jemenitica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonadaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "artificial sequences": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Galaxea fascicularis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonadota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "freshwater metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000873",
+  "label": "freshwater biome",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "freshwater"
+ },
+ "leaf metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus haynesii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bathypathes thermophila": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon trifascialis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Endozoicomonas sp. 6c": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eremopterix nigriceps": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ovis aries": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhodospirillaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Infantis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "aquatic metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Alaemon alaudipes": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Endozoicomonas": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Moraxellaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vinciguerria mabahiss": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xynomaia sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Catharanthus roseus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Coffea arabica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cyamopsis tetragonoloba": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fidelibacterota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gryllus bimaculatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites lutea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Symbiodinium microadriaticum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Trichloromonas acetexigens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "[Pennisetum] glaucum subsp. monodii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "marine plankton metagenome": {
+  "status": "environment",
+  "envo": "ENVO_00000015",
+  "label": "ocean",
+  "note": "generic marine; specific habitats (sediment, reef, vent) win on priority",
+  "source": "curated-rule",
+  "matched": "marine"
+ },
+ "Cryptococcus neoformans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella quasipneumoniae subsp. similipneumoniae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Middle East respiratory syndrome-related coronavirus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudohapalocarcinus ransoni": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salinivibrio kushneri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus pasteuri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Balneolaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fungi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halomonas caseinilytica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halophila stipulacea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus argenteus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Stylophora pistillata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "crab metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "pancrustacean metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "uncultured marine benthic group E euryarchaeote": {
+  "status": "environment",
+  "envo": "ENVO_00000015",
+  "label": "ocean",
+  "note": "generic marine; specific habitats (sediment, reef, vent) win on priority",
+  "source": "curated-rule",
+  "matched": "marine"
+ },
+ "Dacryomaia sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Deltaproteobacteria bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Prochloraceae cyanobacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudoalteromonas sp. UG3-1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "microbial fuel cell bacterium A1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Arachis hypogaea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacteriovoracaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Coxiellaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dehalococcoidia bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Micrococcaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Simmondsia chinensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Spirochaetales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "aff. Cirrhipathes sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. B7164-3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. B7164-8": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Apis mellifera": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sonorensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus subtilis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Benthosema pterotum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cryptochirus coralliodytes": {
+  "status": "environment",
+  "envo": "ENVO_00000150",
+  "label": "coral reef",
+  "note": "",
+  "source": "curated-rule",
+  "matched": "coral"
+ },
+ "Escherichia coli str. K-12 substr. DH10B": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fungicola utinomi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hyalomma sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella quasipneumoniae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mesembryanthemum cryptanthum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Scincus mitranus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Serratia marcescens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Solanum lycopersicum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Solanum pimpinellifolium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Stichopathes cf. contorta": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xanthoparmelia sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Abutilon fruticosum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. M1 SV-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus vallismortis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Betainfluenzavirus influenzae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Breonadia salicina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Enterococcus faecalis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eucalyptus camaldulensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halieaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hiroia krempfi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mammaliicoccus sciuri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Moringa oleifera": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites annae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudothioglobus sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shewanella putrefaciens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xanthomonas citri pv. citri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "biofilter metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "seed metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acropora hemprichii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Altererythrobacter sp. S1-5": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amphibalanus amphitrite": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. B7164-4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. M3 SV-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Arenicellales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacilli bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Scalindua sp. SBR": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cerastes cerastes": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon auriga": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chenopodium berlandieri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cirrhipathes sp. 2 SV-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Culex pipiens complex": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Culex pipiens pallens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Erigeron canadensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eucalyptus rudis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Flavobacteriaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Helicobacteraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella quasipneumoniae subsp. quasipneumoniae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Legionellales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Palythoa tuberculosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Priestia filamentosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudoalteromonas sp. L11": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus epidermidis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus saprophyticus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "anaerobic digester metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "hot springs metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amaranthus caudatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amaranthus cruentus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. B7164-2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. P2 SV-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. (in: firmicutes)": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Pelagibacter sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cerastes gasperettii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cyclobacteriaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dendrophyllia sp. CRV-2015-CentralRedSea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eguchipsammia fistula": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Enterobacter hormaechei": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Enterobacteriaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fizesereneia panda": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Galerida cristata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella variicola subsp. variicola": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Melioribacteraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Neotroglocarcinus dawydoffi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nitrospirales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Piscirickettsiaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites columnaris": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites fontanesii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites lobata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites monticulosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhizotrochus sp. CRV-2015-CentralRedSea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Selenicereus guatemalensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Solanum incanum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Stichopathes sp. B7164-1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xanthoria parietina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Zea mays subsp. mays": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acinonyx jubatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ammomanes cinctura": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus safensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus spizizenii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Basidiobolus meristosporus B9252": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bisbaumannia pacifica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brucella intermedia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Burkholderiaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW4440": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Brocadia sinica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Hydrogenedentota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Omnitrophota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Pelagibacterales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Scalindua sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Thalassarchaeum sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chromatiales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cirrhipathes sp. 1 SV-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Coleofasciculus sp. DSM 104244": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Columba livia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cryptochiridae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dengue virus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Elusimicrobiota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Enterococcus faecium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Euphorbia balsamifera subsp. adenensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fizesereneia sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hapalocarcinus marsupialis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3068": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3107": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3124": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3250": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3263": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3496": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4187": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4299": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4301": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4305": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4409": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4434": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5926": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6053": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6169": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hordeum vulgare": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella variicola": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Microbacterium barkeri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mycobacterium leprae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nanobdellota archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nitrospinaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pentidionis agamae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Planctomycetaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites farasani": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites rus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas asiatica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Punica granatum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Bareilly": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Cerro": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Heidelberg": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Typhimurium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus succinus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptococcus equi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Trapezia tigrina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acarospora sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acidimicrobiales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Aeromonas media": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Agrobacterium deltae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amaranthus hypochondriacus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. B7164-1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Antipathidae sp. P3 SV-2025": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacteroidales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Balanites aegyptiaca": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Blastocatellia bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brandella erythraea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bromus tectorum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brucella abortus 90/50": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brucella melitensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cadra cautella": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3232": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3233": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3240": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3246": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3248": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3320": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3364": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3389": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3390": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3406": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3434": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3479": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3487": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3491": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3528": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW3543": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW4147": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW4293": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW4439": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW4476": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW5831": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Callyspongia sp. GW6084": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Campylobacteraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Aminicenantota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Brocadiia bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Falkowiibacteriota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Tectimicrobiota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Caranx melampygus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Carcharhinus falciformis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cardiobacteriales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon austriacus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon fasciatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon paucifasciatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chalinula sp. GW34181": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chenopodium hircinum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chitinivibrionia bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Clostridiales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Clytie syriaca": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cobetia amphilecti": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Corythoichthys flavofasciatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cosmocampus banneri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Criblamydiaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cryptochirus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Culex quinquefasciatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Delphinium glaucum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dendrophyllia minuscula": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Diadema setosum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Dolosigranulum pigrum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Falco biarmicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Falco peregrinus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Flavopunctelia soredica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Flexistipes sinusarabici DSM 4947": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fluoribacter dumoffii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fungicola syzygia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fusarium proliferatum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halomonadaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3014": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3030": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3047": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3065": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3074": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3077": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3078": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3092": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3125": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3127": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3134": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3145": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3217": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3234": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3265": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3294": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3314": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3387": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3398": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3405": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3407": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3409": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3410": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3413": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3415": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3420": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3430": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3443": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3448": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3488": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3490": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3523": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3574": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3576": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3582": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4082": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4094": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4109": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4193": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4194": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4229": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4249": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4253": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4283": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4298": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4339": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4340": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4377": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4420": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5854": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5871": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5876": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5888": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5889": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5907": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5910": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5915": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5930": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5943": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5967": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5970": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW5971": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6087": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6100": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6139": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6141": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6176": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6186": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW6202": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hordeum vulgare subsp. vulgare": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kiloniellaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella aerogenes": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella grimontii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lantana camara": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Legionella pneumophila": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lens orientalis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Longimicrobiales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Maerua crassifolia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Marinobacter xestospongiae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Maurolicus mucronatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metabacillus crassostreae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Methanobacteriota archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Microcaldota archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nylanderia jaegerskioeldi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pantoea stewartii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Phycisphaeraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Planctomycetota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Platax orbicularis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pocillopora verrucosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites solida": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Propionibacteriaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudoalteromonas galatheae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas rhodesiae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pterois miles": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhinocladiella mackenziei CBS 650.93": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhipicephalus camicasi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rickettsiales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Saccharospirillaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salinivibrio proteolyticus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Enteritidis str. 76-0331": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Kentucky": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sediminibacillus dalangtanensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sphingomonas sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptococcus equi subsp. equi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptococcus equi subsp. zooepidemicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptococcus iniae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Suaeda monoica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tetrapathes": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vibrio harveyi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vibrio metschnikovii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vibrio sp. AH4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Virgibacillus salarius": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Waddliaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Wetmoreana sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW3119": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW4284": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW4286": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW4431": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW5796": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW5850": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW5973": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW6016": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW6026": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW6193": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW6197": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Xestospongia sp. GW6198": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "eukaryotic aquatic metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "spermatophyte root": {
+  "status": "environment",
+  "envo": "ENVO_00005801",
+  "label": "rhizosphere",
+  "note": "root-associated environment = rhizosphere",
+  "source": "curated-rule",
+  "matched": "root"
+ },
+ "Acanthopagrus berda": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acanthopagrus bifasciatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Acinetobacter baumannii 1032241": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Adenium obesum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Aeluropus littoralis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Agriophyllum minus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Aizoon canariense": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Allopathes sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Allorhizobium sp. MR60-2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Allorhizobium sp. MR60-28": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Allorhizobium sp. MR60-29": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Alpheus deuteropus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Alpheus djiboutensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Alpheus gracilis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Alpheus parvirostris": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ammochloa palaestina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amphimedon sp. GW34170": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Amphimedon sp. GW34176": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Anaerolineae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Anagyris foetida": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Analestesa arabica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Anopheles culicifacies": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Anopheles dthali": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Anthelia glauca": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Arthrobacter sp. MR60-3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Arthrobacter sp. MR60-3-2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Arthrobacter sp. QXT-31": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Aspergillus niger": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Astragalus annularis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Astragalus intercedens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Astragalus spinosus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillaceae bacterium MR59-49": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus cereus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus inaquosorum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus mojavensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus pacificus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus rugosus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. D3_4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. D3_6": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. MR59-100": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. MR59-28": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. MR59-89": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. MR59-97": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R1_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R1_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R1_4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R2_13": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R2_3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R2_5": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R2_7": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R2_8": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. R4_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. RO1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. RO2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. RO3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S1_5": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S2_3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S2_4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S2_6": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S3_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S3_7": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S3_8": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus sp. S4_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacillus thuringiensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bacteriovoracales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bdellovibrionales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Betaproteobacteria bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Billgrantia azerbaijanica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Billgrantia gudaonensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bolbometopon muricatum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Bougainvillea spectabilis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brevibacillus parabrevis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brevibacillus sp. R1_6": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Brevundimonas sp. A19_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Campylobacter sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Campylobacterota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Aerophobota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Doudnaibacteriota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Latescibacterota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Moraniibacteriota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Nanoarchaeia archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Pacearchaeota archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Parcubacteria bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Poseidoniales archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Scalindua sp. MBR": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Shikimatogenerans silvanidophilus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Thalassarchaeaceae archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Uhrbacteria bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Candidatus Woesearchaeota archaeon": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Canis lupus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Caryophanaceae bacterium MR60-18": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Caryophanales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cellulomonas sp. JZ18": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cellulosimicrobium cellulans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cellvibrionaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cephalopholis miniata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon larvatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon lineolatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon melannotus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon mesoleucos": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chaetodon semilarvatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chalinula aff. milnei GW34172": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chalinula saudiensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chalinula sp. GW34173": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cheilinus abudjubbe": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cheilinus undulatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chitinivibrionales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chlamydia trachomatis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Chloroflexota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Choeroichthys brachysoma": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cirrhilabrus blatteus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cirrhipathes sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Citrobacter koseri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Citrobacter sedlakii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Clanculus pharaonius": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cleome arabica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cleome brachystyla": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cleome hanburyana": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Clostridium septicum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Coalisina paradoxa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Commiphora gileadensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Conus erythraeensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Conus locumtenens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Conus taeniatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Corbichonia decumbens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cronobacter sakazakii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cryomorphaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cucumis melo": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cupriavidus gilardii CR3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cyanotis nyctitropa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cytobacillus firmus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cytobacillus gottheilii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cytobacillus oceanisediminis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Cytobacillus sp. MR59-22": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Domibacillus sp. MR59-13": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Douepea arabica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Echinococcus granulosus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Echinocyamus crispus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Echinometra mathaei": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ectobacillus sp. R2_4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eigia longistyla": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Endomicrobiia bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Endozoicomonas sp. G2_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Endozoicomonas sp. G2_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Enterobacter cloacae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Enterobacter sp. K16B": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ephedra foliata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ephedra transitoria": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Erythrobacter sp. A6_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Eucidaris metularia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fibrobacterales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Fizesereneia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Flavocaranx bajad": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Flavopunctelia flaventior": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Forsskaolea tenacissima": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gallionellaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gastridium phleoides": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gemmatimonadota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Glaucostegus halavi": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gonodactylaceus falcatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Gymnarrhena micrantha": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Habropetalum dawei": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haemophilus parainfluenzae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haliclona sp. GW34178": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halobates melleus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halomonas elongata DSM 2581": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Halomonas sp. BMC6": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW3236": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Haplosclerida sp. GW4310": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Heniochus diphreutes": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Heniochus intermedius": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Heteractis magnifica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Heteroderis pusilla": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hipposcarus harid": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Human orthorubulavirus 2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Hyphomicrobiales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-53": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-74": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-76": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-77": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-79": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. MR59-93": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Idiomarina sp. sample11": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ignavibacteriales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Influenza A virus (A/Saudi Arabia/01/2013(H3N2))": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ischnocolus sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Isoptericola variabilis 225": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Jebusaea hammerschmidtii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Juncus punctorius": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kalanchoe bentii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kalanchoe citrina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kanahia laniflora": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kangiellaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella michiganensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella phage PWKp14": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Klebsiella pneumoniae subsp. pneumoniae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kofleriaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Kushneria sp. AK266": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Labrenzia sp. R4_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Labrenzia sp. R4_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Labrenzia sp. R5_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Larabicus quadrilineatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lavandula pubescens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Legionella saoudiensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lemna gibba": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lens culinaris": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lichinales sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Limisphaerales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Litorivicinaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Lycium shawii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Macropharyngodon marisrubri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mammaliicoccus vitulinus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mentha longifolia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mentha x verticillata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mesembryanthemum nodiflorum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mesobacillus sp. MR59-45": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Messor ebeninus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metabacillus halosaccharovorans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metabacillus litoralis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metabacillus niabensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metabacillus sp. MR59-14": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metabacillus sp. MR59-15": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Metapseudomonas otitidis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Microbacterium sp. JZ31": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Microbacterium sp. MR60-10": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Minilabrus striatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mobula thurstoni": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Modicisalibacter sp. MR59-85": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Monanchora sp. GW34180": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Mycobacterium tuberculosis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Myxococcota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nitrospinales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nitrospirota bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nocardiopsis halophila": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Nylanderia sp. 07 JW-2019": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ochradenus baccatus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Oligoflexia bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Oreochromis spilurus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Oryza sativa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Oryza sativa Indica Group": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Otostegia fruticosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ovabunda macrospiculata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Oxycheilinus mentalis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paenibacillus aquistagni": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paenibacillus sp. MR59-34": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paenibacillus sp. MR59-35": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paenibacillus sp. UKAQ_18": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pancratium tortuosum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paracheilinus octotaenia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paracoccus sp. R12_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Paracoccus sp. R12_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Parasyscia wittmeri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Parmotrema austrosinense": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Parupeneus macronemus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Petrosia elephantotus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Petrosia sp. GW34179": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Petrosia spheroida": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Phaeobacter italicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Photobacterium ganghwense": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Phyllogeiton discolor": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Physconia sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Picris abyssinica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Picris asplenioides subsp. asplenioides": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Picris babylonica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Plasmodium falciparum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Plectropomus pessuliferus marisrubri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pontibacter sp. MR59-6": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites somaliensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Porites sp. 2 TIT-2021": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Prionocidaris baculosa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Prochlorococcus marinus subsp. marinus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Proteus mirabilis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Protoparmeliopsis sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudocirrhipathes sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonadales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas lundensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas nitroreducens": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas sp. KB-10": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas sp. MR60-30": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Pseudomonas sp. S5(2021)": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Psychrobacter immobilis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Psychrobacter sp. AH5": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Qipengyuania flava": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Qipengyuania sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Radianthus crispa": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ralstonia holmesii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ramaliella tortuosissima": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ramalina farinacea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhabdosargus sarba": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rheinheimera sp. MR60-21": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rheinheimera sp. MR60-27": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rheinheimera sp. MR60-4": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rheinheimera sp. MR60-7": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhinocladiella mackenziei": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhipicephalus linnaei": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhipicephalus turanicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhizobium rosettiformans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhodobacterales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhodospirillales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rhodothermales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rickettsiaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rift Valley fever virus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rorida droserifolia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rorida quinquenervia": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rossellomorea pakistanensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rossellomorea sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rossellomorea sp. MR59-7": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rossellomorea sp. MR59-92": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ruegeria sp. R13_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ruegeria sp. R14_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ruegeria sp. R8_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Ruegeria sp. R8_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Rusavskia elegans": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salinisphaera sp. G21_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Braenderup": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Concord": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Lagos": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Montevideo": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Saintpaul str. CFSAN004160": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Salmonella enterica subsp. enterica serovar Wien": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Saprospiraceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Scarus arabicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Scarus fuscopurpureus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Schizostauron rawaii": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sediminibacillus sp. MR59-71": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shewanella algae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shimia sp. R10_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shimia sp. R11_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shimia sp. R9_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shimia sp. R9_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Shimia sp. R9_3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Solanum tarderemotum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Solanum virginianum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sparidentex hasta": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sphyrna mokarran": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Spirochaetaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus haemolyticus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Staphylococcus warneri": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Stenella longirostris": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptococcaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptomyces sp. MR60-20": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptomyces sp. UKAQ_23": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptomyces thinghirensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Streptomyces tricolor": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Stutzerimonas marianensis": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Suaeda aralocaspica": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sulfitobacter sp. R18_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sulfitobacter sp. R18_2": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Sutcliffiella sp. BMC8": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Syntrophobacterales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Teloschistes arabicus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thalassospira sp. A3_1": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thalassotalea sp. G20_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thermoactinomycetaceae bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thiotrichales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thomassinia gebioides": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thulinella chrysantha": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Thymus serpyllum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tribulus macropterus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tridacna squamosina": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Triticum turgidum subsp. durum": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tropicibacter sp. R15_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Tropicibacter sp. R16_0": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Upeneus oligospilus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Usnea articulata": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vampirovibrionales bacterium": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vibrio cholerae": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vibrio tritonius": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Virgibacillus sp. PL25": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vreelandella sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vreelandella sp. MR59-3": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vreelandella sp. MR59-57": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vreelandella sp. MR59-60": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vreelandella sp. MR59-96": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Vreelandella sp. sample12": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Withania somnifera": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Zaleya pentandra": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "Zoegea leptaurea": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "cf. Lithoscaptus sp.": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "honey metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "human respiratory syncytial virus": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ },
+ "sand metagenome": {
+  "status": "organism_only",
+  "note": "no habitat information in string; taxon side annotates",
+  "source": "curated-default"
+ }
+}
