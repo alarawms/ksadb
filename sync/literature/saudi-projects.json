@@ -1,0 +1,3652 @@
+[
+ {
+  "accession": "PRJEB38019",
+  "title": "Analysis of global whole genome sequence data of Streptococcus equi collected from equines associated with strangles",
+  "institution": "Animal Health Trust"
+ },
+ {
+  "accession": "PRJEB86314",
+  "title": "MARUMBA",
+  "institution": "AZTI-Tecnalia"
+ },
+ {
+  "accession": "PRJEB55112",
+  "title": "Soil Metagenomics in jeddah, Saudi Arabia",
+  "institution": "Aala Abulfaraj"
+ },
+ {
+  "accession": "PRJEB62870",
+  "title": "Soil Metagenomics (Abutilon plant)",
+  "institution": "Aala Abulfaraj"
+ },
+ {
+  "accession": "PRJNA234474",
+  "title": "Camelus dromedarius breed:Arabia Genome sequencing and assembly",
+  "institution": "BGI Group"
+ },
+ {
+  "accession": "PRJNA173618",
+  "title": "Brucella abortus 90/50 Genome sequencing and assembly",
+  "institution": "BI"
+ },
+ {
+  "accession": "PRJNA233315",
+  "title": "Black Yeasts",
+  "institution": "BI"
+ },
+ {
+  "accession": "PRJNA210525",
+  "title": "Rhynchophorus ferrugineus Transcriptome or Gene expression",
+  "institution": "Beijing Institute of Genomics, Chinese Academy of Sciences"
+ },
+ {
+  "accession": "PRJEB87169",
+  "title": "Boraginales phylogenomics",
+  "institution": "University of Bonn"
+ },
+ {
+  "accession": "PRJEB36683",
+  "title": "A fatal outbreak of hypervirulent and multidrug resistant clone (ST2096) of Klebsiella pneumoniae silently transmitting in a Saudi Arabia western region hospital: a clinical and molecular surveillance study",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB84127",
+  "title": "Genomic Epidemiology and Phenotypic Characterization of Pseudomonas aeruginosa in the country",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB106069",
+  "title": "Rub' al-Khali 16S rRNA Amplicon Survey",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB45515",
+  "title": "Saudi Arabian SARS-CoV-2 genomes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB91289",
+  "title": "Epidemiological Study to Identify the Most Common Acinetobacter Strains in Saudi Arabia and Assess Their Antibiotic Resistance and Virulence Profile",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB59751",
+  "title": "MRSA genomic epidemiology in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1296828",
+  "title": "DIVA",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB86620",
+  "title": "Genomic Insights into the Epidemiology of Hospital-Acquired Acinetobacter Baumannii Across Saudi Hospitals",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB71150",
+  "title": "Population structure of invasive MRSA in Saudi Arabia hospitals with genomic epidemiology approaches",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA565621",
+  "title": "Fine-scale delineation of host-specific Symbiodiniaceae genotypes shows little correspondence to patterns in previous bleaching severities on a Central Red Sea reef system",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB125153",
+  "title": "Rub' al-Khali Soil Shotgun Metagenomes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA415044",
+  "title": "Microorganisms Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1439601",
+  "title": "Discovery and characterization of compact Type II-C Cas9 nucleases with expanded PAM recognition and improved specificity",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB66182",
+  "title": "Evolution and epidemiology of ESKAPE pathogens in the Kingdom of Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1278712",
+  "title": "whole genome sequence with 254 date palm and 155 F1 individuals",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA271738",
+  "title": "Nutrient addition mesocosm experiment Targeted Locus (Loci)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA613842",
+  "title": "Arabian Sea coastal cores",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA306572",
+  "title": "Symbiodinium ITS2 Arabian Seas",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB111735",
+  "title": "Rub' al-Khali Pangenome Reference (RAK-PR)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB67737",
+  "title": "Unraveling the Population Structure of Salmonella Minnesota Strains in Food Retail Outlets in the Kingdom of Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1305227",
+  "title": "Tracing 5,000 years of marine biodiversity shifts in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1288244",
+  "title": "Dynamic interplay of plant and water availability on the desert soil microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA505592",
+  "title": "Indeep Project",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1333376",
+  "title": "Red Sea Decade Expedition 2022 metagenomics of Red Sea sediment samples",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB81867",
+  "title": "A comprehensive study of the population dynamics of Hospital-Acquired MRSA using genomic epidemiology within a healthcare facility in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1353607",
+  "title": "Eukaryotic communities from the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1216728",
+  "title": "Assessing prokaryotic benthic communities in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA339628",
+  "title": "sediment metagenome Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB79567",
+  "title": "Deciphering the Epidemiology and Population Structure of Salmonella enteritidis in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1348955",
+  "title": "Darwin21 bacterial genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB80330",
+  "title": "Establishing a national defense strategy through epidemiology wastewater surveillance at the airport",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA577376",
+  "title": "Local adaptation moderates the response of a cnidarian symbiosis to warming",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1000118",
+  "title": "Coral reef inventory",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA611941",
+  "title": "Effect of superhydrophobic sand mulches on bacterial communities associated with crops",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA980126",
+  "title": "Bacterioplankton communities of Red Sea watercolumn",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA813530",
+  "title": "Mangrove sediment bacterial community raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB69284",
+  "title": "Utilizing the COVID-19 pandemic to examine mass gatherings in the emergence of antimicrobial resistance: a wastewater-based surveillance in Saudi Arabia from 2020 to 2022",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB94117",
+  "title": "Analysis of Arabian Gulf biofouling communities using environmental DNA metabarcoding with COI",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA485689",
+  "title": "Cryptobiome COI raw reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA616121",
+  "title": "Marine sediments Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1168291",
+  "title": "Fluorescence in coral-dwelling gall crabs",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1518281",
+  "title": "Microbial diversity of gray mangrove trees in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1271416",
+  "title": "Rabigh lagoon four seasons",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA482213",
+  "title": "Bacteria associated with mangrove crab organs Metagenome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1321291",
+  "title": "Platygyra daedalea ezRAD",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB65896",
+  "title": "Probiotics reshape the coral microbiome in situ without affecting the surrounding environment",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB64197",
+  "title": "Study about the dissemination of staphylococci in the retails shops and hospital with focus on Staphylococcus aureus.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB83009",
+  "title": "The removal of emerging contaminants is plant species dependent in a submerged natural biofiltration",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB81310",
+  "title": "18S rRNA gene amplicon sequencing of seawater eDNA and bulk DNA of panel scrapings from NEOM",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB81309",
+  "title": "COI gene amplicon sequencing of seawater eDNA and bulk DNA of panel scrapings from NEOM",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1074537",
+  "title": "Coral population genomic connectivity around the Arabian Peninsula",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB43916",
+  "title": "Airborne Eukaryotes in the Red Sea Region",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA964583",
+  "title": "Cassiopea sp microbiota",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA491299",
+  "title": "Microbiome flexibility of Pocillopora verrucosa and Acropora hemprichii from the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1048397",
+  "title": "Coral bacterial diversity in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB101035",
+  "title": "An innovative strategy to select polyester-degrading microbial species and enzymes from the Red Sea mangrove sediments using polyethylene terephthalate (PET) and cork material as sole source of carbon",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1123499",
+  "title": "EM-seq, RNA-seq, and 16S rRNA gene amplicon sequencing of Pocillopora verrucosa holobiont",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA577392",
+  "title": "Heat stress transcends partner specificity in the symbiosis establishment of a symbiotic cnidarian",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA592571",
+  "title": "Seagrass microbial diversity",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB84036",
+  "title": "The effect of biochar on enhancing the performance of Vegetated biofiltration systems",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA748390",
+  "title": "Synechococcus and Prochlorococcus diversity along the Red Sea basin",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA508596",
+  "title": "Response of sediment bacterial community to thermal variations",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB14387",
+  "title": "Fate and persistence of a pathogenic NDM-1-positive Escherichia coli strain in anaerobic and aerobic sludge microcosms",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA899789",
+  "title": "Sequencing data of microbial communities in the southern Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA574590",
+  "title": "Red Sea seagrass microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJDB13015",
+  "title": "Sand storm metagenomics in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB62676",
+  "title": "Accounting for the role of the individual treatment process in WWTPs: Study of four wastewater treatment plants receiving similar influent stream",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB37734",
+  "title": "Effect on seed germination and crop yield vary depending on the type of treated wastewater matrix",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB84024",
+  "title": "eDNA sequencing survey of elasmobranchs in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1521687",
+  "title": "Reef water bacterial microbiomes across Red Sea coral Reefs",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB64188",
+  "title": "Extracting the cell-free extracellular DNA from wastewater: a critical evaluation",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB21956",
+  "title": "Increasing tetracycline concentrations on the performance and communities of microalgae photo-bioreactors to treat effluent from anaerobic membrane reactors.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB70790",
+  "title": "NGS-Guided Epidemiological Analysis of Multidrug-Resistant Pseudomonas aeruginosa in Tertiary Hospitals of Jeddah and Riyadh, Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB57387",
+  "title": "Effect of decreasing hydraulic retention time of anaerobic membrane bioreactor in reactor performance and the removal of bacterial pathogens",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1065643",
+  "title": "AlRub' AlGhali: a study of the Empty Quarter in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA395437",
+  "title": "Mesocoms marine planktonic metagenome Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1348881",
+  "title": "Target enrichment of Antipatharia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA279080",
+  "title": "Red Sea Zooplankton Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1242728",
+  "title": "Investigating bacterial and Symbiodiniaceae communities associated with the octocoral Tubipora",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA394597",
+  "title": "Pocillopora verrucosa metagenome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB49260",
+  "title": "Antibiotic resistance investigation in wastewater of COVID-19 specialty hospital using metagenomics",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA245474",
+  "title": "Activated Sludge Samples",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB6513",
+  "title": "Diversity and dynamics of dominant and rare bacterial taxa in replicate sequencing batch reactors operated under different solids retention time and seeded with either acclimated or non-acclimated sludge",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA993563",
+  "title": "Mangrove microbial mat microbial communities",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA720541",
+  "title": "Biogeographic comparison of bacterial communities of arid mangrove forest soils at verying spatial scales",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB5835",
+  "title": "Anthropogenic contamination in Red Sea and their potential impact on marine water microbial community",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA437202",
+  "title": "Red Sea coral metagenomes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA786350",
+  "title": "Seasonal comparison of bacterial communities in an arid Avicennia marina mangrove forest",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB109730",
+  "title": "COI metabarcoding of bulk and soaking-derived eDNA from Red Sea panels and pontoons",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB65108",
+  "title": "18S rRNA metabarcoding of gut contents of Red Sea Pseudochromidae",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1137256",
+  "title": "Population genetics of a habitat-forming scleractinian coral in the mesophotic and deep-sea of the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB8654",
+  "title": "Microbial dynamics and biofouling in suspended and attached growth anaerobic membrane bioreactors treating low-strength synthetic wastewater",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1179974",
+  "title": "Mesopelagic fish diet metabarcoding",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1243197",
+  "title": "Indo-Pacific Tubipora",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1242829",
+  "title": "Symbiodiniaceae communities associated with the octocoral Tubipora",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB25811",
+  "title": "Bacteriophages To Sensitize A Pathogenic New Delhi Metallo β-lactamase-positive Escherichia coli To Solar Disinfection",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA254025",
+  "title": "Extracellular DNA marine sediment Targeted Locus (Loci)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA280923",
+  "title": "Global survey of coral (Stylophora pistillata and Pocillopora verrucosa) and seawater bacteria",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA590506",
+  "title": "Red Sea seagrass (Halophila stipulacea) sediment archaeal and bacterial microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB45516",
+  "title": "Metagenomic investigation of antibiotic resistance genes and virulence factor genes in extracellular DNA across wastewater treatment processes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA241178",
+  "title": "Surgeonfish gut microbiota Metagenome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1082127",
+  "title": "Polyp Bail-out microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA694427",
+  "title": "Microbiome associated with the gut of Saudi Arabian forager bees",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA524291",
+  "title": "Salinity-conveyed thermotolerance in the coral model Aiptasia is accompanied by distinct changes of the bacterial microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB83844",
+  "title": "Integrating vegetated biofiltration systems with post AnMBRs to reuse the nutrient water and support landscaping",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB64896",
+  "title": "COI metabarcoding of gut contents of Red Sea Pseudochromidae",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1181784",
+  "title": "Pre enriched electrodes, biomass retention, and bioelectrochemical processes collectively enhance methane production in integrated microbial electrolysis cell-anaerobic digestion system",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA479721",
+  "title": "Autonomous Reef Monitoring Structure Red Sea Latitudinal Raw Reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA994007",
+  "title": "Leptoseris associated Symbiodiniaceae community",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA636200",
+  "title": "Overlapping roles of spliceosomal components SF3B1 and PHF5A in rice splicing regulation",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB17854",
+  "title": "Tetracycline driven performance alters and microbial community shift in anaerobic digestion",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA277291",
+  "title": "Ctenactis echinata 16S microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1118458",
+  "title": "Metagenomics of Halobates melleus and hayanus from the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA494341",
+  "title": "Cassiopea Temperature Experiments",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA562159",
+  "title": "Time series study of phytoplankton in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB89680",
+  "title": "Corals treated with probiotics and postbiotics present health improvement and specific microbial/metabolic responses",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB71762",
+  "title": "High quality pearl millet genomes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB75195",
+  "title": "ITS amplicon sequencing to assess the phenotypic plasticity of a major reef-building coral",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB88613",
+  "title": "Heat and Cold Temperature Ranges of Red Sea Corals",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA925301",
+  "title": "From the shallow to the mesophotic: a characterization of Symbiodiniaceae diversity in the Red Sea NEOM region",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB75194",
+  "title": "16S amplicon sequencing to assess the phenotypic plasticity of a major reef-building coral",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1211660",
+  "title": "16s RNA sequences of samples from Red Sea hydrothermal vents Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA497709",
+  "title": "Bacterial microbiome associated with different strains of the sea anemone Aiptasia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB69272",
+  "title": "Metagenomic insights on microbial contaminants and horizontal gene transfer of antibiotic resistance genes in aerobic and anaerobic membrane bioreactor",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB75220",
+  "title": "Anaerobic VS aerobic membrane bioreactor: which one has lower horizontal transfer potential of extracellular antibiotic resistance genes through natural transformation",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB79569",
+  "title": "Assessing the effects of hybrid phage and ultraviolet light treatment as an alternative strategy for membrane cleaning",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA251939",
+  "title": "Environmental zooplankton Targeted Locus (Loci)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA289734",
+  "title": "Red Sea metagenomes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1218774",
+  "title": "Algae-bacterial consortium",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA714198",
+  "title": "Phylogenomics of Porites from the Arabian Peninsula",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB25812",
+  "title": "No bacteriophages (control) set",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1418293",
+  "title": "Bacterial communities associated with the root system of Acacia planted in Khurais desert with different soil amendments",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA261388",
+  "title": "Transcriptomics throughout sex change in Amphiprion bicinctus",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA889753",
+  "title": "retron-mediated single-stranded DNA production in plants",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1023960",
+  "title": "NanoRanger enables rapid single base-pair resolution of genomic disorders",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA282461",
+  "title": "Fungia granulosa microbiome under different salinities",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA910929",
+  "title": "Microbiome of Hatiba Hydrothermal Vent Fields: Metabarcoding",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1133038",
+  "title": "Fungal Diversity in Sediments and Microbial Mats From the Deep Red Sea Hydrothermal Vents.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA701475",
+  "title": "Omics data of the Afifi Brine Pool",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB50284",
+  "title": "Comparision of different commercial library preparations kits for soil metagenomics studies",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA431874",
+  "title": "Microbial communities of desert plants Targeted loci environmental",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA579138",
+  "title": "Performance of extraction methods for extracellular DNA from sediments across marine habitats",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB13897",
+  "title": "Inactivation of blaNDM-1-positive and blaNDM-1-negative Escherichia coli strains and their differential gene expression upon solar irradiation",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB38595",
+  "title": "UV and bacteriophages treatment: chemicals-free approach to reduce fouling in anaerobic membrane bioreactors",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB75930",
+  "title": "16S amplicon sequencing of Red Sea coral reef fish to assess the application of coral probiotics",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB12871",
+  "title": "Correlating the relative abundance of ammonia- and nitrite-oxidizing bacteria with the nitrification performance using Hierarchical Oligonucleotide Primer Extension (HOPE)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1210179",
+  "title": "Remineralization of reverse osmosis produced drinking water: Impact of magnesium on biological stability and microbial community",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB30378",
+  "title": "The microbial community of two lab-scaled anMBR sludge, biofilm, and effluent.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB56506",
+  "title": "ONT Sequencing for SARS-CoV-2 in KAUST wastewater",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB32162",
+  "title": "Mycobacterium riyadhense clinical isolates from Saudi Arabia provides insights into ancestry and adaptive evolution in tuberculosis",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB20120",
+  "title": "Bacterial cell numbers and community structures of seawater biofilm differed depending on the attachment substratum",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA406873",
+  "title": "Transcriptomic response of Exaiptasia pallida to heat stress",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1031940",
+  "title": "An Open-Source, Automated, and Cost-Effective Platform for COVID-19 Diagnosis and Rapid Portable Genomic Surveillance Using Nanopore Sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1121395",
+  "title": "Metagenomes and Genomic Data from Hatiba Hydrothermal Vent Fields, Red Sea, Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB13888",
+  "title": "Solar inactivation of E. coli DSM 1103",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA482222",
+  "title": "sediment meta genome Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB12021",
+  "title": "Variations in the produce-associated microbiota and the occurrence frequency of extended-spectrum beta-lactamase gram-negative bacteria result in different level of ingestion risks",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB12338",
+  "title": "Organic micropollutants in aerobic and anaerobic membrane bioreactors (MBR): changes in microbial communities and gene expression",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB14612",
+  "title": "Molecular-based evaluation of the influent and effluent microbial communities of membrane bioreactor (MBR) systems treating municipal wastewater",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1196688",
+  "title": "Impact of Strigolactone Analogue on Soil Microbial Community Dynamics and Functional Enrichment",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1196701",
+  "title": "Impact of Strigolactone Analogue on Soil Microbial (Fungal) Community Dynamics and Functional Enrichment",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1116146",
+  "title": "Arrayed oligo libraries: genome-wide DNA- and RNP-based platforms for templated and non-templated CRISPR-Cas9 editing in C. elegans",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA557002",
+  "title": "DEVOTES ARMS",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1026919",
+  "title": "Sheybarah Island South Stromatolites",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA543631",
+  "title": "Methanogenic biocathode dynamics in response to set cathode potential changes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB15240",
+  "title": "Chlorination or chloramination: Balancing the regulated THM formation and microbial inactivation in marine aquaculture waters",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB32161",
+  "title": "Bacteria removal efficiencies of varying seawater pretreatment steps to mitigate downstream reverse osmosis membrane fouling",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB48354",
+  "title": "Influence of biofilm thickness and microbial community of the MABR in its performance removing organic micropollutants",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1063583",
+  "title": "Microbiome associated with Mangroove",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1091214",
+  "title": "A reference pangenome for the population of Kingdom of Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1277179",
+  "title": "Shower biofilms and the role of plumbing materials in reverse osmosis water networks",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1457078",
+  "title": "Apis florea Gut Microbiome Genome 16S rRNA gene sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA352340",
+  "title": "Sugar enrichment effect on coral reef bacterioplankton",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB33442",
+  "title": "Understanding the antifouling mechanisms related to copper oxide and zinc oxide nanoparticles in anaerobic membranes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB93958",
+  "title": "Metagenomics data investigating the impact of stagnation on the quality of treated wastewater.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB84203",
+  "title": "A genomic epidemiological study of an outbreak from a hospital in Riyadh",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB58415",
+  "title": "Understanding the role of sorption and biodegradation in the removal of organic micropollutants by MABR with different biofilm thickness",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB9642",
+  "title": "Reduced membrane fouling in an anaerobic electrochemical membrane bioreactors using graphene-coated hollow fiber membranes as the cathode",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB32173",
+  "title": "Evaluating groundwater for changes in chemical and microbial profiles after recharging with treated wastewater",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA755949",
+  "title": "Prochlorococcus sp. RSP50 transcriptome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB15084",
+  "title": "Treatment efficiencies of on-site hospital wastewater treatment plants and the quality of effluent discharged to a centralized municipal wastewater treatment plant",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA183423",
+  "title": "Acropora hemprichii Targeted Locus (Loci)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB19774",
+  "title": "Aquaculture plume in Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA275311",
+  "title": "Comprehensive transcriptome of Acartia fossae",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA805060",
+  "title": "Heterotrophic bacterial community associated with Prochlorococcus sp. RSP50",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1101860",
+  "title": "Pocillopora Arabian species resurrection",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB12586",
+  "title": "Antibiofilm effect enhanced by modification of 1,2,3-triazole and palladium nanoparticles on polysulfone membranes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB9458",
+  "title": "Characterization of biofoulants illustrates different membrane fouling mechanisms for aerobic and anaerobic membrane bioreactors",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA966908",
+  "title": "Cassiopea symbionts ITS2 sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1193628",
+  "title": "Targeted Cas9-Induced DNA Double-Strand Breaks Reveal Differential Epigenetic Responses in Human Cells",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA674723",
+  "title": "LeafGo - Eucalyptus and Peanut genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA261862",
+  "title": "Exaiptasia diaphana isolate:CC7 Genome sequencing and assembly",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA297831",
+  "title": "Aiptasia pallida miRNA analysis",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1231745",
+  "title": "BIK1 functions in the interactions between plant and benficial bacteria",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA638039",
+  "title": "multiplex RPA based Nanopore sequencing for real-time detection of virus",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA875600",
+  "title": "Effect of start-up strategies with functionally redundant and efficient electroactive bacteria on the performance of microbial electrolysis cells fed with domestic wastewater",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA545216",
+  "title": "Enrichment of Marinobacter sp. and Halophilic Homoacetogens at the Biocathode of Microbial Electrosynthesis System Inoculated With Red Sea Brine Pool",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB14918",
+  "title": "Set Anode Potentials Affect the Electron Fluxes and Microbial Community Structure in Propionate-Fed Microbial Electrolysis Cells",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB124667",
+  "title": "Experimental addition of hydrogen supports photophysiological performance and alters the microbiome of the common hard coral Pocillopora favosa following an extreme marine heatwave",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1011006",
+  "title": "Bathypathes thermophila associates Symbiodiniaceae community",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1207559",
+  "title": "Sequencing of 21 genomes (20 accessions + 1 male isolate) of Phoenix dactylifera from Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA631224",
+  "title": "Enrichment of CO2 Fixing Halophiles from Mangrove and Salt Marsh Sediments in Microbial Electrosynthesis Systems using Ceramic-based Cathode Configuration for CO2 Delivery",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA667599",
+  "title": "Whole-genome re-sequencing of pathogenic E. coli strain PI-7",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA715972",
+  "title": "Biofilm communities in RO after cleaning with conventional and nonconentional chemicals",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB102446",
+  "title": "HP1 dimerization drives the condensation and segregation of heterochromatin",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA984813",
+  "title": "Rabigh Lagoon sediments from 4 cores",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB67960",
+  "title": "Highly-efficient mutagenesis, mutant screening and sequencing facilitated the rapid cloning of a stem rust resistance gene in wheat",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB49205",
+  "title": "Red Sea heterotrophic bacteria and DOM sources",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA241056",
+  "title": "Metatranscriptome of neustonic mesozooplankton community",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA843040",
+  "title": "Prochlorococcus sp. RSP50 transcriptome to salinity",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1231766",
+  "title": "BIK1 in plant-bacteria interactions",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1264681",
+  "title": "ONT sequences of Acropora sp.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1286785",
+  "title": "Metagenome samples from Mangrove Sediments collected from the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA418099",
+  "title": "Metagenomes of Brine Water from Afifi Brine Pool",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA489360",
+  "title": "Functional characterization of anchorene in Arabidopsis",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA548363",
+  "title": "MAP4K4 regulates flg22-induced immunity responses",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA613780",
+  "title": "Transcriptomic response of Symbiodinium microadriaticum to long-term nutrient stresses",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA726843",
+  "title": "Trichloromonas acetexigens Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB15519",
+  "title": "Membrane bioreactor-based wastewater treatment plant - Reduction of Viral Diversity, Load and Infectious Capacity",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB6929",
+  "title": "Removal of bacterial contaminants and antibiotic resistance genes by conventional wastewater treatment processes in Saudi Arabia: Is the treated wastewater safe to reuse for agricultural irrigation?",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB98863",
+  "title": "Niche compartmentalization promotes dissolved methane removal and simultaneous nitrification and denitrification in a hybrid MABR",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB85620",
+  "title": "The landscape of SARS-CoV-2 RNA modifications in COVID-19 patients",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1096827",
+  "title": "Metagenomics of Kebrit brine pools",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA593704",
+  "title": "Suakin deep metagenomes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB9501",
+  "title": "Assessing the groundwater quality at a Saudi Arabian agricultural site and the occurrence of antibiotic-resistant opportunistic pathogens on irrigated food produce",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB31563",
+  "title": "Functional metagenomic analysis of airborne samples collected near Red Sea.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA941206",
+  "title": "Bacterial community associated with oil spill in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA994300",
+  "title": "Red Sea fungal community",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1167261",
+  "title": "Metagenomics of Saudi Arabian Desert soils",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1226974",
+  "title": "Amaranthus Genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA350541",
+  "title": "Single-cell genomics of MBG-E collected from Red Sea Atlantis II deep brine",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA517785",
+  "title": "Electrode-dependent anaerobic ammonium oxidation by anammox bacteria",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA592266",
+  "title": "Comparative Genome-Resolved Analysis of Two Physiologically Distant ANAMMOX Cultures Hints Functional Redundancy in Both Ecosystems",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB30480",
+  "title": "Discovering, Characterizing and Applying Acyl Homoserine Lactone Quenching Enzymes to Mitigate Microbial-associated Problems in Saline Conditions",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA241060",
+  "title": "miRNA profiling of neustonic mesozooplankton of Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA267065",
+  "title": "Microbial electrolysis cells reactor sample Targeted Locus (Loci)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1202209",
+  "title": "5' - end Cyanine5 modified ssODNs improve CRISPR-mediated HDR efficiency",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1023480",
+  "title": "Microbes associated with the gills of crabs",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB9638",
+  "title": "Exploring the brine pool in the Red Sea as a source of exoelectrogenic communities",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB32175",
+  "title": "Comparative genomic and transcriptome analysis of M. kansasii subtypes provides new insights on its taxonomy and pathogenicity",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1240850",
+  "title": "V-ATPase regulates the cavitation process in human embryos",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA482223",
+  "title": "Application of an enrichment culture of the marine anammox bacterium Ca . Scalindua for nitrogen removal under moderate salinity and in the presence of organic carbon",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA492998",
+  "title": "anaerobic ammonium oxidation (anammox) reactors Genome sequencing and assembly",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1111306",
+  "title": "The KSA Native Genome Project",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1221355",
+  "title": "Sequence of Scincus mitranus",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA436216",
+  "title": "Black Band Disease Red Sea Corals",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA390234",
+  "title": "Solanum pimpinellifolium cultivar:LA0480 Genome sequencing and assembly",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA578920",
+  "title": "Escherichia coli str. K-12 substr. DH10B isolate:not collected Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA612647",
+  "title": "Shotgun metagenome of brines in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA632549",
+  "title": "Active bacteria associated with honey bee gut",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJDB9762",
+  "title": "Exploration of the cellulase-producing microbes in the Red Sea",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA208614",
+  "title": "SAD1 dynamically regulates alternative splicing and stress tolerance",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB62849",
+  "title": "Unlocking the functional potential of Red Sea coral probiotics",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA981339",
+  "title": "Marine PN/Anammox granular raw-data",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1094883",
+  "title": "Microbial community of biofilms in GD-MBR",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA480846",
+  "title": "Metagenome of biofouled reverse osmosis membranes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA589953",
+  "title": "Characterization of AtCCC1 in plant immunity",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB77735",
+  "title": "Remediation of groundwater contamination by petroleum hydrocarbons via the use of surfactants and biosurfactants",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA284569",
+  "title": "Amphibalanus amphitrite isolate:balanus amphitrite Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA189184",
+  "title": "Stylophora pistillata Targeted Locus",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB63308",
+  "title": "Anode engineering based on Fe2O3/W2N-Ti3C2Tx for promoting the optimal microbial metapopulation in fuel cells",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1027610",
+  "title": "Acropora hemprichii Central Red Sea - Genome sequencing and assembly",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB111952",
+  "title": "Genome sequencing of antibiotic resistant bacterial isolates recovered from aircraft sewage arriving in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA275034",
+  "title": "Dendrophyllia sp. CRV-2015-CentralRedSea Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA275035",
+  "title": "Eguchipsammia fistula Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA275037",
+  "title": "Rhizotrochus sp. CRV-2015-CentralRedSea Raw sequence reads",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1105715",
+  "title": "H3K27ac ChIP-seq for iPSC-derived WT and WASP-KO macrophages",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1234051",
+  "title": "Platygyra daedalea Genome Assembly",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA516038",
+  "title": "Comparison of the microbial community of activated sludge and membrane biofilm",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB21923",
+  "title": "Two plasmids (i.e., blaCTX-M-15-positive and blaOXA-48-positive) were respectively fromKlebsiella pneumoniae L7 and Escherichia coli UPEC-RIY-4 bacteria. We sequenced the plasmid and assembled to several scaffords.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1047108",
+  "title": "HLA-Based Banking of Human Induced Pluripotent Stem Cells in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1137381",
+  "title": "Chromosome level assembly of purple flesh dragon fruit",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1159017",
+  "title": "Whole Genome Sequencing of Saudi Arabia Pomegranate (Punica granatum L.)",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1238256",
+  "title": "Biofilm in passive GD-MBR: Evaluating performance in different concentration of antibiotics and its impact on antibiotic removal and resistance genes in wastewater",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1290853",
+  "title": "Samples were collected from a hot spring at Ain Al-Hara",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1502585",
+  "title": "Marine anammox bioreactor Genome sequencing and assembly",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA616073",
+  "title": "Bacillus Genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB101651",
+  "title": "High-quality PacBio HiFi genome assemblies for two Triticum aestivum introgression lines (RWG34, RWG51) carrying Thinopyrum ponticum Sr43 segments, plus PacBio Iso-Seq BAMs from RWG34 used for transcriptome-guided annotation. PacBio HiFi assemblies (RWG34, RWG51) and full-length Iso-Seq reads (RWG34) supporting annotation and analysis of Sr43-associated introgressed regions in wheat.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB30599",
+  "title": "First report of KPC-2-producing Klebsiella quasipneumoniae in Saudi Arabia by whole-genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB36000",
+  "title": "A novel multidrug resistant Klebsiella pneumoniae strain harboring three co-occurring colistin resistance genes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA779577",
+  "title": "Complete Mitogenome of Dendrophyllia minuscula",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA891101",
+  "title": "KSA001: A reference quality fully annotated genome from a Saudi individual",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1121600",
+  "title": "mNGS Sequencing for Two Clinial Samples",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1158458",
+  "title": "Metagenomic analysis of microbial diversity from hot spring in Al Leith city from Saudi arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1281327",
+  "title": "Falco biarmicus Genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1281361",
+  "title": "Falco peregrinus Genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1328261",
+  "title": "Isolation form Acacia root nodules",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA610593",
+  "title": "Global seagrass microbiome",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB12510",
+  "title": "Isolation and characterization of NDM-positive Escherichia coli from municipal wastewater in Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB90473",
+  "title": "Whole genome sequencing Bioinformatics Coronene degradation Polycyclic aromatic hydrocarbons Bioremediation",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA236441",
+  "title": "Acartia fossae Transcriptome RNASeq",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA241058",
+  "title": "miRNA profile of Acartia fossae",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB31740",
+  "title": "Metagenomics study",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB38060",
+  "title": "Metagenomics study",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB38089",
+  "title": "Metagenomics study of an Imported Multidrug-Resistant Mycobacterium leprae, Saudi Arabia, 2017",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA244965",
+  "title": "Assessing Symbiodinium diversity in scleractinian corals via pyrosequencing-based genotyping of the ITS2 rDNA region",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA701879",
+  "title": "Long-term continuous extraction of medium-chain carboxylates by pertraction with submerged hollow-fiber membranes",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA988171",
+  "title": "High quality, long-read genome sequencing and functional annotation of Saw-toothed Grain Beetles",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1138511",
+  "title": "Chromosome level assembly of purple flesh dragon fruit",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1170330",
+  "title": "Genomic identification of microbial community from gut of Usherhopper",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA1356516",
+  "title": "Pink Lake Isolate from Allith, Saudi Arabia",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA631865",
+  "title": "Microbial succession and mature Biofilm formation on different membrane surfaces operated under low flux conditions in a lab-scale membrane bioreactor",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA657951",
+  "title": "Oryza sativa Indica Group cultivar:Hasawi Genome sequencing",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB114397",
+  "title": "This study identifies an aptamer that selectively binds to perfluorooctanoic acid (PFOA). Upon binding, the aptamer produces fluorescence, which can be used to detect and provide semi-quantitative measurements of PFOA in water matrices.",
+  "institution": "King Abdullah University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA218723",
+  "title": "Foodborne Pathogen Survey",
+  "institution": "U.S. Food and Drug Administration Center for Food Safety and Applied Nutrition"
+ },
+ {
+  "accession": "PRJNA268774",
+  "title": "Pseudomonas nitroreducens strain:Aramco J Genome sequencing and assembly",
+  "institution": "Centro de Investigaciones Biológicas Margarita Salas"
+ },
+ {
+  "accession": "PRJEB83983",
+  "title": "Recovery of massive HQ MAGs from global wastewater treatment plants",
+  "institution": "Center for Microbial Communities"
+ },
+ {
+  "accession": "PRJEB101632",
+  "title": "Darwin21 bacterial genome collection",
+  "institution": "Center of Excellence for Sustainability and Food Security"
+ },
+ {
+  "accession": "PRJEB56918",
+  "title": "Two weeks in the World 2020",
+  "institution": "National Food Institute, Technical University of Denmark"
+ },
+ {
+  "accession": "PRJEB84064",
+  "title": "Global surveillance of antimicrobial resistance 2018-2021",
+  "institution": "National Food Institute, Technical University of Denmark"
+ },
+ {
+  "accession": "PRJEB27621",
+  "title": "Global surveillance of antimicrobial resistance - Batch June 2017",
+  "institution": "National Food Institute, Technical University of Denmark"
+ },
+ {
+  "accession": "PRJEB40798",
+  "title": "Global surveillance of antimicrobial resistance - batch November 2018",
+  "institution": "National Food Institute, Technical University of Denmark"
+ },
+ {
+  "accession": "PRJEB40815",
+  "title": "Global surveillance of antimicrobial resistance - batch November 2017",
+  "institution": "National Food Institute, Technical University of Denmark"
+ },
+ {
+  "accession": "PRJEB40816",
+  "title": "Global surveillance of antimicrobial resistance - batch June 2018",
+  "institution": "National Food Institute, Technical University of Denmark"
+ },
+ {
+  "accession": "PRJNA234382",
+  "title": "KAUST_Soil_Columns Targeted Locus (Loci)",
+  "institution": "Colorado School of Mines"
+ },
+ {
+  "accession": "PRJEB98182",
+  "title": "Metabarcoding the Lichen Holobiont",
+  "institution": "Cryptogam Biology and Functional Trait Ecology Research Group"
+ },
+ {
+  "accession": "PRJEB89429",
+  "title": "Ephedra target capture data generated with an Ephedra probe set (raw sequences reads)",
+  "institution": "Stockholm University"
+ },
+ {
+  "accession": "PRJEB102953",
+  "title": "Target-capture and 16S amplicon sequences of Red Sea Haplosclerida",
+  "institution": "Ludwig Maximilian University of Munich"
+ },
+ {
+  "accession": "PRJEB81486",
+  "title": "Moving beyond morphology: Genomic insights into evolutionary histories of haplosclerid sponges",
+  "institution": "Ludwig Maximilian University of Munich"
+ },
+ {
+  "accession": "PRJEB102392",
+  "title": "African Sesuvium Systematics",
+  "institution": "Ludwig Maximilian University of Munich"
+ },
+ {
+  "accession": "PRJNA1242075",
+  "title": "Building a robust and comprehensive backbone phylogeny for Astragalus (Fabaceae)",
+  "institution": "Ludwig Maximilian University of Munich"
+ },
+ {
+  "accession": "PRJEB115181",
+  "title": "Microbial responses in deicing salt-affected and naturally saline soils",
+  "institution": "Estonian University of Life Sciences"
+ },
+ {
+  "accession": "PRJEB104083",
+  "title": "FunAqua: Global aquatic fungal biodiversity from water and sediment samples",
+  "institution": "Estonian University of Life Sciences"
+ },
+ {
+  "accession": "PRJEB14112",
+  "title": "Soil type determines the impact of simulated rainfall on desert microbiota",
+  "institution": "University of Essex"
+ },
+ {
+  "accession": "PRJNA213261",
+  "title": "Rhazya stricta RNA-seq of foliar transcriptome",
+  "institution": "University of Essex"
+ },
+ {
+  "accession": "PRJNA213260",
+  "title": "Rhazya stricta Transcriptome sequencing using 454 from normailised cDNA pool",
+  "institution": "University of Essex"
+ },
+ {
+  "accession": "PRJNA231031",
+  "title": "Rhazya stricta Genome sequencing",
+  "institution": "University of Essex"
+ },
+ {
+  "accession": "PRJEB38912",
+  "title": "Genotyping-by-sequencing (GBS) of wild and cultivated Lens accessions and the domestication history of lentils",
+  "institution": "European Bioinformatics Institute;Centre for Biomedical Research (CBMR);University of Algarve"
+ },
+ {
+  "accession": "PRJEB51018",
+  "title": "Cloacal microbiota are biogeographically structured in larks from desert, tropical and temperate areas",
+  "institution": "University of Groningen"
+ },
+ {
+  "accession": "PRJEB61000",
+  "title": "Rock dove genomics",
+  "institution": "Globe Institute, University of Copenhagen"
+ },
+ {
+  "accession": "PRJEB91610",
+  "title": "Global population genomics of Erigeron canadensis",
+  "institution": "Helmholtz Centre for Environmental Research – UFZ"
+ },
+ {
+  "accession": "PRJNA240133",
+  "title": "Cold seep Metagenome",
+  "institution": "Hong Kong University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA242711",
+  "title": "Microbial community of Red Sea (16S amplicon) Targeted Locus (Loci)",
+  "institution": "The Hong Kong University of Science and Technology"
+ },
+ {
+  "accession": "PRJEB57370",
+  "title": "Diabetes microbiota study from a representative Saudi Population",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB57557",
+  "title": "Oral Microbiota Analyses of Pediatric Saudi Population Reveals Signatures of Dental Caries",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB104626",
+  "title": "Circular RNA Sequencing of Myocardial infraction cases",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB57347",
+  "title": "Gut Microbiota Analyses of Inflammatory Bowel Diseases from a representative Saudi Population",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB105038",
+  "title": "Microbiota in CKD population",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB57558",
+  "title": "Whole‐Exome Sequencing of a Saudi Epilepsy Cohort Reveals Association Signals in Known and Potentially Novel Loci",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB59842",
+  "title": "Whole exome sequencing of Saudi Hydrocephalus",
+  "institution": "Imam Abdulrahman Bin Faisal University"
+ },
+ {
+  "accession": "PRJEB49547",
+  "title": "Methicillin resistant Staphylococcus from goats and their farm environment",
+  "institution": "Imperial College London"
+ },
+ {
+  "accession": "PRJEB103811",
+  "title": "Global standardized metabarcoding survey of soil eukaryotes (fungi, protists, plants and animals)",
+  "institution": "University of Tartu"
+ },
+ {
+  "accession": "PRJEB102166",
+  "title": "This study profiles soil-inhabiting fungi across Saudi Arabia via PacBio-based metabarcoding",
+  "institution": "University of Tartu"
+ },
+ {
+  "accession": "PRJEB71943",
+  "title": "Human Y chromosome haplogroup L1-M22 traces Neolithic expansion in West Asia and supports the Elamite and Dravidian connection",
+  "institution": "University of Tartu"
+ },
+ {
+  "accession": "PRJEB123023",
+  "title": "Polymerase and primer biases in eukaryote ultra-long-read metabarcoding",
+  "institution": "University of Tartu"
+ },
+ {
+  "accession": "PRJEB63550",
+  "title": "The Global Soil Mycobiome consortium dataset",
+  "institution": "University of Tartu"
+ },
+ {
+  "accession": "PRJNA659159",
+  "title": "soil metagenome Targeted loci environmental",
+  "institution": "University of Tartu"
+ },
+ {
+  "accession": "PRJNA267483",
+  "title": "Oral Bacterial Metagenome - Young Healthy Arabs",
+  "institution": "Jazan University"
+ },
+ {
+  "accession": "PRJNA915583",
+  "title": "Surface soil microbial community near tertiary treated wastewater",
+  "institution": "Jazan University"
+ },
+ {
+  "accession": "PRJNA268255",
+  "title": "Oral cancer bacteriome - preliminary study Metagenome",
+  "institution": "Jazan University"
+ },
+ {
+  "accession": "PRJNA587526",
+  "title": "Mycobacterium tuberculosis strain:AY1MRC Genome sequencing and assembly",
+  "institution": "Jazan University"
+ },
+ {
+  "accession": "PRJEB60942",
+  "title": "WGS of HA-MRSA isolates from Saudi Arabia done to characterize strain's genotypes, AMR and virulence genes, transposons and possible phylodynamics.",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA1327098",
+  "title": "16S rRNA sequencing of fecal microbiome of patients with colorectal cancer and healthy individuals in Saudi Arabia",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA819214",
+  "title": "Acinetobacter baumannii Genome sequencing and assembly",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA751257",
+  "title": "Pseudomonas aeruginosa Genome sequencing and assembly",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA897916",
+  "title": "Genomic Characterization of Uropathogenic Escherichia coli isolates from tertiary hospitals in Riyadh, Saudi Arabia",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJEB114057",
+  "title": "Influenza B genomics in Saudi Arabia 2024-2025",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA751432",
+  "title": "Salmonella enterica subsp. enterica serovar Minnesota strain:SA18578 Genome sequencing",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA1364350",
+  "title": "Gold Nanoparticles as Dual-Action Antiviral Agents: Disruption of SARS-CoV-2 Viral Envelopes and RNA Integrity",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA779563",
+  "title": "Pseudomonas otitidis strain: POSA1",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA1018299",
+  "title": "Whole genome sequencing of Commiphora gileadensis",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA395653",
+  "title": "Escherichia coli strain:SA186 Genome sequencing and assembly",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA485025",
+  "title": "Brucella melitensis strain:KSA_BM_07 Genome sequencing and assembly",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA591296",
+  "title": "OXA-48 carbapenemase-producing Salmonella enterica serovar Kentucky sequence type 198 isolated from Saudi Arabia",
+  "institution": "King Abdullah International Medical Research Center"
+ },
+ {
+  "accession": "PRJNA1356643",
+  "title": "Profiling the gut microbiota with Saudi healthy aging",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1187299",
+  "title": "Pulmonary endotracheal aspirate Microbiome",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1187828",
+  "title": "bacterial community composition with respiratory infectionSaudi Arabia",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1086576",
+  "title": "Saliva microbiota in healthy individuals and periodontitis patients",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1193787",
+  "title": "Effects of Iron Supplementation on the Gut Microbiome",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1478113",
+  "title": "Characterization of oral microbiome alterations in thalassemia patients using 16S rRNA gene sequencing",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA846859",
+  "title": "Vaginal Microbiome",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA671600",
+  "title": "vaginal microbiome Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA789454",
+  "title": "Effect of Coffea arabica Oil and Olea europaea Oil on Gut microbiota of Male Rats Exposed to Malathion",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1226627",
+  "title": "Detection of gut microbiome for patients with type 2 diabetes mellitus in Makkah Al-Mukaromah region",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA673073",
+  "title": "Gut Microbiota Raw Sequence Reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA760299",
+  "title": "Health human oral microbiota , collected from families of diffrent countries Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA673078",
+  "title": "Gut Microbiota of human Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA673296",
+  "title": "Human Gut Microbiota Composition of Inflammatory Bowel Disease Patients Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA816670",
+  "title": "Pickle-MY",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA675829",
+  "title": "microbiota in Apis mellifera exposed to pesticide Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA386850",
+  "title": "Sequential influence of MeJA on pathways synthesizing indole alkaloids and phenolic compounds",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA675634",
+  "title": "Microbiota in Apis melllifera (honeybee) Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJEB73554",
+  "title": "saudi childern Adtistic 2023",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1181874",
+  "title": "Soil Metagenomics in Makkah, Saudi Arabia",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA993259",
+  "title": "Metagenomics analysis of Red Sea Coastal Sediments for Bacterial diversity and Predicted functions",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1520965",
+  "title": "Modulation of the murine gut microbiota by kefir produced from camel milk: 16S rRNA and ITS amplicon sequencing",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA636773",
+  "title": "Establishment of NGS assay as a diagnostic tool for infectious diseases",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1249945",
+  "title": "Camel Microbiome and Virome",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA761099",
+  "title": "Bacterial strains with decolonization ability Raw sequence reads",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA886974",
+  "title": "Full factorial design and response surface methodology approach for the optimization of malachite green decolourization by mixed biofilm positive bacteria isolated from soil polluted with used engine oil",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1059526",
+  "title": "Bacterial Genome from Milk",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1021968",
+  "title": "Characterization of microbial diversity associated with the desert plants",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJEB32440",
+  "title": "Genome sequencing of Acinterobacter baumannii genomes from Saudi Arabia.",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA267199",
+  "title": "Soil Metagenome",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA843965",
+  "title": "Green sustainability process for environmental protection: application of Box Behnken design modelling for eco-friendly biosorption and biodegradation process of Lanasol red B using macro-algae bio-sorbents and microbial strains collected from Jeddah",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA761521",
+  "title": "Pseudomonas sp. S5(2021) Genome sequencing and assembly",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA1023073",
+  "title": "Characterization of microbial community in wood stocks",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA487209",
+  "title": "Core Microbiota Shift of Fish Influenced by Oxidative Stress",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA503321",
+  "title": "De Novo Transcriptome Assembly of the Leaf of Lantana camara",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA551931",
+  "title": "Oreochromis spilurus isolate:Aljahdali-2019 Genome sequencing and assembly",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA564924",
+  "title": "De Novo Transcritpome Assembly of the Leaf tissue of Bougainvillea spectabilis",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA605469",
+  "title": "De Novo Transcritpome Assembly of the Root tissue of Lantana camara",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJNA739754",
+  "title": "Photobacterium ganghwense strain:K3B Genome sequencing and assembly",
+  "institution": "King Abdulaziz University"
+ },
+ {
+  "accession": "PRJDB4948",
+  "title": "IMP- and VIM-producing Enterobacteriaceae",
+  "institution": "Kyoto University"
+ },
+ {
+  "accession": "PRJEB82963",
+  "title": "M.riyadhense-NGS",
+  "institution": "King Abdulaziz Medical City"
+ },
+ {
+  "accession": "PRJEB70279",
+  "title": "Genomic insights into the diversity, virulence, and resistance of Group B Streptococcus Clinical isolates from Saudi Arabia",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA494939",
+  "title": "Saudi Diabetic foot ulcer microbiome \"Investigation of the neuropathic and neuroischemic Diabetic Foot Ulcer Microbiome\"",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA488297",
+  "title": "human oral metagenome Metagenome",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA275430",
+  "title": "Rhynchophorus ferrugineus Transcriptome or Gene expression",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA943415",
+  "title": "Vicia faba Raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA667587",
+  "title": "Honeybee Conservation Project (Saudi Arabia)",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA564412",
+  "title": "Comprehensive Stress-based Transcriptome of Guar (Cyamopsis tetragonoloba)",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJEB105718",
+  "title": "Whole-genome sequencing of Staphylococcus argenteus clinical isolates from Saudi Arabia",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA400674",
+  "title": "Vicia faba cultivar:Hassawi2 Raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA800246",
+  "title": "Rhynchophorus ferrugineus rostrum transcriptome Raw sequence",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1545023",
+  "title": "Maerua crassifolia raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA254197",
+  "title": "Cadra cautella strain:Dried date fruit strain Transcriptome or Gene expression",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1069970",
+  "title": "Withania somnifera Genome sequencing",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1072982",
+  "title": "Acinetobacter baumannii Genome sequencing and assembly",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1075656",
+  "title": "Whole chloroplast genome sequencing of the halophyte grass Aeluropus littoralis",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1200027",
+  "title": "Aizoon canariense raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1203292",
+  "title": "Lycium shawii raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1444476",
+  "title": "Ochradenus baccatus raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1444496",
+  "title": "Pancratium tortuosum raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1444559",
+  "title": "Adenium obesum raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1444579",
+  "title": "Balanites aegyptiaca raw sequence reads",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA1524342",
+  "title": "Balanites aegyptiaca raw sequence reads (Nanopore)",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA484692",
+  "title": "Transcriptome analysis of the almond moth, Cadra cautella (walker) (Lepidoptera: Pyralidae), female abdominal tissues",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJNA487912",
+  "title": "Transcriptome analysis of Rhynchophorus ferrugineus ovariole tissues",
+  "institution": "King Saud University"
+ },
+ {
+  "accession": "PRJEB66318",
+  "title": "signatures of selection on dromedary genome",
+  "institution": "Kuwait University"
+ },
+ {
+  "accession": "PRJEB75021",
+  "title": "Copy number variations on the genome of dromedary camels",
+  "institution": "Kuwait University"
+ },
+ {
+  "accession": "PRJEB68374",
+  "title": "Whole-Genome Sequencing of Chlamydia trachomatis Strains B/HAR36 and B/Tunis864",
+  "institution": "London School of Hygiene & Tropical Medicine"
+ },
+ {
+  "accession": "PRJEB60449",
+  "title": "Genotyping-by-sequencing data of 2299 barley accessions of the ICARDA genebank",
+  "institution": "Leibniz Institute of Plant Genetics and Crop Plant Research"
+ },
+ {
+  "accession": "PRJEB23967",
+  "title": "Genotyping-by-sequencing (GBS) raw data of 1116 barley accessions from the Barley Core Collection hosted at the Leibniz Institute of Plant Genetics and Crop Plant Research (IPK) Gatersleben. A single plant was analyzed for each accession.",
+  "institution": "Leibniz Institute of Plant Genetics and Crop Plant Research"
+ },
+ {
+  "accession": "PRJEB75823",
+  "title": "CEASE-WP1c",
+  "institution": "Liverpool School of Tropical Medicine"
+ },
+ {
+  "accession": "PRJEB26788",
+  "title": "Investigation of the microbial diversity and metabolic function of microorganisms in dust as compared to soil in dust source regions.",
+  "institution": "Max Planck Institute of Geochemistry"
+ },
+ {
+  "accession": "PRJDB7889",
+  "title": "Targeted Capture Sequencing of mosquito VGSC",
+  "institution": "National Genomic Research Center, King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJDB19788",
+  "title": "Japanese-Saudi Pangenome Graph (JaSaPaGe)",
+  "institution": "National Center for Global Health and Medicine"
+ },
+ {
+  "accession": "PRJNA352775",
+  "title": "Clanculus pharaonius Transcriptome or Gene expression",
+  "institution": "Natural History Museum"
+ },
+ {
+  "accession": "PRJNA1252920",
+  "title": "Host evolutionary history drives prokaryotic diversity in the globally distributed sponge family Petrosiidae (Order Haplosclerida)",
+  "institution": "Naturalis Biodiversity Center"
+ },
+ {
+  "accession": "PRJEB78703",
+  "title": "Genome skim data from Biodiversity Genomics Europe (BGE)",
+  "institution": "Naturalis Biodiversity Center"
+ },
+ {
+  "accession": "PRJNA917856",
+  "title": "The prokaryotic community of the marine sponge Dactylospongia metachromia",
+  "institution": "Naturalis Biodiversity Center"
+ },
+ {
+  "accession": "PRJDB14334",
+  "title": "Genotyping-by-sequencing of melon genetic resources",
+  "institution": "Okayama University"
+ },
+ {
+  "accession": "PRJEB110784",
+  "title": "Data for release 4.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJEB110779",
+  "title": "Data for release 4.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJEB110781",
+  "title": "Data for release 4.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJEB110782",
+  "title": "Data for release 4.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJEB110785",
+  "title": "Data for release 4.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJEB110786",
+  "title": "Data for release 4.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJEB60482",
+  "title": "Data for release 3.0 of the Kew Tree of Life Explorer",
+  "institution": "Royal Botanic Gardens, Kew"
+ },
+ {
+  "accession": "PRJNA764236",
+  "title": "the pan-genome of eggplant",
+  "institution": "Cornell University"
+ },
+ {
+  "accession": "PRJNA477520",
+  "title": "A transcriptomic approach to resolve the sea urchin (Echinoidea, Echinodermata) phylogeny",
+  "institution": "Yale University"
+ },
+ {
+  "accession": "PRJNA767441",
+  "title": "Phylotranscriptomics of Echinoidea",
+  "institution": "Yale University"
+ },
+ {
+  "accession": "PRJNA1308108",
+  "title": "Yale dengue virus experimental stocks (P2)",
+  "institution": "Yale University"
+ },
+ {
+  "accession": "PRJNA1220081",
+  "title": "Deep-sea fish reveal alternative pathway for vertebrate visual development",
+  "institution": "The University of Queensland"
+ },
+ {
+  "accession": "PRJNA398288",
+  "title": "Escherichia coli and Klebsiella pneumoniae Raw sequence reads",
+  "institution": "The University of Queensland"
+ },
+ {
+  "accession": "PRJNA912913",
+  "title": "Simmondsia chinensis Raw sequence reads",
+  "institution": "The University of Queensland"
+ },
+ {
+  "accession": "PRJNA762607",
+  "title": "Microbiological evaluation of piperacillin-tazobactam alone and in combination with amikacin versus meropenem against extended spectrum beta-lactamase-producing and non-producing Escherichia coli and Klebsiella pneumoniae clinical isolates",
+  "institution": "The University of Queensland"
+ },
+ {
+  "accession": "PRJNA780469",
+  "title": "A coral sanctuary reveals the genomic basis of thermotolerance",
+  "institution": "École Polytechnique Fédérale de Lausanne"
+ },
+ {
+  "accession": "PRJNA805399",
+  "title": "Red Sea Pocillopora Stylophora holobiont population genomics",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA681108",
+  "title": "CBASS 84 Red Sea Stylophora pistillata heat stress response patterns",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA757245",
+  "title": "coral holobiont endolith bacterial genomes",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA549164",
+  "title": "Red Sea Tridacna maxima bacterial microbiome",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA602678",
+  "title": "Standardized short-term acute heat stress assays resolve historical differences in coral thermotolerance across microhabitat reef sites (CBASS vs CLASSIC)",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA657469",
+  "title": "ITS2 profiling T maxima-Symbiodiniaceae assemblages in the Red Sea",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA1265651",
+  "title": "Pathogen priming reveals host immune training and microbiome conditioning in corals",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA638633",
+  "title": "Red Sea coral metatranscriptomes",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA698462",
+  "title": "Alpha- and Gammaproteobacterial isolates from Acropora coral from the Red Sea",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA741490",
+  "title": "role of diazotrophs in coral holobiont nitrogen cycling",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA753662",
+  "title": "Endozoicomonas coral host response",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA638625",
+  "title": "Stylophora pistillata heat stress gene expression",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA551401",
+  "title": "Pocillopora verrucosa isolate:AF25 Genome sequencing and assembly",
+  "institution": "University of Konstanz"
+ },
+ {
+  "accession": "PRJNA1402053",
+  "title": "Whole Genome Sequencing of Carbapenems Resistant Acinetobacter baumannii in Saudi Arabia",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA599933",
+  "title": "Genome sequencing and assembly of the red palm weevil Rhynchophorus ferrugineus",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA848948",
+  "title": "DNA Sequencing Data of Rhynchophorus Ferrugineus (Red Palm Weevil) Male and Female",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA742166",
+  "title": "Streptococcus iniae strain:AH1 Genome sequencing and assembly",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA791657",
+  "title": "Streptococcus agalactiae strain:AH2 Genome sequencing and assembly",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA802702",
+  "title": "Staphylococcus epidermidis strain:AH3 Genome sequencing",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA809188",
+  "title": "Vibrio sp. AH4 Genome sequencing and assembly",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA832293",
+  "title": "Whole genome sequencing of Psychrobacter sp. strain AH5",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA725018",
+  "title": "Jebusaea hammerschmidtii sequencing data",
+  "institution": "King Abdulaziz City for Science and Technology"
+ },
+ {
+  "accession": "PRJNA532596",
+  "title": "Pearl millet genomic diversity",
+  "institution": "Kansas State University"
+ },
+ {
+  "accession": "PRJNA787276",
+  "title": "Regulatory sequence diversity in the wheat genome",
+  "institution": "Kansas State University"
+ },
+ {
+  "accession": "PRJNA381058",
+  "title": "Triticum aestivum Exome",
+  "institution": "Kansas State University"
+ },
+ {
+  "accession": "PRJNA517692",
+  "title": "Exome sequencing of diverse collection of wheat landraces, cultivars and breeding lines",
+  "institution": "Kansas State University"
+ },
+ {
+  "accession": "PRJNA1112101",
+  "title": "Microbiota diversity in rats gut affected by dietary supplements",
+  "institution": "Qassim University"
+ },
+ {
+  "accession": "PRJNA1524290",
+  "title": "Soil Microbial Communities to the Sustainability of Acacia Species in the Imam Turki Bin Abdullah Royal Reserve, Saudi Arabia",
+  "institution": "Qassim University"
+ },
+ {
+  "accession": "PRJNA787254",
+  "title": "Streptomyces tricolor strain:HM10 Genome sequencing and assembly",
+  "institution": "Qassim University"
+ },
+ {
+  "accession": "PRJNA790006",
+  "title": "Streptomyces thinghirensis strain:HM3 Genome sequencing and assembly",
+  "institution": "Qassim University"
+ },
+ {
+  "accession": "PRJNA800244",
+  "title": "Streptomyces sp. UKAQ_23 Genome sequencing and assembly",
+  "institution": "Qassim University"
+ },
+ {
+  "accession": "PRJNA789430",
+  "title": "Paenibacillus sp. UKAQ_18 Genome sequencing and assembly",
+  "institution": "Qurat University"
+ },
+ {
+  "accession": "PRJNA805272",
+  "title": "Klebsiella phages sequencing",
+  "institution": "Universidade Federal de São Paulo"
+ },
+ {
+  "accession": "PRJNA808188",
+  "title": "Analysis of >3,400 worldwide eggplant accessions reveals two independent domestication events and multiple migration-diversification routes",
+  "institution": "University of Turin"
+ },
+ {
+  "accession": "PRJNA977872",
+  "title": "SmGLK2",
+  "institution": "University of Turin"
+ },
+ {
+  "accession": "PRJNA1276259",
+  "title": "Graph-based pangenomes and pan-phenome provide a cornerstone for eggplant biology and breeding",
+  "institution": "University of Turin"
+ },
+ {
+  "accession": "PRJNA629068",
+  "title": "Avicennia marina subsp. marina assembly and annotation",
+  "institution": "New York University Abu Dhabi"
+ },
+ {
+  "accession": "PRJNA817028",
+  "title": "What lies behind a fruit crop variety name? A case study of the barni date palm from al-Ula oasis, Saudi Arabia",
+  "institution": "New York University Abu Dhabi"
+ },
+ {
+  "accession": "PRJNA591919",
+  "title": "Tissue-specific transcriptomes from Avicennia marina (Flowers, Leaves, Roots, Seeds, Stems, and Pooled).",
+  "institution": "New York University Abu Dhabi"
+ },
+ {
+  "accession": "PRJNA937663",
+  "title": "Population Genomics Unveils the Century-Old Invasion of the Seagrass Halophila stipulacea in the Mediterranean Sea",
+  "institution": "Hellenic Centre for Marine Research"
+ },
+ {
+  "accession": "PRJNA763342",
+  "title": "Vibrio harveyi Genome sequencing",
+  "institution": "Hellenic Centre for Marine Research"
+ },
+ {
+  "accession": "PRJNA820050",
+  "title": "Out of the temperate zone: a phylogenomic test of the biogeographical conservatism hypothesis in a contrarian clade of ants (Hymenoptera: Formicidae: Stenammini)",
+  "institution": "Agricultural Research Service, U.S. Department of Agriculture"
+ },
+ {
+  "accession": "PRJNA821365",
+  "title": "Microbiome of soil associated with Suaeda Monoica from Southern Corniche (Saudi Arabia)",
+  "institution": "Universiti Malaysia Terengganu"
+ },
+ {
+  "accession": "PRJNA821368",
+  "title": "Microbiome of soil associated with Delphinium Glaucum from Southern Corniche (Saudi Arabia)",
+  "institution": "Universiti Malaysia Terengganu"
+ },
+ {
+  "accession": "PRJNA821426",
+  "title": "Control soil Raw sequence reads",
+  "institution": "Universiti Malaysia Terengganu"
+ },
+ {
+  "accession": "PRJNA824087",
+  "title": "Phylogenomics of goatfishes (Mullidae) Targeted loci",
+  "institution": "University of Chicago"
+ },
+ {
+  "accession": "PRJNA824880",
+  "title": "MDRO-POP: MultiDrug Resistant Organism Network - Prospective Observational Pseudomonas Study",
+  "institution": "Hackensack Meridian Health"
+ },
+ {
+  "accession": "PRJNA906166",
+  "title": "MDRO-SNAP: MultiDrug Resistant Organism Network - Study Network of Acinetobacter baumannii as Carbapenem-Resistant Pathogen (SNAP)",
+  "institution": "Hackensack Meridian Health"
+ },
+ {
+  "accession": "PRJNA1117085",
+  "title": "Global genomic databank for Aedes aegypti (ddRADseq)",
+  "institution": "University of Melbourne"
+ },
+ {
+  "accession": "PRJNA837703",
+  "title": "Close kin dyads indicate intergenerational dispersal and barriers",
+  "institution": "University of Melbourne"
+ },
+ {
+  "accession": "PRJNA641723",
+  "title": "Population genomics of Indo-Pacific Aedes",
+  "institution": "University of Melbourne"
+ },
+ {
+  "accession": "PRJNA981318",
+  "title": "Mitogenomic resources for arthropod pests",
+  "institution": "University of Melbourne"
+ },
+ {
+  "accession": "PRJNA1243294",
+  "title": "Echinococcus granulosus sensu stricto whole-genome sequencing",
+  "institution": "University of Melbourne"
+ },
+ {
+  "accession": "PRJNA862180",
+  "title": "Complete chloroplast genomes of two mint species (Lamiaceae) from Al-Madinah, Saudi Arabia: phylogenetic and genomic comparative analyses",
+  "institution": "Umaru Musa Yar'adua University"
+ },
+ {
+  "accession": "PRJNA842226",
+  "title": "Mentha x verticillata Genome sequencing and assembly",
+  "institution": "Umaru Musa Yar'adua University"
+ },
+ {
+  "accession": "PRJNA962600",
+  "title": "complete chloroplast genome of Thymus serpyllum",
+  "institution": "Umaru Musa Yar'adua University"
+ },
+ {
+  "accession": "PRJNA872154",
+  "title": "Antimicrobial Resistance and Genomic Features Characterization of Salmonella Isolates from Chicken Meat in Saudi Arabia",
+  "institution": "Saudi Food and Drug Authority"
+ },
+ {
+  "accession": "PRJNA1096000",
+  "title": "Genomic Insights of Salmonella, Virulence Markers, Antimicrobial Resistance, Phylogenetic Relatedness from Chicken Eggs in Saudi Arabia",
+  "institution": "Saudi Food and Drug Authority"
+ },
+ {
+  "accession": "PRJNA939963",
+  "title": "Whole genome sequences of Escherichia coli strains isolated from food and clinical samples",
+  "institution": "Saudi Food and Drug Authority"
+ },
+ {
+  "accession": "PRJNA844392",
+  "title": "Salmonella enterica subsp. enterica serovar Minnesota strain:SM49319 Genome sequencing",
+  "institution": "Saudi Food and Drug Authority"
+ },
+ {
+  "accession": "PRJNA844381",
+  "title": "Salmonella enterica subsp. enterica serovar Minnesota strain:SM49317 Genome sequencing",
+  "institution": "Saudi Food and Drug Authority"
+ },
+ {
+  "accession": "PRJNA749489",
+  "title": "Cenchrus americanus Genome sequencing and assembly",
+  "institution": "Sichuan Agricultural University"
+ },
+ {
+  "accession": "PRJNA892278",
+  "title": "Decentralized Wastewater Treatment Using Combined Aerobic Granular Sludge and Gravity-Driven Membrane System",
+  "institution": "Trinity College Dublin"
+ },
+ {
+  "accession": "PRJNA860785",
+  "title": "Alginate-like exopolysaccharides (ALE) extracted from different of waste sludges exhibit varying physicochemical and material properties",
+  "institution": "Trinity College Dublin"
+ },
+ {
+  "accession": "PRJNA896922",
+  "title": "An emerging Panton-Valentine leukocidin (PVL)-positive CC5-meticillin-resistant Staphylococcus aureus-IVc clone recovered from hospital and community settings over a 17-year period from 12 countries investigated by whole-genome sequencing",
+  "institution": "Trinity College Dublin"
+ },
+ {
+  "accession": "PRJNA638834",
+  "title": "Multiple Distinct Outbreaks of Panton-Valentine Leukocidin (PVL)-Positive Community-Associated Methicillin-Resistant Staphylococcus aureus (CA-MRSA) in Ireland Investigated by Whole-Genome Sequencing",
+  "institution": "Trinity College Dublin"
+ },
+ {
+  "accession": "PRJNA494507",
+  "title": "Staphylococcus aureus strain:CC1-MRSA-IV Genome sequencing and assembly",
+  "institution": "Trinity College Dublin"
+ },
+ {
+  "accession": "PRJNA886430",
+  "title": "Metabarcoding of zooplankton_Version2",
+  "institution": "Annamalai University"
+ },
+ {
+  "accession": "PRJNA1230587",
+  "title": "Somatic Mutations of PIK3CA in Colorectal Cancer Patients",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA1261572",
+  "title": "Salivary microRNA in children with autism spectrum disorder",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA647692",
+  "title": "Gryllus bimaculatus Raw sequence reads",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA1073520",
+  "title": "RNA-Seq Analysis of Mesembryanthemum forskahlii Hochst",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA1230583",
+  "title": "HNSCC",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA890665",
+  "title": "Whole genome sequence of the plant growth promoting bacterium, Bacillus sp. strain AZC66",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA991259",
+  "title": "Metagenomic studies of bacteria associated with Hassawi okra roots",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA983959",
+  "title": "Water Raw sequence reads",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA983981",
+  "title": "Sediment Raw sequence reads",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA983996",
+  "title": "Soil Raw sequence reads",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA1085253",
+  "title": "DOCK2",
+  "institution": "King Faisal University"
+ },
+ {
+  "accession": "PRJNA806513",
+  "title": "Various representative species from the mustard family (Brassicaceae). Raw sequence reads",
+  "institution": "University of Osnabrück"
+ },
+ {
+  "accession": "PRJNA947168",
+  "title": "SARS-CoV-2 genomic sequencing and analysis",
+  "institution": "Al Baha University"
+ },
+ {
+  "accession": "PRJNA1232207",
+  "title": "The Complete Chloroplast Genome Of Saudi Local Cultivar Of Coffea Arabica",
+  "institution": "Al Baha University"
+ },
+ {
+  "accession": "PRJNA655789",
+  "title": "US Air Force School of Aerospace Medicine SARS-CoV-2 genome sequencing",
+  "institution": "United States Air Force School of Aerospace Medicine"
+ },
+ {
+  "accession": "PRJNA955000",
+  "title": "Transect Red Sea",
+  "institution": "Cawthron Institute"
+ },
+ {
+  "accession": "PRJNA1103945",
+  "title": "Eukaryotic biodiversity patterns from man-made environments and nearby coral reefs - 18S rRNA",
+  "institution": "Cawthron Institute"
+ },
+ {
+  "accession": "PRJNA1103941",
+  "title": "Eukaryotic biodiversity patterns from man-made environments and nearby coral reefs.",
+  "institution": "Cawthron Institute"
+ },
+ {
+  "accession": "PRJNA1063439",
+  "title": "Arabian Peninsula ARMS",
+  "institution": "Cawthron Institute"
+ },
+ {
+  "accession": "PRJNA943178",
+  "title": "Aedes aegypti population genetics and molecular evolution",
+  "institution": "University of Pavia"
+ },
+ {
+  "accession": "PRJNA1471676",
+  "title": "Interplay Between CARD9 Genetic Variants and Fungal Colonization Patterns Among Diabetic Patients",
+  "institution": "Taibah University"
+ },
+ {
+  "accession": "PRJNA1022861",
+  "title": "Identification of Gut Microbiota Profile Associated with Colo-rectal Cancer in Saudi Population",
+  "institution": "Taibah University"
+ },
+ {
+  "accession": "PRJNA982072",
+  "title": "Identification by whole exome sequencing of a novel candidate HSD3B2 gene variant for familial hypospadias",
+  "institution": "Taibah University"
+ },
+ {
+  "accession": "PRJNA1169516",
+  "title": "Genetics of Neurodevelopmental disorders",
+  "institution": "Taibah University"
+ },
+ {
+  "accession": "PRJNA991076",
+  "title": "Pearl millet exposed to salt and heat stress",
+  "institution": "Dr. Faten Dhawi"
+ },
+ {
+  "accession": "PRJNA997384",
+  "title": "Global stock structure of the Silky shark (Carcharhinus falciformis, Carcharhinidae) resolved with high-throughput DNA sequencing",
+  "institution": "University of Hawaiʻi at Mānoa"
+ },
+ {
+  "accession": "PRJNA997916",
+  "title": "ddRAD sequencing for the genus Cerastes",
+  "institution": "Institute of Evolutionary Biology"
+ },
+ {
+  "accession": "PRJNA915310",
+  "title": "Whole-exome sequencing for disease gene identification",
+  "institution": "Senckenberg Society for Nature Research"
+ },
+ {
+  "accession": "PRJNA1001374",
+  "title": "Yale dengue virus experimental stocks",
+  "institution": "Yale School of Public Health"
+ },
+ {
+  "accession": "PRJNA1018879",
+  "title": "Dietary assessment of Wadi Ashar reptile community",
+  "institution": "BIOPOLIS/CIBIO-InBIO"
+ },
+ {
+  "accession": "PRJNA1019951",
+  "title": "MiDAS 5: Global diversity of bacteria and archaea in anaerobic digesters",
+  "institution": "Aalborg University"
+ },
+ {
+  "accession": "PRJNA1255528",
+  "title": "Global Insights into Extracellular Polymeric Substances from Activated Sludge Yield, Composition, and Microbial Communities",
+  "institution": "Aalborg University"
+ },
+ {
+  "accession": "PRJNA993115",
+  "title": "cyanosohere of Coleofasciculus sp. SA18 DSM 104244 culture",
+  "institution": "Leibniz Institute DSMZ – German Collection of Microorganisms and Cell Cultures GmbH"
+ },
+ {
+  "accession": "PRJNA716671",
+  "title": "Caranx ignobilis and Caranx melampygus ddRADseq library",
+  "institution": "University of Alaska Fairbanks"
+ },
+ {
+  "accession": "PRJNA1028788",
+  "title": "Widespread sympatry in a species-rich clade of marine fishes (Carangoidei)",
+  "institution": "University of Alaska Fairbanks"
+ },
+ {
+  "accession": "PRJNA1058874",
+  "title": "Mapping the soil microbial diversity in the hyper-arid region of AlUla",
+  "institution": "CIRAD (Centre de Cooperation Internationale en Recherche Agronomique pour le Developpement)"
+ },
+ {
+  "accession": "PRJNA1037340",
+  "title": "Revealing human impact on natural ecosystems through soil bacterial DNA sampled from a 1,500-year-old archaeological site",
+  "institution": "CIRAD (Centre de Cooperation Internationale en Recherche Agronomique pour le Developpement)"
+ },
+ {
+  "accession": "PRJNA1078326",
+  "title": "Date palm AlUla root 18S",
+  "institution": "CIRAD (Centre de Cooperation Internationale en Recherche Agronomique pour le Developpement)"
+ },
+ {
+  "accession": "PRJNA1031942",
+  "title": "Metagenomic sequencing of Pentidionis agamae from Saudi Arabia",
+  "institution": "University of Liverpool"
+ },
+ {
+  "accession": "PRJNA1061359",
+  "title": "Desert plant microbiome",
+  "institution": "Muséum National d'Histoire Naturelle"
+ },
+ {
+  "accession": "PRJNA1028866",
+  "title": "Soil and rhizosphere microbial communities facing land use perturbations in Saudi Arabia",
+  "institution": "Muséum National d'Histoire Naturelle"
+ },
+ {
+  "accession": "PRJNA1099423",
+  "title": "Simulated precipitation in a desert ecosystem",
+  "institution": "Muséum National d'Histoire Naturelle"
+ },
+ {
+  "accession": "PRJNA1035432",
+  "title": "Mycobiota composition of",
+  "institution": "Muséum National d'Histoire Naturelle"
+ },
+ {
+  "accession": "PRJNA1030328",
+  "title": "Amino acid substitution L232F in non-structural protein 6 identified as a possible human adaptive mutation in clade B MERS-coronaviruses",
+  "institution": "The University of Hong Kong"
+ },
+ {
+  "accession": "PRJNA1013122",
+  "title": "Global distribution of Patescibacteria in WWTPs Raw sequence reads",
+  "institution": "Joint Microbiome Facility"
+ },
+ {
+  "accession": "PRJNA1043691",
+  "title": "Microbiota Profile in Saudi Children with Ulcerative Colitis",
+  "institution": "CosmosID"
+ },
+ {
+  "accession": "PRJNA1044584",
+  "title": "Bacillus thuringiensis BLB 30AF",
+  "institution": "Centre of Biotechnology of Sfax"
+ },
+ {
+  "accession": "PRJNA1026719",
+  "title": "Skimming the skaters: Genome skimming improves phylogenetic resolution of Halobatinae (Hemiptera: Gerridae)",
+  "institution": "National University of Singapore"
+ },
+ {
+  "accession": "PRJNA1053658",
+  "title": "Homo sapiens Raw sequence reads",
+  "institution": "Princess Nourah University"
+ },
+ {
+  "accession": "PRJNA1108179",
+  "title": "Arab Pangenome Reference",
+  "institution": "Arab Pangenome Reference"
+ },
+ {
+  "accession": "PRJNA1080677",
+  "title": "Phylogenomics, biogeography, and seed morphology inform the evolutionary history of Cleomaceae",
+  "institution": "Washington State University"
+ },
+ {
+  "accession": "PRJNA1071499",
+  "title": "4D Wheat Tier 3: Exome capture of a collection of Triticum and Aegilops species",
+  "institution": "Agriculture and Agri-Food Canada"
+ },
+ {
+  "accession": "PRJNA1077370",
+  "title": "UCE sequencing of sea anemones",
+  "institution": "University of Alabama"
+ },
+ {
+  "accession": "PRJNA1073546",
+  "title": "Active prokaryotic and eukaryotic viral ecology across spatial scale in a deep-sea brine pool",
+  "institution": "Rosenstiel School of Marine, Atmospheric, and Earth Science, University of Miami"
+ },
+ {
+  "accession": "PRJNA737587",
+  "title": "Eucalyptus camaldulensis isolate:KAUST Genome sequencing and assembly",
+  "institution": "salim bougouffa"
+ },
+ {
+  "accession": "PRJNA1119051",
+  "title": "Fathi Camel Microbiome Project (FCMP)",
+  "institution": "University of Tabuk"
+ },
+ {
+  "accession": "PRJNA1357043",
+  "title": "Genetic abnormalities in the pathogenesis of diabetes and it's complication",
+  "institution": "University of Tabuk"
+ },
+ {
+  "accession": "PRJNA1077244",
+  "title": "Investigating the microbial diversity of Gray Mangroves (Avicennia marina) in Coastal Areas of Tabuk Region",
+  "institution": "University of Tabuk"
+ },
+ {
+  "accession": "PRJNA1335608",
+  "title": "Benthic-Planktonic Algal Dynamics in the Northern Red Sea: Tracing Ecological Stressors on Coral Ecosystems.",
+  "institution": "University of Tabuk"
+ },
+ {
+  "accession": "PRJNA1081855",
+  "title": "Genotyping platform comparison",
+  "institution": "The Connecticut Agricultural Experiment Station"
+ },
+ {
+  "accession": "PRJNA590458",
+  "title": "Hybridization across a suture zone (Dascyllus trimaculatus)",
+  "institution": "University of California, Santa Cruz"
+ },
+ {
+  "accession": "PRJNA473382",
+  "title": "Dascyllus trimaculatus RADSeq data",
+  "institution": "University of California, Santa Cruz"
+ },
+ {
+  "accession": "PRJNA1080681",
+  "title": "Pterois_miles_RADSeq_data",
+  "institution": "University of California, Santa Cruz"
+ },
+ {
+  "accession": "PRJNA1086848",
+  "title": "Phylotranscriptomics of diatoms",
+  "institution": "University of Arkansas"
+ },
+ {
+  "accession": "PRJNA1094692",
+  "title": "Forsskaolea tenacissima raw sequence reads",
+  "institution": "University of Dhaka"
+ },
+ {
+  "accession": "PRJNA1119014",
+  "title": "Tribulus macropterus var. arabicus raw sequence reads",
+  "institution": "University of Dhaka"
+ },
+ {
+  "accession": "PRJNA894337",
+  "title": "whole genome sequencing of environmental isolates of Legionella",
+  "institution": "Technical University of Denmark"
+ },
+ {
+  "accession": "PRJNA1111422",
+  "title": "Allopolyploidy of Subtribe Tussilagininae (Asteraceae: Senecioneae)",
+  "institution": "South China Botanical Garden, Chinese Academy of Sciences"
+ },
+ {
+  "accession": "PRJNA1113812",
+  "title": "Rhipicephalus spp. from Mexico and Saudi Arabia (2024)",
+  "institution": "The University of Sydney"
+ },
+ {
+  "accession": "PRJNA733525",
+  "title": "Rhipicephalus cf. camicasi from Saudi Arabia sequencing",
+  "institution": "The University of Sydney"
+ },
+ {
+  "accession": "PRJNA1114798",
+  "title": "Sponge metagenome Raw sequence reads",
+  "institution": "University of Jeddah"
+ },
+ {
+  "accession": "PRJNA1224434",
+  "title": "18S sponge metagenome Raw sequence reads",
+  "institution": "University of Jeddah"
+ },
+ {
+  "accession": "PRJNA1204080",
+  "title": "16SRNA sponge metagenome Raw sequence reads",
+  "institution": "University of Jeddah"
+ },
+ {
+  "accession": "PRJNA1158477",
+  "title": "16S rRNA gene amplicon sequencing and functional profiling of Rhizosphere Bacteria in Date Palms Reveal Diverse Potential Plant Growth-Promoting traits",
+  "institution": "Ain Shams University"
+ },
+ {
+  "accession": "PRJNA1134213",
+  "title": "Avicennia marina endophytic bacterial diversity and population dynamics in response to polycyclic aromatic hydrocarbons pollutants revealed by comparative metagenomics",
+  "institution": "Ain Shams University"
+ },
+ {
+  "accession": "PRJNA1135913",
+  "title": "Honey DNA metagenomic analysis to identify honey composition and monitor honeybee pathogens",
+  "institution": "Celvia CC AS"
+ },
+ {
+  "accession": "PRJNA1139351",
+  "title": "Chaetodon trifascialis (chevron butterflyfish) genome, fChaTrf1, sequence data",
+  "institution": "Vertebrate Genomes Project"
+ },
+ {
+  "accession": "PRJNA1138732",
+  "title": "Middle East respiratory syndrome-related coronavirus Genome sequencing",
+  "institution": "Centers for Disease Control and Prevention"
+ },
+ {
+  "accession": "PRJNA428490",
+  "title": "Malaria Resistance Surveillance (MaRS)",
+  "institution": "Centers for Disease Control and Prevention"
+ },
+ {
+  "accession": "PRJNA1157714",
+  "title": "Coral and reef habitat Symbiodiniaceae",
+  "institution": "Justus-Liebig-Universität Gießen"
+ },
+ {
+  "accession": "PRJNA1157892",
+  "title": "Evolution of the Hypothalamus",
+  "institution": "Stanford University"
+ },
+ {
+  "accession": "PRJNA1163982",
+  "title": "AH1-saudi-WGS Metagenomic assembly",
+  "institution": "SUB14754530"
+ },
+ {
+  "accession": "PRJNA1193563",
+  "title": "The role of historical introgression in shaping diploid plant diversity in Picris (Compositae) from the Mediterranean Basin",
+  "institution": "Charles University"
+ },
+ {
+  "accession": "PRJNA1200583",
+  "title": "RAND flora pattern revisited - continental-level disjunction in Afro-Arabian dwarf tarantulas (Theraphosidae, Ischnocolinae)",
+  "institution": "Charles University"
+ },
+ {
+  "accession": "PRJNA1185132",
+  "title": "Hyalomma dromedarii Raw sequence reads",
+  "institution": "Agence Nationale de Sécurité Sanitaire de l'Alimentation, de l'Environnement et du Travail (ANSES)"
+ },
+ {
+  "accession": "PRJNA1185803",
+  "title": "Aaeg1200 genome sequencing and analysis",
+  "institution": "Verily Life Sciences"
+ },
+ {
+  "accession": "PRJNA1196610",
+  "title": "Phylogenetics of Juncaceae",
+  "institution": "University of California, Davis"
+ },
+ {
+  "accession": "PRJNA1212810",
+  "title": "Gonodactylaceus falcatus Genome sequencing and assembly",
+  "institution": "Seoul National University"
+ },
+ {
+  "accession": "PRJNA1369766",
+  "title": "BRCA1/2 negative early onset Breast Cancer",
+  "institution": "King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJNA1542442",
+  "title": "Molecular characterization of BK polyomavirus genotypes in kidney transplant recipients in Saudi Arabia using whole-genome Nanopore sequencing confirmed by in-house VP1 Sanger sequencing",
+  "institution": "King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJNA1214376",
+  "title": "Medical Metagenomics",
+  "institution": "King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJNA1424439",
+  "title": "MORF4L1, encoding a chromatin remodeler, is mutated in a recognizable dysmorphic neurodevelopmental disorder",
+  "institution": "King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJNA522946",
+  "title": "Mycobacterium riyadhense_Whole Genome Sequencing",
+  "institution": "King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJNA558523",
+  "title": "Mycobacterium riyadhense strain:riydhense Genome sequencing",
+  "institution": "King Faisal Specialist Hospital & Research Centre"
+ },
+ {
+  "accession": "PRJNA1219399",
+  "title": "Geographical distribution, genetic diversity, and environmental adaptations of dromedary camel breeds in Saudi Arabia.",
+  "institution": "Ministry of Environment, Water and Agriculture"
+ },
+ {
+  "accession": "PRJNA590277",
+  "title": "Whole-Genome sequence of Clostridium septicum Isolated from calves in Saudi Arabia",
+  "institution": "Ministry of Environment, Water and Agriculture"
+ },
+ {
+  "accession": "PRJNA1209100",
+  "title": "PipPop - the Culex pipiens population genomics project",
+  "institution": "Princeton University"
+ },
+ {
+  "accession": "PRJNA1232944",
+  "title": "A new multi-level genome typing scheme for X.citri",
+  "institution": "New South Wales Department of Primary Industries"
+ },
+ {
+  "accession": "PRJNA1114898",
+  "title": "Phylogenomics of Wrasses (F: Labridae)",
+  "institution": "James Cook University"
+ },
+ {
+  "accession": "PRJNA1245371",
+  "title": "Legionella Species Review",
+  "institution": "UK Health Security Agency"
+ },
+ {
+  "accession": "PRJNA1239910",
+  "title": "RSV infected patients microbiome compared to controls",
+  "institution": "King Fahad Medical City"
+ },
+ {
+  "accession": "PRJNA1368657",
+  "title": "Genomic Characterization of Carbapenem-Resistant Gram-Negative bacteria",
+  "institution": "King Fahad Medical City"
+ },
+ {
+  "accession": "PRJNA1248719",
+  "title": "Bacterial communities of the hard coral Stylophora pistillata and the hydrocoral Millepora dichotoma",
+  "institution": "University of Bremen"
+ },
+ {
+  "accession": "PRJNA1256069",
+  "title": "Prokaryotic communities associated with the octocoral Litophyton sp. and its surrounding environments",
+  "institution": "Portuguese Blue Biobank"
+ },
+ {
+  "accession": "PRJNA1279984",
+  "title": "Phylogenomic studies of the ghost and mud shrimps (Decapoda: Axiidea)",
+  "institution": "Institute of Oceanology, Chinese Academy of Sciences"
+ },
+ {
+  "accession": "PRJNA1285879",
+  "title": "RBP47 family members are negative regulators of heat stress tolerance in Arabidopsis thaliana",
+  "institution": "Boyce Thompson Institute"
+ },
+ {
+  "accession": "PRJNA1306788",
+  "title": "Transcriptomic profile of nematodes supplemented with lactate",
+  "institution": "Boyce Thompson Institute"
+ },
+ {
+  "accession": "PRJNA1298968",
+  "title": "Modes of Reproduction in an Environmental Cryptococcus deneoformans Population",
+  "institution": "McMaster University"
+ },
+ {
+  "accession": "PRJNA1301910",
+  "title": "Mummified cave Cheetah inform rewilding actions in Saudi Arabia",
+  "institution": "National Center for Wildlife"
+ },
+ {
+  "accession": "PRJNA1331533",
+  "title": "Data from: Phylogenomics-based click-beetle classification tackles multiple origins of phenotypic modifications.",
+  "institution": "Palacký University Olomouc"
+ },
+ {
+  "accession": "PRJNA1328975",
+  "title": "KAUST - Reef Ecology Lab ONT Genomes",
+  "institution": "OIKOS Genomics"
+ },
+ {
+  "accession": "PRJNA1015678",
+  "title": "Acinetobacter baumannii ST158 (Pasteur): designation of a new international clone, IC12, predominantly found in the Middle East",
+  "institution": "Université de Sherbrooke"
+ },
+ {
+  "accession": "PRJNA1355486",
+  "title": "Domain-Specific Variants Result in Positive Epistasis Stabilizing Terpene Synthase Structure and Ligand Binding in Coffea arabica Populations from Saudi Arabia",
+  "institution": "Estidamah"
+ },
+ {
+  "accession": "PRJNA1460981",
+  "title": "Pilot paired-end FASTQ dataset for 48 samples",
+  "institution": "Umm Al-Qura University"
+ },
+ {
+  "accession": "PRJNA725418",
+  "title": "Cryptococcus neoformans var grubii environmental isolates",
+  "institution": "Umm Al-Qura University"
+ },
+ {
+  "accession": "PRJNA1398916",
+  "title": "Synbiotic modulation of gut microbiota and hippocampal Nrf2/AMPK signaling in experimental type 2 diabetes",
+  "institution": "Umm Al-Qura University"
+ },
+ {
+  "accession": "PRJNA1475857",
+  "title": "Complete Chloroplast Genome of the Cyanotis nyctitropa Deflers, Comparative Analysis and Phylogenetic Relationships within Cyanotinae",
+  "institution": "Umm Al-Qura University"
+ },
+ {
+  "accession": "PRJNA1416256",
+  "title": "WGS for Cerastes",
+  "institution": "Institut de Biologia Evolutiva (CSIC-Universitat Pompeu Fabra)"
+ },
+ {
+  "accession": "PRJNA1450055",
+  "title": "Phylogenomics of Palythoa Sister Species Using Ultraconserved Elements",
+  "institution": "Université Libre de Bruxelles"
+ },
+ {
+  "accession": "PRJNA1430219",
+  "title": "Morelloid Clade genome skimming",
+  "institution": "University of Helsinki"
+ },
+ {
+  "accession": "PRJNA1259050",
+  "title": "Single cell resolved genome composition of prokaryoplankton inhabiting the oceans interior",
+  "institution": "Bigelow Laboratory for Ocean Sciences"
+ },
+ {
+  "accession": "PRJNA1432524",
+  "title": "Najdi sheep T2T genome assembly",
+  "institution": "National Livestock and Fisheries Development Program"
+ },
+ {
+  "accession": "PRJNA1476117",
+  "title": "Aspergillus niger Raw sequence reads",
+  "institution": "National Institute for Public Health and the Environment"
+ },
+ {
+  "accession": "PRJNA1523053",
+  "title": "Genotyping-by-sequencing of 250 barley accessions cultivated in 2024 using the Morex V3 reference genome",
+  "institution": "International Center for Agricultural Research in the Dry Areas"
+ },
+ {
+  "accession": "PRJNA1537229",
+  "title": "Global Coral Microbiome Project Neutral Model Analysis",
+  "institution": "Global Coral Microbiome Project"
+ },
+ {
+  "accession": "PRJNA1077343",
+  "title": "Homo sapiens Raw sequence reads",
+  "institution": "Majmaah University"
+ },
+ {
+  "accession": "PRJNA323666",
+  "title": "Metagenomes and single cells from the corals Acropora humilis, Pocillopora verrucosa and Stylophora pistillata, raw sequence reads",
+  "institution": "Commonwealth Scientific and Industrial Research Organisation"
+ },
+ {
+  "accession": "PRJNA419283",
+  "title": "Fungal metagenome of Rhazya stricta and its associated plants rhizosphere",
+  "institution": "Cairo University"
+ },
+ {
+  "accession": "PRJNA752657",
+  "title": "Transcriptomic analysis of stress genes in tomato cultivar supper strain B",
+  "institution": "Cairo University"
+ },
+ {
+  "accession": "PRJNA340065",
+  "title": "Rhinocladiella mackenziei genome sequencing",
+  "institution": "Westerdijk Fungal Biodiversity Institute"
+ },
+ {
+  "accession": "PRJNA433804",
+  "title": "Microbiomes of gall-inducing copepod crustaceans from the corals Stylophora pistillata (Scleractinia) and Gorgonia ventalina (Alcyonacea)",
+  "institution": "Institute of Theoretical and Applied Electromagnetics, Russian Academy of Sciences"
+ },
+ {
+  "accession": "PRJNA415769",
+  "title": "HybSeq solves relationships within Euphorbia balsamifera",
+  "institution": "Real Jardín Botánico de Madrid"
+ },
+ {
+  "accession": "PRJNA420865",
+  "title": "Elucidation of adaptive evolutionary patterns in an mycotoxigenic emerging pathogen Fusarium proliferatum: Development of the genome sequence of biogeographically diverse isolates",
+  "institution": "University of Pisa"
+ },
+ {
+  "accession": "PRJNA486341",
+  "title": "Intestinal tract of Saudi Capra hircus and Camelus dromedarius Raw sequence reads",
+  "institution": "Centre National de la Recherche Scientifique"
+ },
+ {
+  "accession": "PRJNA486340",
+  "title": "Intestinal tract of Saudi Capra hircus and Camelus dromedarius 16S",
+  "institution": "Centre National de la Recherche Scientifique"
+ },
+ {
+  "accession": "PRJNA487099",
+  "title": "Viral metagenomics survey of bats from Saudi Arabia",
+  "institution": "Columbia University"
+ },
+ {
+  "accession": "PRJNA484421",
+  "title": "Ice ages and butterflyfishes: phylogenomics elucidates the ecological and evolutionary history of reef fishes in an endemism hotspot",
+  "institution": "University of California, Los Angeles"
+ },
+ {
+  "accession": "PRJNA526781",
+  "title": "Cone snails (family, Conidae) Targeted loci",
+  "institution": "University of California, Los Angeles"
+ },
+ {
+  "accession": "PRJNA489143",
+  "title": "Viral metagenome from marine sponges Metagenome",
+  "institution": "African Institute for Mathematical Sciences"
+ },
+ {
+  "accession": "PRJNA553590",
+  "title": "Global domination by crazy ants: Phylogenomics reveals biogeographic history and invasive species relationships in the genus Nylanderia (Hymenoptera, Formicidae)",
+  "institution": "University of Florida"
+ },
+ {
+  "accession": "PRJNA492276",
+  "title": "Targeted sequencing data from species of the angiosperm order Saxifragales Targeted loci",
+  "institution": "University of Florida"
+ },
+ {
+  "accession": "PRJNA559876",
+  "title": "Pomachanthus_maculosus_Qatar Raw sequence reads",
+  "institution": "University of Copenhagen"
+ },
+ {
+  "accession": "PRJNA494815",
+  "title": "Raw whole genome sequence reads from 8 species in the caninae subfamily",
+  "institution": "University of Copenhagen"
+ },
+ {
+  "accession": "PRJNA504894",
+  "title": "Convergent evolution of the army ant syndrome and congruence in big-data phylogenetics",
+  "institution": "University of Idaho"
+ },
+ {
+  "accession": "PRJNA491597",
+  "title": "Suaeda aralocaspica Genome sequencing",
+  "institution": "Seoul National University of Science and Technology"
+ },
+ {
+  "accession": "PRJNA507921",
+  "title": "Northern Red Sea sedimentary archaea",
+  "institution": "Curtin University"
+ },
+ {
+  "accession": "PRJNA508946",
+  "title": "Genotyping-by-Sequencing in the genus Lemna",
+  "institution": "University of Greifswald"
+ },
+ {
+  "accession": "PRJNA526115",
+  "title": "Transcriptome sequencing from wild and domesticated eggplant",
+  "institution": "University of Southampton"
+ },
+ {
+  "accession": "PRJNA554546",
+  "title": "Characterisation and microbial community analysis of lipid utilising microorganisms for biogas formation",
+  "institution": "Kyungpook National University"
+ },
+ {
+  "accession": "PRJNA422249",
+  "title": "GWAS of a mini-core collection of rice suggests chlorophyll content is an important salinity tolerance trait",
+  "institution": "New York University"
+ },
+ {
+  "accession": "PRJNA562812",
+  "title": "Soil microbial community of desert",
+  "institution": "Aligarh Muslim University"
+ },
+ {
+  "accession": "PRJNA562233",
+  "title": "Whole Genome Sequencing of Multidrug Resistant Pseudomonas aeruginosa Strains",
+  "institution": "University of Nebraska Medical Center"
+ },
+ {
+  "accession": "PRJNA576132",
+  "title": "RAD-sequences of the coral genus Galaxea for phylogeographic/biogeography analysis",
+  "institution": "Okinawa Institute of Science and Technology Graduate University"
+ },
+ {
+  "accession": "PRJNA588468",
+  "title": "Phylogenomics of Anthozoa: New Approaches to long-standing problems",
+  "institution": "Harvey Mudd College"
+ },
+ {
+  "accession": "PRJNA601245",
+  "title": "Genotyping-by-sequencing (GBS) for the genus Triticum",
+  "institution": "National Institute of Agricultural Sciences, Rural Development Administration"
+ },
+ {
+  "accession": "PRJNA606801",
+  "title": "Maize seed system diversity in New Vermont farming communities",
+  "institution": "University of Vermont"
+ },
+ {
+  "accession": "PRJNA691555",
+  "title": "Tongue microbiome associated with autism",
+  "institution": "Temple University"
+ },
+ {
+  "accession": "PRJNA605810",
+  "title": "Tongue microbiome associated with smokeless tobacco use",
+  "institution": "Temple University"
+ },
+ {
+  "accession": "PRJNA636894",
+  "title": "Global genomic analysis of Enterococcus faecium",
+  "institution": "Royal Prince Alfred Hospital"
+ },
+ {
+  "accession": "PRJNA640135",
+  "title": "Paracirrhites_forsteri_RADSEQ_RedSea",
+  "institution": "University of Central Florida"
+ },
+ {
+  "accession": "PRJNA639210",
+  "title": "Genetic diversity and GWAS of an ICARDA lentil (Lens culinaris Medik.) reference plus collection using genotyping by sequencing (GBS)",
+  "institution": "United States Department of Agriculture, Agricultural Research Service"
+ },
+ {
+  "accession": "PRJNA649099",
+  "title": "Local Saudi wheat cultivar (Triticum aestivum L.)",
+  "institution": "Newcastle University"
+ },
+ {
+  "accession": "PRJNA643162",
+  "title": "Chloroplast phylogenomics and character evolution of eastern Asian Astragalus (Leguminosae)",
+  "institution": "Smithsonian Institution"
+ },
+ {
+  "accession": "PRJNA647728",
+  "title": "Carcharhinus_falciformis_pooled_RADSeq_data",
+  "institution": "Hawai'i Institute of Marine Biology"
+ },
+ {
+  "accession": "PRJNA689880",
+  "title": "Alpheus Anchored Hybrid Enrichment",
+  "institution": "Tennessee Technological University"
+ },
+ {
+  "accession": "PRJNA734786",
+  "title": "Phylogenomic analysis of Syngnathidae reveals novel relationships, origins of endemic diversity and variable diversification rates",
+  "institution": "Scripps Institution of Oceanography"
+ },
+ {
+  "accession": "PRJNA704507",
+  "title": "16S rRNA amplicon raw data of the Arabian Desert and Gurbantunggut Desert Metagenome",
+  "institution": "Sun Yat-sen University"
+ },
+ {
+  "accession": "PRJNA483993",
+  "title": "Draft genome sequence of a plant growth-promoting bacterium Pseudomonas pseudoalcaligenes KB-10",
+  "institution": "Md. M. A. Khan, Saleh M. S. Al-Garni"
+ },
+ {
+  "accession": "PRJNA728873",
+  "title": "MiDAS4, global survey of activated sludge",
+  "institution": "Global MiDAS consortium"
+ },
+ {
+  "accession": "PRJNA732003",
+  "title": "Transcriptome analysis of Lavandula pubescens",
+  "institution": "Chungnam National University"
+ },
+ {
+  "accession": "PRJEB64383",
+  "title": "In this study, deep sequencing was performed for total blood RNAs to comparatively analyze circulating exosomal miRNAs expression in CRC patients at different cancer stages.",
+  "institution": "Tahani Bakhsh"
+ },
+ {
+  "accession": "PRJNA248772",
+  "title": "Metagenomes of Sediments from Red Sea Atlantis II and Discovery Deep Brine Pools",
+  "institution": "The American University in Cairo"
+ },
+ {
+  "accession": "PRJNA193416",
+  "title": "Red Sea Metagenomic Project",
+  "institution": "The American University in Cairo"
+ },
+ {
+  "accession": "PRJNA218476",
+  "title": "Date Palm Genome sequencing",
+  "institution": "The University of Texas at Austin"
+ },
+ {
+  "accession": "PRJEB17503",
+  "title": "Genomic characterization of Multi-Drug Resistant Uropathogenic Escherichia coli isolates from Riyadh, Saudi Arabia",
+  "institution": "The Westmead Institute for Medical Research"
+ },
+ {
+  "accession": "PRJNA211908",
+  "title": "Comparative genome analysis of Mucormycosis-causing strains from clinical settings",
+  "institution": "Universiti Malaysia Sabah"
+ },
+ {
+  "accession": "PRJEB27899",
+  "title": "Molecular epidemiology of carbapenem-resistant Acinetobacter baumannii",
+  "institution": "University of Cologne"
+ },
+ {
+  "accession": "PRJEB31547",
+  "title": "Increased dissemination and parallel evolution of antimicrobial resistance in Salmonella enterica serovar Paratyphi B variant Java in poultry from Europe and Latin America",
+  "institution": "Utrecht University"
+ },
+ {
+  "accession": "PRJNA267556",
+  "title": "Jizan project",
+  "institution": "Université Paris-Saclay"
+ },
+ {
+  "accession": "PRJEB18736",
+  "title": "The Sponge Microbiome Project",
+  "institution": "University of California San Diego"
+ },
+ {
+  "accession": "PRJEB120966",
+  "title": "iCONNECT",
+  "institution": "University of California San Diego"
+ },
+ {
+  "accession": "PRJEB40372",
+  "title": "Phylogenomics and species delimitation for effective conservation of manta and devil rays",
+  "institution": "University of Edinburgh"
+ },
+ {
+  "accession": "PRJEB77573",
+  "title": "Comparative genomics reveals common diversity and adaptation to harsh environments in the Arabian Peninsula indigenous chicken",
+  "institution": "University of Nottingham"
+ },
+ {
+  "accession": "PRJNA185767",
+  "title": "Red Sea marine sponges and seawater Targeted Locus (Loci)",
+  "institution": "University of Würzburg"
+ },
+ {
+  "accession": "PRJNA229842",
+  "title": "Red Sea marine sponge Stylissa carteri metatranscriptomes",
+  "institution": "University of Würzburg"
+ },
+ {
+  "accession": "PRJNA253987",
+  "title": "Marine sponges and seawater Targeted Locus (Loci)",
+  "institution": "University of Würzburg"
+ },
+ {
+  "accession": "PRJDB8991",
+  "title": "Whole genome sequence of single cells amplified with SAG-gel",
+  "institution": "Waseda University"
+ },
+ {
+  "accession": "PRJNA168759",
+  "title": "The Sequencing of Salmonella enterica strains.",
+  "institution": "Whitehead Institute/MIT Center for Genome Research"
+ },
+ {
+  "accession": "PRJEB2635",
+  "title": "Discovery of sequence diversity in Streptococcus equi",
+  "institution": "Wellcome Sanger Institute"
+ },
+ {
+  "accession": "PRJEB28849",
+  "title": "Streptococcus_zooepidemicushost_adaptation",
+  "institution": "Wellcome Sanger Institute"
+ },
+ {
+  "accession": "PRJNA279146",
+  "title": "Surface seawater from coral reefs and aquaria Raw sequence reads",
+  "institution": "Woods Hole Oceanographic Institution"
+ },
+ {
+  "accession": "PRJNA216922",
+  "title": "Apis mellifera population genomics project",
+  "institution": "York University"
+ },
+ {
+  "accession": "PRJEB13962",
+  "title": "the Ecoli fastq file",
+  "institution": "yaser"
+ },
+ {
+  "accession": "PRJEB13965",
+  "title": "Ecoli data",
+  "institution": "yaser"
+ }
+]

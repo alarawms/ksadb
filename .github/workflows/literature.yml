@@ -1,0 +1,35 @@
+name: literature
+on:
+  schedule:
+    - cron: "53 5 * * 0"  # Sunday 05:53 UTC — after the weekly full pull (04:23)
+  workflow_dispatch:
+jobs:
+  publications:
+    # O9: study→publication linkage + impact. Sources: Europe PMC accession
+    # search (text mentions — the workhorse), NCBI elink (formal links,
+    # sparse but authoritative), OpenAlex/Crossref (citation counts).
+    # ZERO D1 reads: scope comes from the R2 aggregate, falling back to the
+    # committed flat snapshot. Stdlib-only (urllib) — no pip step.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull project scope from R2 (best effort)
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: r2 object get ksadb-aggregates/aggregates/institution-projects.json --file institution-projects.json
+      - name: Fall back to the committed scope snapshot
+        run: test -s institution-projects.json || cp sync/literature/saudi-projects.json institution-projects.json
+      - name: Build publication linkage
+        run: python -m sync.cli literature --projects institution-projects.json --out publications.json
+      - name: Push to R2
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: r2 object put ksadb-aggregates/aggregates/publications.json --file publications.json --content-type application/json

@@ -8,7 +8,7 @@ import { StatCard } from "@/components/StatCard";
 import { generateInsights, type Insight } from "@/lib/insights";
 import type {
   ByEnvironmentAgg, InstitutionAgg, InstitutionProjectsAgg,
-  V2MonthPoint, V2StatsSummary, V2TopRow,
+  PublicationsAgg, V2MonthPoint, V2StatsSummary, V2TopRow,
 } from "@/lib/api";
 import { useQuery, type QueryState } from "@/lib/useQuery";
 import Link from "next/link";
@@ -87,6 +87,7 @@ export default function InsightsPage() {
   const institutionProjects =
     useQuery<InstitutionProjectsAgg>("/v2/stats/institution-projects");
   const byEnvironment = useQuery<ByEnvironmentAgg>("/v2/stats/by-environment");
+  const publications = useQuery<PublicationsAgg>("/v2/stats/publications");
 
   const insights = generateInsights({
     summary: summary.data,
@@ -105,6 +106,17 @@ export default function InsightsPage() {
       <h1 className="text-2xl font-bold">Insights</h1>
 
       <CrossFilterExplorer />
+
+      {publications.data && publications.data.accessions > 0 && (
+        <p className="text-sm text-[var(--text-dim)]">
+          Publications: {publications.data.linked}/{publications.data.accessions} projects
+          linked to papers · {publications.data.papers_total.toLocaleString()} papers ·{" "}
+          {publications.data.citations_total.toLocaleString()} citations total
+          {publications.data.generated_at
+            ? ` · updated ${publications.data.generated_at.slice(0, 10)}`
+            : ""}
+        </p>
+      )}
 
       <details className="card p-4">
         <summary className="cursor-pointer font-semibold text-dim">

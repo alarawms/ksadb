@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useMemo, useState } from "react";
 
 import { RunTableV2, toCollectionItem } from "@/components/RunTableV2";
-import type { V2StudyDetail } from "@/lib/api";
+import type { PublicationsAgg, V2StudyDetail } from "@/lib/api";
 import {
   addItems, loadCollection, saveCollection, toggleItem, type CollectionItem,
 } from "@/lib/collection";
@@ -24,6 +24,9 @@ function StudyInner() {
   const { data: study, error } = useQuery<V2StudyDetail>(
     id ? `/v2/studies/${id}` : null,
   );
+  // O9 — publications linked to this study (R2 aggregate, zero D1 reads).
+  const publications = useQuery<PublicationsAgg>("/v2/stats/publications");
+  const pubProject = publications.data?.projects?.[id ?? ""];
   const [collection, setCollection] = useState<CollectionItem[]>(loadCollection);
 
   const onToggle = useCallback((item: CollectionItem) => {
@@ -84,6 +87,91 @@ function StudyInner() {
           <p className="text-sm whitespace-pre-wrap text-[var(--text-dim)]">{study.abstract}</p>
         </div>
       )}
+      <div className="card p-4">
+        <h2 className="mb-2 font-semibold">Publications &amp; impact</h2>
+        {publications.error ? (
+          <p className="text-sm text-[var(--text-dim)]">
+            Publication data not built yet — the weekly literature job
+            (Europe PMC + NCBI + OpenAlex) has not run for this dataset.
+          </p>
+        ) : !publications.data ? (
+          <p className="text-sm text-[var(--text-dim)]">Loading…</p>
+        ) : pubProject?.papers?.length ? (
+          <>
+            <p className="mb-3 text-sm text-[var(--text-dim)]">
+              {pubProject.papers.length} linked paper
+              {pubProject.papers.length > 1 ? "s" : ""}
+              {publications.data.generated_at
+                ? ` · updated ${publications.data.generated_at.slice(0, 10)}`
+                : ""}
+            </p>
+            <ul className="space-y-3">
+              {pubProject.papers.map((p, i) => {
+                const cites = p.citations ?? 0;
+                return (
+                  <li key={p.pmid ?? p.doi ?? i} className="text-sm">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {p.title ? (
+                        <a
+                          className="link font-medium"
+                          href={p.doi
+                            ? `https://doi.org/${p.doi}`
+                            : `https://pubmed.ncbi.nlm.nih.gov/${p.pmid ?? ""}/`}
+                        >
+                          {p.title}
+                        </a>
+                      ) : (
+                        <span className="font-medium">PubMed {p.pmid}</span>
+                      )}
+                      {p.sources.includes("formal") && (
+                        <span className="badge badge-accent"
+                          title="Formally linked via NCBI BioProject→PubMed">
+                          formal
+                        </span>
+                      )}
+                      {p.sources.includes("mention") && (
+                        <span className="badge"
+                          title="Found in Europe PMC text mentions (data-availability statements)">
+                          mention
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[var(--text-dim)]">
+                      {[p.journal, p.year || null,
+                        p.citations != null
+                          ? `${cites} citation${cites === 1 ? "" : "s"}`
+                          : null]
+                        .filter(Boolean).join(" · ")}
+                    </p>
+                    <p className="mt-0.5 flex gap-3 text-xs">
+                      {p.pmid && (
+                        <a className="link" href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`}>
+                          PubMed
+                        </a>
+                      )}
+                      {p.pmcid && (
+                        <a className="link"
+                          href={`https://www.ncbi.nlm.nih.gov/pmc/articles/${p.pmcid}/`}>
+                          PMC
+                        </a>
+                      )}
+                      {p.doi && (
+                        <a className="link" href={`https://doi.org/${p.doi}`}>DOI</a>
+                      )}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : (
+          <p className="text-sm text-[var(--text-dim)]">
+            {pubProject?.error
+              ? "Publication lookup failed for this project — it will retry on the next weekly run."
+              : "No linked publications found yet — this data may still be in analysis. Sources: Europe PMC text mentions + NCBI formal links; absence of links is not absence of impact."}
+          </p>
+        )}
+      </div>
       <div className="card overflow-x-auto p-0">
         <RunTableV2 runs={study.runs} inCollection={inCollection} onToggle={onToggle} />
       </div>

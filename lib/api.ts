@@ -126,6 +126,35 @@ export interface InstitutionProjectsEntry {
 }
 export type InstitutionProjectsAgg = Record<string, InstitutionProjectsEntry>;
 
+// O9 — publications: study → linked papers + citation counts. Built by
+// sync/literature.py (Europe PMC mentions + NCBI elink formal links +
+// OpenAlex/Crossref citation counts); served from R2 like every aggregate.
+export interface PublicationPaper {
+  pmid?: string | null;
+  pmcid?: string | null;
+  doi?: string | null;
+  title?: string | null;
+  journal?: string | null;
+  year?: number | null;
+  citations?: number | null;
+  sources: string[]; // "formal" (NCBI elink) | "mention" (Europe PMC text)
+}
+export interface PublicationProject {
+  title?: string | null;
+  institution?: string | null;
+  papers: PublicationPaper[];
+  error?: string;
+}
+export interface PublicationsAgg {
+  generated_at?: string;
+  source?: string;
+  accessions: number;
+  linked: number;
+  papers_total: number;
+  citations_total: number;
+  projects: Record<string, PublicationProject>;
+}
+
 // Month × dimension timeline aggregate: runs per study month split by
 // ENVO habitat / canonical institution (top-N per month) / curation state.
 export interface ByMonthDimAgg {

@@ -334,6 +334,15 @@ def cmd_aggregate(args):
     print(f"aggregates written: {len(paths)} files -> {args.out_dir}")
 
 
+def cmd_literature(args):
+    from .literature import run_literature
+    artifact = run_literature(args.projects, args.out,
+                              limit=args.limit, rate_sleep=args.sleep)
+    print(f"publications: {artifact['linked']}/{artifact['accessions']} "
+          f"projects linked · {artifact['papers_total']} papers · "
+          f"{artifact['citations_total']} citations -> {args.out}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="ksadb-sync")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -354,6 +363,17 @@ def main(argv=None):
     p_rv1.add_argument("--dry-run", action="store_true")
     p_agg = sub.add_parser("aggregate")
     p_agg.add_argument("--out-dir", required=True)
+    p_lit = sub.add_parser(
+        "literature",
+        help="study→publication linkage + impact (weekly; zero D1 reads)")
+    p_lit.add_argument("--projects", required=True,
+                      help="institution-projects.json aggregate or the "
+                           "committed flat snapshot (both accepted)")
+    p_lit.add_argument("--out", required=True)
+    p_lit.add_argument("--limit", type=int, default=0,
+                      help="cap accessions processed (0 = all)")
+    p_lit.add_argument("--sleep", type=float, default=0.4,
+                      help="polite delay between external calls (seconds)")
     sub.add_parser("embed")
     args = parser.parse_args(argv)
 
@@ -367,6 +387,8 @@ def main(argv=None):
         cmd_refresh_v1(args)
     elif args.command == "aggregate":
         cmd_aggregate(args)
+    elif args.command == "literature":
+        cmd_literature(args)
     elif args.command == "embed":
         cmd_embed()
     else:
