@@ -40,6 +40,18 @@ const SORTS: { key: SortKey; label: string }[] = [
 
 const PAGE_SIZE = 25;
 
+// Adaptive size formatting: slice totals live in Tb, but most individual
+// projects are small — showing "0 Tb" everywhere would be useless. Cells
+// carry their own unit so the column stays self-explanatory.
+function formatSize(bytes: number): string {
+  if (bytes >= 1e12) {
+    return `${(bytes / 1e12).toLocaleString(undefined, { maximumFractionDigits: 2 })} Tb`;
+  }
+  if (bytes >= 1e9) return `${Math.round(bytes / 1e9).toLocaleString()} Gb`;
+  if (bytes >= 1e6) return `${Math.round(bytes / 1e6).toLocaleString()} Mb`;
+  return "<1 Mb";
+}
+
 export function sortProjects(list: FactProject[], sort: SortKey): FactProject[] {
   const out = [...list];
   if (sort === "runs") out.sort((a, b) => b.runs - a.runs);
@@ -105,7 +117,7 @@ export function ExplorerProjects({ projects }: { projects: FactProject[] }) {
                 <th className="py-1 pr-2 font-medium">Since</th>
                 <th className="py-1 pr-2 text-right font-medium">Runs</th>
                 <th className="py-1 pr-2 text-right font-medium">Samples</th>
-                <th className="py-1 text-right font-medium">Tb</th>
+                <th className="py-1 text-right font-medium">Size</th>
               </tr>
             </thead>
             <tbody>
@@ -180,9 +192,7 @@ function FragmentRow({ p, isExp, badge, onToggle }: {
         <td className="py-1.5 pr-2 text-right text-dim">
           {p.samples.toLocaleString()}
         </td>
-        <td className="py-1.5 text-right text-dim">
-          {(p.bytes / 1e12).toLocaleString(undefined, { maximumFractionDigits: 2 })}
-        </td>
+        <td className="py-1.5 text-right text-dim">{formatSize(p.bytes)}</td>
       </tr>
       {isExp && (
         <tr className="border-b border-[color:var(--border)]">
