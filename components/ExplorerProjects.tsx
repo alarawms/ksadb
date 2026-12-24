@@ -20,11 +20,11 @@ const STATE_BADGE: Record<string, { cls: string; title: string }> = {
     title: "Harmonized by the curated Saudi dictionary (deterministic)",
   },
   predicted: {
-    cls: "badge",
+    cls: "badge badge-warn",
     title: "Harmonized by LLM suggestion — review recommended",
   },
   unmapped: {
-    cls: "badge",
+    cls: "badge badge-danger",
     title: "Not matched to any known institution — needs curation",
   },
 };
@@ -165,7 +165,7 @@ function FragmentRow({ p, isExp, badge, onToggle }: {
       <tr className="cursor-pointer border-b border-[color:var(--border)] align-top"
         onClick={onToggle}>
         <td className="py-1.5 pr-2">
-          <button type="button" className="mr-1 text-dim"
+          <button type="button" className="mr-1"
             aria-expanded={isExp}
             aria-label={`${isExp ? "Collapse" : "Expand"} details for ${p.accession}`}
             onClick={(e) => { e.stopPropagation(); onToggle(); }}>

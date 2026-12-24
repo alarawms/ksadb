@@ -85,6 +85,19 @@ body {
     border-color: transparent;
     color: var(--accent);
   }
+  /* State badge variants — amber/red carry the same hues the explorer
+     charts use for predicted/unmapped, so dark theme stays legible
+     (grey-on-grey .badge was the low-contrast outlier). */
+  .badge-warn {
+    background: color-mix(in srgb, #f5a524 18%, transparent);
+    border-color: transparent;
+    color: #f5a524;
+  }
+  .badge-danger {
+    background: color-mix(in srgb, #e5484d 18%, transparent);
+    border-color: transparent;
+    color: #e5484d;
+  }
   .link {
     color: var(--accent);
   }

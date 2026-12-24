@@ -25,14 +25,14 @@ function StateBadge({ state }: { state: InstitutionAgg["state"] }) {
   }
   if (state === "predicted") {
     return (
-      <span className="badge"
+      <span className="badge badge-warn"
         title="Harmonized by LLM suggestion — review recommended">
         predicted
       </span>
     );
   }
   return (
-    <span className="badge" title="Not yet harmonized — shown as submitted">
+    <span className="badge badge-danger" title="Not yet harmonized — shown as submitted">
       raw
     </span>
   );

@@ -275,7 +275,9 @@ export function CrossFilterExplorer() {
               <CartesianGrid {...GRID} horizontal={false} />
               <XAxis type="number" stroke="var(--border)" tick={TICK} />
               <YAxis type="category" dataKey="key" width={170}
-                tick={{ fontSize: 10, fill: "var(--text-dim)" }} />
+                tick={{ fontSize: 10, fill: "var(--text-dim)" }}
+                tickFormatter={(v: string) =>
+                  v.length > 26 ? `${v.slice(0, 26)}…` : v} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
               <Bar dataKey="runs" name="runs" isAnimationActive={false}
                 cursor="pointer"
