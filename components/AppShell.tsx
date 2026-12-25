@@ -22,6 +22,7 @@ const NAV = [
   { href: "/compare", label: "Compare" },
   { href: "/institution", label: "Institutions" },
   { href: "/data", label: "Open data" },
+  { href: "/follow", label: "Follow" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
