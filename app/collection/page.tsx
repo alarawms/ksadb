@@ -8,7 +8,8 @@ import {
   saveNamedCollections, type CollectionItem, type NamedCollections,
 } from "@/lib/collection";
 import {
-  toAccessionsTxt, toCsv, toCurlScript, toManifest, toSamplesheet, toSraToolsScript,
+  toAccessionsTxt, toCsv, toCurlScript, toManifest, toNextflowSamplesheet,
+  toSamplesheet, toSraToolsScript,
 } from "@/lib/exporters";
 import { formatGb } from "@/lib/format";
 
@@ -16,6 +17,7 @@ const EXPORTERS = {
   curl: { label: "curl script", file: "collection-curl.sh", render: toCurlScript },
   "sra-tools": { label: "sra-tools script", file: "collection-sra-tools.sh", render: toSraToolsScript },
   samplesheet: { label: "samplesheet (CSV)", file: "collection-samplesheet.csv", render: toSamplesheet },
+  nextflow: { label: "Nextflow samplesheet (CSV)", file: "collection-nextflow.csv", render: toNextflowSamplesheet },
   accessions: { label: "accessions.txt", file: "collection-accessions.txt", render: toAccessionsTxt },
   csv: { label: "CSV (collection)", file: "collection.csv", render: toCsv },
   manifest: { label: "JSON manifest", file: "collection-manifest.json", render: toManifest },
@@ -31,6 +33,9 @@ export default function CollectionPage() {
   const [named, setNamed] = useState<NamedCollections>(loadNamedCollections);
   const [saveName, setSaveName] = useState("");
   const [importError, setImportError] = useState<string | null>(null);
+  // Nextflow handoff controls (executor profile + pipeline for the command preview)
+  const [nfProfile, setNfProfile] = useState("slurm");
+  const [nfPipeline, setNfPipeline] = useState("nf-core/mag");
 
   // Replicate heuristic (audit item 9): same study + same organism appearing
   // more than once in the collection is worth a second look before export —
@@ -294,6 +299,54 @@ export default function CollectionPage() {
           <pre className="mt-2 max-h-40 overflow-auto rounded p-3 text-xs"
             style={{ background: "var(--surface-2)" }}>{preview || "(empty)"}</pre>
         </details>
+        {exportKind === "nextflow" && (
+          <div
+            className="space-y-2 border-t pt-3"
+            style={{ borderColor: "var(--border)" }}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="text-xs text-[var(--text-dim)]" htmlFor="nf-profile">
+                Run with
+              </label>
+              <select
+                id="nf-profile"
+                className="input"
+                value={nfProfile}
+                onChange={(e) => setNfProfile(e.target.value)}
+              >
+                <option value="slurm">SLURM (HPC)</option>
+                <option value="singularity">Singularity/Apptainer</option>
+                <option value="pbs">PBS</option>
+                <option value="lsf">LSF</option>
+                <option value="k8s">Kubernetes</option>
+                <option value="awsbatch">AWS Batch</option>
+                <option value="google">Google Parallel Engine</option>
+                <option value="docker">Docker (local)</option>
+              </select>
+              <select
+                className="input"
+                aria-label="Pipeline"
+                value={nfPipeline}
+                onChange={(e) => setNfPipeline(e.target.value)}
+              >
+                <option value="nf-core/mag">nf-core/mag</option>
+                <option value="nf-core/taxprofiler">nf-core/taxprofiler</option>
+                <option value="nf-core/ampliseq">nf-core/ampliseq</option>
+                <option value="nf-core/rnaseq">nf-core/rnaseq</option>
+              </select>
+            </div>
+            <pre
+              className="overflow-x-auto rounded border p-2 font-mono text-xs"
+              style={{ background: "var(--surface-2)", borderColor: "var(--border)" }}
+            >
+{`nextflow run ${nfPipeline} -profile ${nfProfile} \\
+  --input collection-nextflow.csv --outdir results`}
+            </pre>
+            <Link href="/pipelines" className="link text-xs">
+              Pipeline catalog & profile notes →
+            </Link>
+          </div>
+        )}
       </div>
 
       {namedCard}

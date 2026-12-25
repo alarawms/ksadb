@@ -46,6 +46,39 @@ export function toSamplesheet(items: CollectionItem[]): string {
   return lines.join("\n") + "\n";
 }
 
+/** Nextflow handoff: pipeline-agnostic samplesheet with the collection's
+ *  provenance columns. Each pipeline maps these in its own params schema;
+ *  the comment header carries the run-command template. Items without
+ *  fastq_ftp are skipped and counted (same rule as every other export). */
+export function toNextflowSamplesheet(items: CollectionItem[]): string {
+  const { items: ok, skipped } = withFastq(items);
+  const cell = (v: string | null | undefined) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [
+    "# KSADB collection — Nextflow samplesheet",
+    "# Columns are pipeline-agnostic; map them in your pipeline's params schema.",
+    "# Run: nextflow run <pipeline> -profile <slurm|singularity|pbs|lsf|k8s|awsbatch|google|docker> --input collection-nextflow.csv --outdir results",
+  ];
+  if (skipped) lines.push(`# skipped ${skipped} item(s) without fastq_ftp`);
+  lines.push("run_accession,fastq_1,fastq_2,organism,study_accession,note");
+  for (const i of ok) {
+    const files = i.fastq_ftp!.split(";").map(ftpUrl);
+    lines.push(
+      [
+        cell(i.accession),
+        cell(files[0] ?? ""),
+        cell(files[1] ?? ""),
+        cell(i.organism),
+        cell(i.study_accession),
+        cell(i.note),
+      ].join(","),
+    );
+  }
+  return lines.join("\n") + "\n";
+}
+
 export function toManifest(items: CollectionItem[]): string {
   return JSON.stringify({ created: new Date().toISOString(), items }, null, 2);
 }
