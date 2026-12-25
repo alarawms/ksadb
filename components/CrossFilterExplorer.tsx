@@ -32,12 +32,12 @@ const TOOLTIP_STYLE = {
 } as const;
 const STATE_COLORS: Record<string, string> = {
   curated: "var(--accent)",
-  predicted: "#f5a524",
-  unmapped: "#e5484d",
+  predicted: "var(--sunset)",
+  unmapped: "var(--danger)",
 };
 const DIM_FILL = "color-mix(in srgb, var(--accent) 35%, transparent)";
 const AREA_COLORS = [
-  "var(--accent)", "#f5a524", "#8b5cf6", "#22c55e", "#38bdf8",
+  "var(--accent)", "var(--sunset)", "var(--info)", "#7d858f", "#5f8a8b",
 ];
 
 function ChartPanel({ title, hint, children, full = false }: {

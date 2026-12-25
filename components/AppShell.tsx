@@ -40,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             href={item.href}
             onClick={() => setOpen(false)}
             aria-current={active ? "page" : undefined}
-            className={`rounded px-3 py-2 text-sm ${
+            className={`rounded px-3 py-2 text-sm transition-colors ${
               active ? "font-semibold" : "text-[var(--text-dim)] hover:text-[var(--text)]"
             }`}
             style={active ? { background: "var(--accent-dim)", color: "var(--accent)" } : undefined}
@@ -70,13 +70,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-30 border-b" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
         <div className="flex items-center gap-4 px-4 py-3">
           <button
-            className="btn px-2 py-1 md:hidden"
+            className="btn px-2 py-1.5 md:hidden"
             aria-label="Toggle navigation"
             onClick={() => setOpen(!open)}
           >
-            ☰
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
           </button>
-          <Link href="/dashboard" className="text-lg font-bold tracking-tight">
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-2 text-lg font-bold tracking-tight"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M2 15a8 8 0 0 1 16 0" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+              <path d="M6 15a4 4 0 0 1 8 0" stroke="var(--sunset)" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="10" cy="15" r="1.6" fill="var(--info)" />
+            </svg>
             KSADB
           </Link>
           <form method="GET" action="/search" className="ml-auto w-full max-w-xs" role="search">
@@ -126,13 +136,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span>
             Source under{" "}
             <a href="https://www.gnu.org/licenses/gpl-3.0.html"
-              className="underline hover:opacity-80">
+              className="link underline hover:opacity-80">
               GNU GPL-3.0-or-later
             </a>
           </span>
           <span aria-hidden>·</span>
           <a href="https://github.com/alarawms/ksadb"
-            className="underline hover:opacity-80">
+            className="link underline hover:opacity-80">
             Repository
           </a>
           <span aria-hidden>·</span>

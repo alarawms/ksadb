@@ -40,7 +40,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="card space-y-3" style={{ borderTop: "3px solid var(--accent)" }}>
+      <div className="card space-y-3">
         <div>
           <h1 className="text-2xl font-bold">Saudi Sequence Database</h1>
           <p className="text-sm text-[var(--text-dim)]">
@@ -61,7 +61,7 @@ export default function DashboardPage() {
 
       <OnboardingTips />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+      <div className="rise-in grid grid-cols-2 gap-4 md:grid-cols-5">
         <StatCard label="Runs" value={s ? s.runs.toLocaleString() : "…"} />
         <StatCard label="Studies" value={s ? s.studies.toLocaleString() : "…"} />
         <StatCard label="Samples" value={s ? s.samples.toLocaleString() : "…"} />
@@ -73,7 +73,7 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="rise-in grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {TASKS.map((t) => (
           <Link key={t.href} href={t.href} className="card block hover:border-[var(--accent)]">
             <h3 className="font-semibold" style={{ color: "var(--accent)" }}>{t.title}</h3>

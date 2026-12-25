@@ -11,3 +11,4 @@ wrote scripts/gaps-summary.json: {'ok': 3, 'gap': 5, 'pending': 3, 'error': 0}
   [pending] g10_pathogen_linkage: needs KSADB pathogen-curation plane
   [pending] g11_volume_anomalies: needs KSADB run plane (reads/SIZE per run)
 python3: can't open file '/home/alarawms/ksadb/scripts/kg-gaps.py': [Errno 2] No such file or directory
+python3: can't open file '/home/alarawms/ksadb/scripts/kg-gaps.py': [Errno 2] No such file or directory

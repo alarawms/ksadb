@@ -45,12 +45,6 @@ export function FreshnessBadge() {
         ? `Data as of ${health.data_as_of}`
         : "Live";
 
-  const style = degraded
-    ? { background: "rgba(220, 38, 38, 0.15)", color: "#dc2626" }
-    : stale
-      ? { background: "rgba(217, 119, 6, 0.15)", color: "#d97706" }
-      : { background: "var(--accent-dim)", color: "var(--accent)" };
-
   const title = degraded
     ? "The database read quota is exhausted; aggregates serve from snapshot until midnight UTC."
     : stale
@@ -61,8 +55,9 @@ export function FreshnessBadge() {
 
   return (
     <span
-      className={`badge shrink-0 hidden sm:inline-block ${degraded || stale ? "badge-warn" : ""}`}
-      style={style}
+      className={`badge shrink-0 hidden sm:inline-block ${
+        degraded ? "badge-danger" : stale ? "badge-warn" : "badge-accent"
+      }`}
       title={title}
     >
       {label}

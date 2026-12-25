@@ -2,44 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Red Sea Instrument ─────────────────────────────────────────────
+   Graphite + silver neutrals, instrument green primary, sunset amber
+   secondary, muted KAUST blue reserved for links/focus/info.
+   Contrast computed for WCAG AA in both themes.
+   ─────────────────────────────────────────────────────────────────── */
+
 :root {
-  --bg: #09090b;
-  --surface: #131316;
-  --surface-2: #1f1f23;
-  --border: #2e2e33;
-  --text: #e4e4e7;
-  --text-dim: #a1a1aa;
-  --accent: #2dd4bf;
-  --accent-dim: #134e4a;
-  --on-accent: #04211d;
-  --danger: #f87171;
+  --bg: #111315;
+  --surface: #191b1e;
+  --surface-2: #212429;
+  --border: #2c3036;
+  --border-strong: #3a4047;
+  --text: #e6e9ec;
+  --text-dim: #9ba3ad;
+  --text-faint: #7d858f;
+  --accent: #4ecb82;
+  --accent-dim: #1d3b29;
+  --on-accent: #0b2818;
+  --sunset: #e8843c;
+  --sunset-dim: #3a2415;
+  --info: #7fa8c9;
+  --info-dim: #1c2b38;
+  --danger: #e5636a;
   --chip-adapt: 30%;
 }
 
 [data-theme="light"] {
-  --bg: #f7f8fa;
+  --bg: #f7f6f4;
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --border: #d9dee5;
-  --text: #17202a;
-  --text-dim: #5b6572;
-  --accent: #2563eb;
-  --accent-dim: #dbe7ff;
+  --surface-2: #eef0f2;
+  --border: #d9dde2;
+  --border-strong: #c3c9d0;
+  --text: #1b1e23;
+  --text-dim: #565e68;
+  --text-faint: #7d858f;
+  --accent: #127a42;
+  --accent-dim: #dcf2e4;
   --on-accent: #ffffff;
-  --danger: #dc2626;
+  --sunset: #b05315;
+  --sunset-dim: #f7e4d2;
+  --info: #2b6491;
+  --info-dim: #dce8f2;
+  --danger: #c93a40;
   --chip-adapt: 50%;
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(
+      900px 420px at 50% -8%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 65%
+    ),
+    var(--bg);
   color: var(--text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--accent);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Data tables ship with tabular numerals — measurements align, always. */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.92em;
 }
 
 @layer components {
   .card {
-    @apply rounded-lg border p-4;
+    @apply rounded-md border p-4;
     background: var(--surface);
     border-color: var(--border);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.25),
+      inset 0 1px 0 rgb(255 255 255 / 0.025);
   }
   .input {
     @apply rounded border p-2 text-sm outline-none;
@@ -48,7 +93,7 @@ body {
     color: var(--text);
   }
   .input:focus {
-    border-color: var(--accent);
+    border-color: var(--info);
   }
   .input::placeholder {
     color: var(--text-dim);
@@ -58,15 +103,20 @@ body {
     background: var(--surface-2);
     border-color: var(--border);
     color: var(--text);
+    transition: border-color 150ms ease, color 150ms ease;
   }
   .btn:hover {
-    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
     color: var(--accent);
   }
   .btn-accent {
     @apply rounded px-4 py-2 text-sm font-semibold;
     background: var(--accent);
     color: var(--on-accent);
+    transition: background 150ms ease;
+  }
+  .btn-accent:hover {
+    background: color-mix(in srgb, var(--accent) 85%, var(--text));
   }
   .chip {
     @apply flex items-center gap-1 rounded px-2 py-1 text-xs;
@@ -85,28 +135,29 @@ body {
     border-color: transparent;
     color: var(--accent);
   }
-  /* State badge variants — amber/red carry the same hues the explorer
-     charts use for predicted/unmapped, so dark theme stays legible
-     (grey-on-grey .badge was the low-contrast outlier). */
+  /* State badge variants — sunset carries "aging/warning", red carries
+     "failure", so the header freshness chip never needs a hex value. */
   .badge-warn {
-    background: color-mix(in srgb, #f5a524 18%, transparent);
+    background: color-mix(in srgb, var(--sunset) 16%, transparent);
     border-color: transparent;
-    color: #f5a524;
+    color: var(--sunset);
   }
   .badge-danger {
-    background: color-mix(in srgb, #e5484d 18%, transparent);
+    background: color-mix(in srgb, var(--danger) 16%, transparent);
     border-color: transparent;
-    color: #e5484d;
+    color: var(--danger);
   }
   .link {
-    color: var(--accent);
+    color: var(--info);
   }
   .link:hover {
     text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .th {
-    @apply p-2 text-left text-xs font-semibold uppercase tracking-wide;
-    color: var(--text-dim);
+    @apply p-2 text-left text-xs font-semibold uppercase;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
   }
   .text-dim {
     color: var(--text-dim);
@@ -117,14 +168,13 @@ body {
   .table-zebra tbody tr:nth-child(even) {
     background: color-mix(in srgb, var(--text) 4%, transparent);
   }
-  /* Compact density (audit item 13): tighter rows without per-cell classes. */
+  /* Compact density: tighter rows without per-cell classes. */
   .dense-table td,
   .dense-table th {
     padding-top: 0.25rem !important;
     padding-bottom: 0.25rem !important;
   }
-  /* Sticky column headers (audit item 13): the results card is the scroll
-     container (max-h + overflow-auto), so th sticks to its scrollport. */
+  /* Sticky column headers: th sticks to the scrollport. */
   .sticky-headers th {
     position: sticky;
     top: 0;
@@ -133,10 +183,65 @@ body {
   }
 }
 
-/* A11y (audit item 15): visible keyboard focus everywhere. */
+/* ── The authored moment ────────────────────────────────────────────
+   One entrance, used on flagship grids: children rise-and-fade with a
+   60ms stagger, expo-out. Everything else stays still.
+   ─────────────────────────────────────────────────────────────────── */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in > * {
+  animation: rise-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rise-in > *:nth-child(2) { animation-delay: 60ms; }
+.rise-in > *:nth-child(3) { animation-delay: 120ms; }
+.rise-in > *:nth-child(4) { animation-delay: 180ms; }
+.rise-in > *:nth-child(5) { animation-delay: 240ms; }
+.rise-in > *:nth-child(6) { animation-delay: 300ms; }
+.rise-in > *:nth-child(7) { animation-delay: 360ms; }
+.rise-in > *:nth-child(8) { animation-delay: 420ms; }
+.rise-in > *:nth-child(n + 9) { animation-delay: 480ms; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in > * {
+    animation: none;
+  }
+}
+
+/* ── Browser surfaces ship with the design ────────────────────────── */
+
+/* A11y: visible keyboard focus everywhere — the muted KAUST blue,
+   never the primary green (focus is structural, not decorative). */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--info);
   outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Chip text adapts to the active theme so palette colours keep WCAG AA

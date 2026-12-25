@@ -58,7 +58,7 @@ function InsightCards({ insights }: { insights: Insight[] }) {
           faked.
         </p>
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="rise-in grid gap-3 md:grid-cols-2">
         {insights.map((i) => (
           <div key={i.id} className="card p-3">
             <h3 className="text-sm font-semibold">{i.title}</h3>
