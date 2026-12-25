@@ -7,7 +7,9 @@
     "build": "next build",
     "pages:dev": "wrangler pages dev .next/out",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "followers:sync": "node scripts/followers-sync.mjs",
+    "send:update": "node scripts/send-update.mjs"
   },
   "dependencies": {
     "next": "14.2.5",
