@@ -125,14 +125,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <path d="M2 4h12M2 8h12M2 12h12" />
             </svg>
           </button>
-          {/* Wordmark: three arcs — green (data), sunset (energy), blue dot
-              (the restrained KAUST-band nod). The mark is the brand. */}
-          <Link href="/dashboard" className="flex shrink-0 items-center gap-2 text-lg font-semibold">
-            <svg width="18" height="18" viewBox="0 0 20 18" fill="none" aria-hidden="true">
-              <path d="M2 15a8 8 0 0 1 16 0" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-              <path d="M6 15a4 4 0 0 1 8 0" stroke="var(--sunset)" strokeWidth="2" strokeLinecap="round" />
-              <circle cx="10" cy="15" r="1.6" fill="var(--info)" />
-            </svg>
+          <Link href="/dashboard" className="shrink-0 text-lg font-semibold">
             KSADB
           </Link>
           {/* Primary tabs */}
