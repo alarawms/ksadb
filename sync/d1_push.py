@@ -125,7 +125,13 @@ class D1Client:
             self.url, headers=self.headers,
             json={"batch": [{"sql": s} for s in statements]}, timeout=120,
         )
-        resp.raise_for_status()
+        if resp.status_code >= 400:
+            # Surface the D1 error body — a bare HTTPError hides the actual
+            # cause (quota code 7500, schema errors) behind "400 Bad Request".
+            raise D1Error(
+                f"D1 HTTP {resp.status_code} on batch of {len(statements)}: "
+                f"{resp.text[:400]} | first stmt: {statements[0][:120]}"
+            )
         body = resp.json()
         if not body.get("success"):
             raise D1Error(f"D1 query failed: {body.get('errors')}")

@@ -26,11 +26,13 @@ jobs:
         # deploy. continue-on-error: a closed quota must never fail the
         # sync; the next night retries.
         continue-on-error: true
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: d1 migrations apply ksadb-db --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # Explicit npx --yes: the wrangler-action's npx invocation gets
+        # "canceled due to missing packages and no YES option" on fresh
+        # runners once a new wrangler lands in the registry.
+        run: npx --yes wrangler@4 d1 migrations apply ksadb-db --remote
       - run: pip install pandas requests
       - name: Incremental ENA refresh of v1 runs
         run: python -m sync.cli refresh-v1
