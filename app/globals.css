@@ -142,6 +142,11 @@ table {
     border-color: transparent;
     color: var(--sunset);
   }
+  /* Light theme: sunset text at 12px needs more weight than the token
+     alone gives — darken ~20% toward black (still token-driven). */
+  [data-theme="light"] .badge-warn {
+    color: color-mix(in srgb, var(--sunset) 80%, black);
+  }
   .badge-danger {
     background: color-mix(in srgb, var(--danger) 16%, transparent);
     border-color: transparent;

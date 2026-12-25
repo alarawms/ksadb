@@ -87,7 +87,7 @@ export default function SourcesPage() {
             <p className="text-sm text-[var(--text-dim)]">{s.detail}</p>
             <p className="text-xs">
               <span className="text-[var(--text-faint)]">Lands in: </span>
-              <span className="font-mono text-[var(--text-dim)]">{s.lands}</span>
+              <span className="font-mono text-[var(--text)]">{s.lands}</span>
             </p>
           </div>
         ))}
