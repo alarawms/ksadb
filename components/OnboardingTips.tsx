@@ -32,12 +32,17 @@ export function OnboardingTips() {
   };
 
   return (
-    <div className="card space-y-2" style={{ borderLeft: "3px solid var(--accent)" }}
+    <div className="card space-y-2"
+      style={{ background: "color-mix(in srgb, var(--sunset) 6%, var(--surface))" }}
       role="note" aria-label="First-visit tips">
       <div className="flex items-start justify-between gap-2">
         <h2 className="font-semibold">First time here? Four things worth knowing</h2>
         <button onClick={dismiss} aria-label="Dismiss tips"
-          className="text-[var(--text-dim)] hover:text-[var(--text)]">✕</button>
+          className="text-[var(--text-dim)] hover:text-[var(--text)]">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
       <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--text-dim)]">
         {TIPS.map((t) => <li key={t}>{t}</li>)}
