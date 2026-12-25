@@ -35,6 +35,19 @@ def __getattr__(name):
     import importlib
     return getattr(importlib.import_module(mod), name)
 
+
+def _lazy(name):
+    """Resolve a _LAZY_ATTRS name through the module object.
+
+    PEP 562 module ``__getattr__`` only fires for attribute access on the
+    module object — a bare global reference inside this module never reaches
+    it (NameError in CI, where nothing was monkeypatched into the module
+    dict; local tests passed because they patch the attribute in). Routing
+    internal call sites through getattr() keeps both contracts: a patched
+    attribute wins, and an unpatched name lazily imports its heavy module.
+    """
+    return getattr(sys.modules[__name__], name)
+
 # First-run bootstrap window: the portal 500s on last_updated in `fields`
 # at full-slice size, so a missing watermark starts from a bounded lookback
 # instead of a full re-push; the weekly full pull covers anything older.
@@ -247,7 +260,7 @@ def cmd_refresh_v1(args):
             f"no {V1_REFRESH_WATERMARK_KEY} watermark — bootstrapping with a "
             f"{V1_BOOTSTRAP_LOOKBACK_DAYS}-day lookback (since {since})"
         )
-    rows, newest = fetch_ena_changed(since=since)
+    rows, newest = _lazy("fetch_ena_changed")(since=since)
     label = since
     if args.dry_run:
         print(f"{len(rows)} ENA runs changed since {label}")
