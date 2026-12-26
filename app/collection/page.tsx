@@ -41,6 +41,8 @@ export default function CollectionPage() {
   const [ampExecutor, setAmpExecutor] = useState("slurm");
   const [ampBusy, setAmpBusy] = useState(false);
   const [ampNote, setAmpNote] = useState<string | null>(null);
+  const [exportBusy, setExportBusy] = useState(false);
+  const [exportNote, setExportNote] = useState<string | null>(null);
   const amp = useMemo(() => ampliconStats(items), [items]);
 
   // Replicate heuristic (audit item 9): same study + same organism appearing
@@ -192,18 +194,6 @@ export default function CollectionPage() {
     });
   };
 
-  const download = () => {
-    const exporter = EXPORTERS[exportKind];
-    const text = exporter.render(items);
-    const blob = new Blob([text], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = exporter.file;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   const fetchSampleMetadata = async (accessions: string[]): Promise<SampleMetaRow[] | null> => {
     try {
       const res = await fetch("/api/v2/sample-metadata", {
@@ -216,6 +206,33 @@ export default function CollectionPage() {
       return Array.isArray(data.items) ? data.items : null;
     } catch {
       return null;
+    }
+  };
+
+  const download = async () => {
+    setExportBusy(true);
+    setExportNote(null);
+    try {
+      let text: string;
+      if (exportKind === "nextflow") {
+        const accessions = items.filter((i) => i.fastq_ftp).map((i) => i.accession);
+        const metaRows = accessions.length ? await fetchSampleMetadata(accessions) : null;
+        if (!metaRows && accessions.length) {
+          setExportNote("Couldn't reach the metadata service, so the Nextflow samplesheet has no sample metadata columns filled in.");
+        }
+        text = toNextflowSamplesheet(items, metaRows ?? []);
+      } else {
+        text = EXPORTERS[exportKind].render(items);
+      }
+      const blob = new Blob([text], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = EXPORTERS[exportKind].file;
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExportBusy(false);
     }
   };
 
@@ -347,11 +364,16 @@ export default function CollectionPage() {
               <option key={kind} value={kind}>{e.label}</option>
             ))}
           </select>
-          <button className="btn" onClick={download}>Download</button>
+          <button className="btn" onClick={download} disabled={exportBusy}>
+            {exportBusy ? "Preparing…" : "Download"}
+          </button>
           <span className="ml-auto text-xs text-[var(--text-dim)]">
             {items.length} items · ~{formatGb(collectionBytes(items))}
           </span>
         </div>
+        {exportNote && (
+          <p className="text-xs" style={{ color: "var(--danger)" }}>{exportNote}</p>
+        )}
         <details>
           <summary className="cursor-pointer text-xs text-[var(--text-dim)]">
             Format preview (first lines)
@@ -402,6 +424,11 @@ export default function CollectionPage() {
 {`nextflow run ${nfPipeline} -profile ${nfProfile} \\
   --input collection-nextflow.csv --outdir results`}
             </pre>
+            <p className="text-xs text-[var(--text-dim)]">
+              The downloaded samplesheet adds sample metadata columns (country, region,
+              host, tissue, collection date, coordinates, tax id) fetched from the
+              catalog — map them in your pipeline's params schema.
+            </p>
             <Link href="/pipelines" className="link text-xs">
               Pipeline catalog & profile notes →
             </Link>
@@ -425,6 +452,11 @@ export default function CollectionPage() {
             metadata passed via <code className="font-mono">--metadata</code> for
             downstream diversity analysis. ampliseq expects one amplicon type per
             sheet; add <code className="font-mono">--single_end</code> for single-end reads.
+          </p>
+          <p className="text-xs text-[var(--text-dim)]">
+            The samplesheet includes blank <code className="font-mono">control</code> and{" "}
+            <code className="font-mono">quant_reading</code> columns for decontamination —
+            mark negative controls there to enable contaminant removal.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <label className="text-xs text-[var(--text-dim)]" htmlFor="amp-exec">Run on</label>

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ampliconStats, buildAmpliconMetadataTsv, toAmpliseqRunScript, toAmpliseqSamplesheet,
-  toCurlScript, toSamplesheet, toSraToolsScript,
+  toCurlScript, toNextflowSamplesheet, toSamplesheet, toSraToolsScript,
 } from "./exporters";
 import type { CollectionItem } from "./collection";
 
@@ -48,7 +48,7 @@ describe("amplicon exporters", () => {
   });
   it("ampliseq samplesheet is clean CSV with accession sample IDs", () => {
     const csv = toAmpliseqSamplesheet([run("SRR1")]);
-    expect(csv.split("\n")[0]).toBe("sample,fastq_1,fastq_2");
+    expect(csv.split("\n")[0]).toBe("sample,fastq_1,fastq_2,control,quant_reading");
     expect(csv).toContain("SRR1,https://ftp.sra/SRR1/SRR1_1.fastq.gz,https://ftp.sra/SRR1/SRR1_2.fastq.gz");
     expect(csv).not.toContain("#");
   });
@@ -93,5 +93,31 @@ describe("amplicon exporters", () => {
     const s = toAmpliseqRunScript([run("SRR1")], "slurm");
     expect(s).not.toContain("--metadata");
     expect(s).not.toContain("METADATA=");
+  });
+  it("ampliseq samplesheet carries blank decontamination columns", () => {
+    const csv = toAmpliseqSamplesheet([run("SRR1")]);
+    const lines = csv.split("\n").filter((l) => l.length);
+    expect(lines[0]).toBe("sample,fastq_1,fastq_2,control,quant_reading");
+    const cells = lines[1].split(",");
+    expect(cells).toHaveLength(5);
+    expect(cells[3]).toBe(""); // control
+    expect(cells[4]).toBe(""); // quant_reading
+  });
+});
+
+describe("nextflow handoff", () => {
+  it("base samplesheet has pipeline-agnostic columns when no metadata is given", () => {
+    const csv = toNextflowSamplesheet([run("SRR1")]);
+    expect(csv).toContain("run_accession,fastq_1,fastq_2,organism,study_accession,note");
+    expect(csv).not.toContain("tissue");
+  });
+  it("adds sample metadata columns when metadata rows are supplied", () => {
+    const csv = toNextflowSamplesheet([run("SRR1")], [
+      { run_accession: "SRR1", organism: "Homo sapiens", tissue: "lung", country: "Saudi Arabia", region: "Riyadh", collection_date: "2024-01-15", lat_lon: "24.7136, 46.6753", tax_id: 9606 },
+    ]);
+    expect(csv).toContain("run_accession,fastq_1,fastq_2,organism,study_accession,country,region,host,tissue,collection_date,lat_lon,tax_id,note");
+    expect(csv).toContain('"24.7136, 46.6753"'); // comma in lat_lon -> CSV-quoted
+    expect(csv).toContain("lung");
+    expect(csv).toContain("Riyadh");
   });
 });

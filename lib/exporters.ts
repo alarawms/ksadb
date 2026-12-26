@@ -50,8 +50,10 @@ export function toSamplesheet(items: CollectionItem[]): string {
  *  provenance columns. Each pipeline maps these in its own params schema;
  *  the comment header carries the run-command template. Items without
  *  fastq_ftp are skipped and counted (same rule as every other export). */
-export function toNextflowSamplesheet(items: CollectionItem[]): string {
+export function toNextflowSamplesheet(items: CollectionItem[], metaRows?: SampleMetaRow[]): string {
   const { items: ok, skipped } = withFastq(items);
+  const byRun = new Map((metaRows ?? []).map((r) => [r.run_accession, r]));
+  const withMeta = metaRows != null;
   const cell = (v: string | null | undefined) => {
     const s = v == null ? "" : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -59,22 +61,32 @@ export function toNextflowSamplesheet(items: CollectionItem[]): string {
   const lines = [
     "# KSADB collection — Nextflow samplesheet",
     "# Columns are pipeline-agnostic; map them in your pipeline's params schema.",
+    ...(withMeta ? ["# Sample metadata columns (country, region, host, tissue, collection_date, lat_lon, tax_id) come from the catalog."] : []),
     "# Run: nextflow run <pipeline> -profile <slurm|singularity|pbs|lsf|k8s|awsbatch|google|docker> --input collection-nextflow.csv --outdir results",
   ];
   if (skipped) lines.push(`# skipped ${skipped} item(s) without fastq_ftp`);
-  lines.push("run_accession,fastq_1,fastq_2,organism,study_accession,note");
+  const header = ["run_accession", "fastq_1", "fastq_2", "organism", "study_accession"];
+  if (withMeta) header.push("country", "region", "host", "tissue", "collection_date", "lat_lon", "tax_id");
+  header.push("note");
+  lines.push(header.join(","));
   for (const i of ok) {
     const files = i.fastq_ftp!.split(";").map(ftpUrl);
-    lines.push(
-      [
-        cell(i.accession),
-        cell(files[0] ?? ""),
-        cell(files[1] ?? ""),
-        cell(i.organism),
-        cell(i.study_accession),
-        cell(i.note),
-      ].join(","),
-    );
+    const m = byRun.get(i.accession);
+    const row = [
+      cell(i.accession),
+      cell(files[0] ?? ""),
+      cell(files[1] ?? ""),
+      cell(i.organism),
+      cell(i.study_accession),
+    ];
+    if (withMeta) {
+      for (const c of ["country", "region", "host", "tissue", "collection_date", "lat_lon", "tax_id"] as const) {
+        const v = m ? m[c] : null;
+        row.push(cell(v == null ? "" : String(v)));
+      }
+    }
+    row.push(cell(i.note));
+    lines.push(row.join(","));
   }
   return lines.join("\n") + "\n";
 }
@@ -128,10 +140,13 @@ export function ampliconStats(items: CollectionItem[]) {
  *  samplesheet is parsed strictly as CSV. */
 export function toAmpliseqSamplesheet(items: CollectionItem[]): string {
   const { items: ok } = withFastq(items);
-  const lines = ["sample,fastq_1,fastq_2"];
+  // control + quant_reading are ampliseq's decontamination columns; left blank
+  // because the catalog doesn't record which runs are negative controls — fill
+  // them in to enable contaminant removal.
+  const lines = ["sample,fastq_1,fastq_2,control,quant_reading"];
   for (const i of ok) {
     const files = i.fastq_ftp!.split(";").map(ftpUrl);
-    lines.push([i.accession, files[0] ?? "", files[1] ?? ""].join(","));
+    lines.push([i.accession, files[0] ?? "", files[1] ?? "", "", ""].join(","));
   }
   return lines.join("\n") + "\n";
 }
@@ -224,12 +239,12 @@ export function toAmpliseqRunScript(
     "",
     "# 1) FASTQ from ENA (public, no key).",
   );
-  const sheet = ["sample,fastq_1,fastq_2"];
+  const sheet = ["sample,fastq_1,fastq_2,control,quant_reading"];
   for (const i of ok) {
     const files = i.fastq_ftp!.split(";").map(ftpUrl);
     const names = files.map((u) => u.split("/").pop() ?? u);
     files.forEach((u, n) => lines.push(`curl -s -L -o "$FASTQ_DIR/${names[n]}" "${u}"`));
-    sheet.push([i.accession, `fastq/${names[0]}`, names[1] ? `fastq/${names[1]}` : ""].join(","));
+    sheet.push([i.accession, `fastq/${names[0]}`, names[1] ? `fastq/${names[1]}` : "", "", ""].join(","));
   }
   if (skipped) lines.push(`# skipped ${skipped} item(s) without fastq_ftp`);
   lines.push(
