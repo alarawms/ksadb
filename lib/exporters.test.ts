@@ -1,7 +1,7 @@
 // lib/exporters.test.ts
 import { describe, expect, it } from "vitest";
 import {
-  ampliconStats, toAmpliseqRunScript, toAmpliseqSamplesheet,
+  ampliconStats, buildAmpliconMetadataTsv, toAmpliseqRunScript, toAmpliseqSamplesheet,
   toCurlScript, toSamplesheet, toSraToolsScript,
 } from "./exporters";
 import type { CollectionItem } from "./collection";
@@ -61,5 +61,37 @@ describe("amplicon exporters", () => {
   });
   it("run script maps local to the standard profile", () => {
     expect(toAmpliseqRunScript([run("SRR1")], "local")).toContain("EXEC_PROFILE=standard");
+  });
+  it("metadata TSV is tab-separated with an ID column and fills sample fields", () => {
+    const items = [run("SRR1"), run("SRR2", null)]; // SRR2 has no FASTQ -> skipped
+    const tsv = buildAmpliconMetadataTsv(items, [
+      { run_accession: "SRR1", organism: "Homo sapiens", tissue: "lung", country: "Saudi Arabia", collection_date: "2024-01-15" },
+    ]);
+    const lines = tsv.split("\n").filter((l) => l.length);
+    expect(lines[0].split("\t")[0]).toBe("ID");
+    expect(lines[0].split("\t")).toHaveLength(9);
+    expect(lines).toHaveLength(2); // header + SRR1 only
+    const cols = lines[1].split("\t");
+    expect(cols[0]).toBe("SRR1");
+    expect(cols).toHaveLength(9); // ID + 8 metadata columns
+    expect(lines[1]).toContain("Homo sapiens");
+    expect(lines[1]).toContain("lung");
+    expect(tsv).not.toContain("SRR2");
+  });
+  it("run script embeds metadata and passes --metadata", () => {
+    const items = [run("SRR1")];
+    const tsv = buildAmpliconMetadataTsv(items, [
+      { run_accession: "SRR1", organism: "Homo sapiens", tissue: "lung" },
+    ]);
+    const s = toAmpliseqRunScript(items, "slurm", tsv);
+    expect(s).toContain("METADATA=ampliseq-metadata.tsv");
+    expect(s).toContain('--metadata "$METADATA"');
+    expect(s).toContain("Homo sapiens");
+    expect(s).toContain("cat > \"$METADATA\" <<'EOF'");
+  });
+  it("run script omits --metadata when no metadata is given", () => {
+    const s = toAmpliseqRunScript([run("SRR1")], "slurm");
+    expect(s).not.toContain("--metadata");
+    expect(s).not.toContain("METADATA=");
   });
 });

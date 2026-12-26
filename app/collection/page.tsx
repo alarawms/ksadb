@@ -8,9 +8,9 @@ import {
   saveNamedCollections, type CollectionItem, type NamedCollections,
 } from "@/lib/collection";
 import {
-  ampliconStats, toAccessionsTxt, toAmpliseqRunScript, toAmpliseqSamplesheet,
-  toCsv, toCurlScript, toManifest, toNextflowSamplesheet,
-  toSamplesheet, toSraToolsScript,
+  ampliconStats, buildAmpliconMetadataTsv, toAccessionsTxt, toAmpliseqRunScript,
+  toAmpliseqSamplesheet, toCsv, toCurlScript, toManifest, toNextflowSamplesheet,
+  toSamplesheet, toSraToolsScript, type SampleMetaRow,
 } from "@/lib/exporters";
 import { formatGb } from "@/lib/format";
 
@@ -39,6 +39,8 @@ export default function CollectionPage() {
   const [nfPipeline, setNfPipeline] = useState("nf-core/mag");
   // Amplicon export (nf-core/ampliseq): executor baked into the run script.
   const [ampExecutor, setAmpExecutor] = useState("slurm");
+  const [ampBusy, setAmpBusy] = useState(false);
+  const [ampNote, setAmpNote] = useState<string | null>(null);
   const amp = useMemo(() => ampliconStats(items), [items]);
 
   // Replicate heuristic (audit item 9): same study + same organism appearing
@@ -202,17 +204,57 @@ export default function CollectionPage() {
     URL.revokeObjectURL(url);
   };
 
-  const downloadAmp = (kind: "sheet" | "script") => {
-    const text = kind === "sheet"
-      ? toAmpliseqSamplesheet(items)
-      : toAmpliseqRunScript(items, ampExecutor);
-    const blob = new Blob([text], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = kind === "sheet" ? "ampliseq-samplesheet.csv" : "run-ampliseq.sh";
-    a.click();
-    URL.revokeObjectURL(url);
+  const fetchSampleMetadata = async (accessions: string[]): Promise<SampleMetaRow[] | null> => {
+    try {
+      const res = await fetch("/api/v2/sample-metadata", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ accessions }),
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as { items?: SampleMetaRow[] };
+      return Array.isArray(data.items) ? data.items : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const downloadAmp = async (kind: "sheet" | "script" | "metadata") => {
+    setAmpBusy(true);
+    setAmpNote(null);
+    try {
+      const withFtp = items.filter((i) => i.fastq_ftp);
+      const accessions = withFtp.map((i) => i.accession);
+      let metaRows: SampleMetaRow[] | null = null;
+      if (kind !== "sheet" && accessions.length) {
+        metaRows = await fetchSampleMetadata(accessions);
+        if (!metaRows) {
+          setAmpNote("Couldn't reach the metadata service, so this export has no sample metadata. The pipeline still runs but skips metadata-driven analysis (barplots, diversity).");
+        }
+      }
+      const metadataTsv = metaRows ? buildAmpliconMetadataTsv(items, metaRows) : "";
+      let text: string;
+      let file: string;
+      if (kind === "sheet") {
+        text = toAmpliseqSamplesheet(items);
+        file = "ampliseq-samplesheet.csv";
+      } else if (kind === "metadata") {
+        text = metadataTsv || buildAmpliconMetadataTsv(items, []);
+        file = "ampliseq-metadata.tsv";
+      } else {
+        text = toAmpliseqRunScript(items, ampExecutor, metadataTsv || undefined);
+        file = "run-ampliseq.sh";
+      }
+      const blob = new Blob([text], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = file;
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setAmpBusy(false);
+    }
   };
 
   const namedCard = (
@@ -377,9 +419,12 @@ export default function CollectionPage() {
           </div>
           <p className="text-sm text-[var(--text-dim)]">
             A ready-to-run handoff for this collection. The run script fetches the
-            FASTQ from ENA, writes an ampliseq samplesheet, and runs nf-core/ampliseq
-            on the executor you pick. ampliseq expects one amplicon type per sheet;
-            add <code className="font-mono">--single_end</code> for single-end reads.
+            FASTQ from ENA, writes an ampliseq samplesheet, pulls each sample's
+            metadata (organism, tissue, host, location, collection date) from the
+            catalog, and runs nf-core/ampliseq on the executor you pick with that
+            metadata passed via <code className="font-mono">--metadata</code> for
+            downstream diversity analysis. ampliseq expects one amplicon type per
+            sheet; add <code className="font-mono">--single_end</code> for single-end reads.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <label className="text-xs text-[var(--text-dim)]" htmlFor="amp-exec">Run on</label>
@@ -391,11 +436,14 @@ export default function CollectionPage() {
               <option value="google">Google Parallel Engine (cloud)</option>
               <option value="k8s">Kubernetes (cloud)</option>
             </select>
-            <button className="btn btn-accent" onClick={() => downloadAmp("script")}>
-              Download run script
+            <button className="btn btn-accent" onClick={() => downloadAmp("script")} disabled={ampBusy}>
+              {ampBusy ? "Preparing…" : "Download run script"}
             </button>
-            <button className="btn" onClick={() => downloadAmp("sheet")}>
-              Samplesheet only (CSV)
+            <button className="btn" onClick={() => downloadAmp("sheet")} disabled={ampBusy}>
+              Samplesheet (CSV)
+            </button>
+            <button className="btn" onClick={() => downloadAmp("metadata")} disabled={ampBusy}>
+              Metadata (TSV)
             </button>
           </div>
           {amp.known - amp.amplicon > 0 && (
@@ -404,6 +452,9 @@ export default function CollectionPage() {
               are not amplicon. The export includes every run with a FASTQ path; keep the
               samplesheet to one amplicon type for a valid ampliseq run.
             </p>
+          )}
+          {ampNote && (
+            <p className="text-xs" style={{ color: "var(--danger)" }}>{ampNote}</p>
           )}
         </div>
       )}

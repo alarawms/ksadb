@@ -144,20 +144,70 @@ const AMPLISEQ_EXECUTORS: Record<string, { profile: string; label: string }> = {
   k8s: { profile: "k8s", label: "Kubernetes" },
 };
 
+/** A sample's descriptive fields as returned by /api/v2/sample-metadata. */
+export interface SampleMetaRow {
+  run_accession: string;
+  organism?: string | null;
+  tax_id?: number | null;
+  host?: string | null;
+  tissue?: string | null;
+  country?: string | null;
+  region?: string | null;
+  collection_date?: string | null;
+  lat_lon?: string | null;
+}
+
+// QIIME2 metadata columns beyond the mandatory ID. Numeric columns (tax_id)
+// are dropped by QIIME2 for grouping but kept here as descriptive context.
+const META_COLUMNS = [
+  "organism", "tax_id", "host", "tissue", "country", "region",
+  "collection_date", "lat_lon",
+] as const;
+
+/** Build the QIIME2 metadata sheet ampliseq consumes via --metadata:
+ *  tab-separated, first column ID matching the samplesheet's sample IDs
+ *  (the run accessions), one row per exported run. A row is emitted for
+ *  every run with a FASTQ path so the sheet and samplesheet stay in sync;
+ *  fields with no data are left blank (QIIME2 treats blanks as absent). */
+export function buildAmpliconMetadataTsv(
+  items: CollectionItem[],
+  metaRows: SampleMetaRow[],
+): string {
+  const byRun = new Map(metaRows.map((r) => [r.run_accession, r]));
+  const lines = [["ID", ...META_COLUMNS].join("\t")];
+  for (const i of items) {
+    if (!i.fastq_ftp) continue;
+    const m = byRun.get(i.accession);
+    const cells = [i.accession];
+    for (const c of META_COLUMNS) {
+      const v = m ? m[c] : null;
+      cells.push(v == null ? "" : String(v));
+    }
+    lines.push(cells.join("\t"));
+  }
+  return lines.join("\n") + "\n";
+}
+
 /** Self-contained nf-core/ampliseq run script: fetches the FASTQ from ENA,
- *  writes an ampliseq samplesheet with local paths, then runs the pipeline on
- *  the chosen executor. Edit EXEC_PROFILE to re-target. ampliseq expects one
- *  amplicon type per sheet, and single-end runs need --single_end. */
-export function toAmpliseqRunScript(items: CollectionItem[], executor: string): string {
+ *  writes an ampliseq samplesheet (and, when metadataTsv is given, a QIIME2
+ *  metadata sheet wired to --metadata), then runs the pipeline on the chosen
+ *  executor. Edit EXEC_PROFILE to re-target. ampliseq expects one amplicon
+ *  type per sheet, and single-end runs need --single_end. */
+export function toAmpliseqRunScript(
+  items: CollectionItem[],
+  executor: string,
+  metadataTsv?: string,
+): string {
   const { items: ok, skipped } = withFastq(items);
   const ex = AMPLISEQ_EXECUTORS[executor] ?? AMPLISEQ_EXECUTORS.slurm;
+  const hasMeta = Boolean(metadataTsv && metadataTsv.trim());
   const lines: string[] = [
     "#!/usr/bin/env bash",
     "# nf-core/ampliseq — KSADB amplicon collection export.",
     `# ${ok.length} run(s) with FASTQ · executor: ${ex.label} (-profile ${ex.profile}).`,
     "#",
     "# Needs Nextflow >= 24.10 and a container engine (Singularity/Apptainer or Docker).",
-    "# Fetches FASTQ from ENA, writes the samplesheet, then runs the pipeline.",
+    "# Fetches FASTQ from ENA, writes the samplesheet" + (hasMeta ? " + sample metadata" : "") + ", then runs the pipeline.",
     "# Re-target by editing EXEC_PROFILE: standard | slurm | awsbatch | google | k8s.",
     "",
     "set -euo pipefail",
@@ -166,11 +216,14 @@ export function toAmpliseqRunScript(items: CollectionItem[], executor: string): 
     "OUTDIR=results",
     "FASTQ_DIR=fastq",
     "SHEET=ampliseq-samplesheet.csv",
+  ];
+  if (hasMeta) lines.push("METADATA=ampliseq-metadata.tsv");
+  lines.push(
     "",
     'mkdir -p "$FASTQ_DIR" "$OUTDIR"',
     "",
     "# 1) FASTQ from ENA (public, no key).",
-  ];
+  );
   const sheet = ["sample,fastq_1,fastq_2"];
   for (const i of ok) {
     const files = i.fastq_ftp!.split(";").map(ftpUrl);
@@ -185,10 +238,22 @@ export function toAmpliseqRunScript(items: CollectionItem[], executor: string): 
     "cat > \"$SHEET\" <<'EOF'",
     ...sheet,
     "EOF",
+  );
+  if (hasMeta) {
+    lines.push(
+      "",
+      "# 2b) Sample metadata (QIIME2 format; feeds ampliseq --metadata).",
+      "cat > \"$METADATA\" <<'EOF'",
+      ...(metadataTsv as string).replace(/\n+$/, "").split("\n"),
+      "EOF",
+    );
+  }
+  lines.push(
     "",
     "# 3) Run.",
-    'nextflow run nf-core/ampliseq -profile "$EXEC_PROFILE" \\',
-    '  --input "$SHEET" --outdir "$OUTDIR"',
+    `nextflow run nf-core/ampliseq -profile "$EXEC_PROFILE" --input "$SHEET"` +
+      (hasMeta ? ` --metadata "$METADATA"` : "") +
+      ` --outdir "$OUTDIR"`,
     "",
   );
   return lines.join("\n") + "\n";
