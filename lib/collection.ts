@@ -15,6 +15,9 @@ export interface CollectionItem {
   study_title?: string | null;
   /** Free-text note set on the collection page (audit item 9). */
   note?: string;
+  /** ENA library_strategy (AMPLICON, WGS, RNA-Seq, ...). Drives the
+   *  amplicon-export hint; optional so older saved collections load fine. */
+  library_strategy?: string | null;
 }
 const KEY = "ksadb-collection-v2";
 

@@ -8,7 +8,8 @@ import {
   saveNamedCollections, type CollectionItem, type NamedCollections,
 } from "@/lib/collection";
 import {
-  toAccessionsTxt, toCsv, toCurlScript, toManifest, toNextflowSamplesheet,
+  ampliconStats, toAccessionsTxt, toAmpliseqRunScript, toAmpliseqSamplesheet,
+  toCsv, toCurlScript, toManifest, toNextflowSamplesheet,
   toSamplesheet, toSraToolsScript,
 } from "@/lib/exporters";
 import { formatGb } from "@/lib/format";
@@ -36,6 +37,9 @@ export default function CollectionPage() {
   // Nextflow handoff controls (executor profile + pipeline for the command preview)
   const [nfProfile, setNfProfile] = useState("slurm");
   const [nfPipeline, setNfPipeline] = useState("nf-core/mag");
+  // Amplicon export (nf-core/ampliseq): executor baked into the run script.
+  const [ampExecutor, setAmpExecutor] = useState("slurm");
+  const amp = useMemo(() => ampliconStats(items), [items]);
 
   // Replicate heuristic (audit item 9): same study + same organism appearing
   // more than once in the collection is worth a second look before export —
@@ -167,6 +171,7 @@ export default function CollectionPage() {
           study_accession: typeof i.study_accession === "string" ? i.study_accession : null,
           study_title: typeof i.study_title === "string" ? i.study_title : null,
           note: typeof i.note === "string" && i.note ? i.note : undefined,
+          library_strategy: typeof i.library_strategy === "string" ? i.library_strategy : null,
         }));
       if (!clean.length) throw new Error("no valid items with accessions in the file");
       if (!window.confirm(`Import ${clean.length} items — this REPLACES the current collection. Continue?`)) return;
@@ -193,6 +198,19 @@ export default function CollectionPage() {
     const a = document.createElement("a");
     a.href = url;
     a.download = exporter.file;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadAmp = (kind: "sheet" | "script") => {
+    const text = kind === "sheet"
+      ? toAmpliseqSamplesheet(items)
+      : toAmpliseqRunScript(items, ampExecutor);
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = kind === "sheet" ? "ampliseq-samplesheet.csv" : "run-ampliseq.sh";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -348,6 +366,47 @@ export default function CollectionPage() {
           </div>
         )}
       </div>
+
+      {amp.amplicon > 0 && (
+        <div className="card space-y-3 p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-semibold">nf-core/ampliseq workflow</h2>
+            <span className="badge badge-accent">
+              {amp.amplicon} amplicon run{amp.amplicon === 1 ? "" : "s"}
+            </span>
+          </div>
+          <p className="text-sm text-[var(--text-dim)]">
+            A ready-to-run handoff for this collection. The run script fetches the
+            FASTQ from ENA, writes an ampliseq samplesheet, and runs nf-core/ampliseq
+            on the executor you pick. ampliseq expects one amplicon type per sheet;
+            add <code className="font-mono">--single_end</code> for single-end reads.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="text-xs text-[var(--text-dim)]" htmlFor="amp-exec">Run on</label>
+            <select id="amp-exec" className="input" value={ampExecutor}
+              onChange={(e) => setAmpExecutor(e.target.value)}>
+              <option value="local">Local (this machine)</option>
+              <option value="slurm">SLURM (HPC)</option>
+              <option value="awsbatch">AWS Batch (cloud)</option>
+              <option value="google">Google Parallel Engine (cloud)</option>
+              <option value="k8s">Kubernetes (cloud)</option>
+            </select>
+            <button className="btn btn-accent" onClick={() => downloadAmp("script")}>
+              Download run script
+            </button>
+            <button className="btn" onClick={() => downloadAmp("sheet")}>
+              Samplesheet only (CSV)
+            </button>
+          </div>
+          {amp.known - amp.amplicon > 0 && (
+            <p className="text-xs text-[var(--text-dim)]">
+              Note: {amp.known - amp.amplicon} of {amp.known} runs with a known strategy
+              are not amplicon. The export includes every run with a FASTQ path; keep the
+              samplesheet to one amplicon type for a valid ampliseq run.
+            </p>
+          )}
+        </div>
+      )}
 
       {namedCard}
 

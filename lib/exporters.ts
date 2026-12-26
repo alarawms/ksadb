@@ -100,3 +100,96 @@ export function toCsv(items: CollectionItem[]): string {
      cell(i.study_title), String(i.fastq_bytes || 0), cell(i.note)].join(","));
   return [header, ...lines].join("\n") + "\n";
 }
+
+
+// ---- amplicon / nf-core/ampliseq export --------------------------------
+
+/** ENA library_strategy values nf-core/ampliseq handles (the amplicon
+ *  family). AMPLICON is the canonical value; 16S rRNA-seq and GBS are
+ *  amplicon-family subtypes. Used only to hint and gate the export, never
+ *  to mutate stored data. */
+const AMPLICON_FAMILY = new Set(["AMPLICON", "16S rRNA-seq", "GBS"]);
+
+export function ampliconStats(items: CollectionItem[]) {
+  let amplicon = 0;
+  let known = 0;
+  for (const i of items) {
+    if (!i.library_strategy) continue;
+    known++;
+    if (AMPLICON_FAMILY.has(i.library_strategy)) amplicon++;
+  }
+  return { total: items.length, known, amplicon, share: known ? amplicon / known : 0 };
+}
+
+/** nf-core/ampliseq input: sample, fastq_1, fastq_2 (fastq_2 blank for
+ *  single-end). Sample IDs must start with a letter and be alnum+underscore;
+ *  run accessions (SRR…) already satisfy that. FASTQ stay as ENA https URLs,
+ *  matching the house style of every other export. No comment lines: the
+ *  samplesheet is parsed strictly as CSV. */
+export function toAmpliseqSamplesheet(items: CollectionItem[]): string {
+  const { items: ok } = withFastq(items);
+  const lines = ["sample,fastq_1,fastq_2"];
+  for (const i of ok) {
+    const files = i.fastq_ftp!.split(";").map(ftpUrl);
+    lines.push([i.accession, files[0] ?? "", files[1] ?? ""].join(","));
+  }
+  return lines.join("\n") + "\n";
+}
+
+const AMPLISEQ_EXECUTORS: Record<string, { profile: string; label: string }> = {
+  local: { profile: "standard", label: "this machine (local)" },
+  slurm: { profile: "slurm", label: "SLURM HPC" },
+  awsbatch: { profile: "awsbatch", label: "AWS Batch" },
+  google: { profile: "google", label: "Google Parallel Engine" },
+  k8s: { profile: "k8s", label: "Kubernetes" },
+};
+
+/** Self-contained nf-core/ampliseq run script: fetches the FASTQ from ENA,
+ *  writes an ampliseq samplesheet with local paths, then runs the pipeline on
+ *  the chosen executor. Edit EXEC_PROFILE to re-target. ampliseq expects one
+ *  amplicon type per sheet, and single-end runs need --single_end. */
+export function toAmpliseqRunScript(items: CollectionItem[], executor: string): string {
+  const { items: ok, skipped } = withFastq(items);
+  const ex = AMPLISEQ_EXECUTORS[executor] ?? AMPLISEQ_EXECUTORS.slurm;
+  const lines: string[] = [
+    "#!/usr/bin/env bash",
+    "# nf-core/ampliseq — KSADB amplicon collection export.",
+    `# ${ok.length} run(s) with FASTQ · executor: ${ex.label} (-profile ${ex.profile}).`,
+    "#",
+    "# Needs Nextflow >= 24.10 and a container engine (Singularity/Apptainer or Docker).",
+    "# Fetches FASTQ from ENA, writes the samplesheet, then runs the pipeline.",
+    "# Re-target by editing EXEC_PROFILE: standard | slurm | awsbatch | google | k8s.",
+    "",
+    "set -euo pipefail",
+    "",
+    `EXEC_PROFILE=${ex.profile}`,
+    "OUTDIR=results",
+    "FASTQ_DIR=fastq",
+    "SHEET=ampliseq-samplesheet.csv",
+    "",
+    'mkdir -p "$FASTQ_DIR" "$OUTDIR"',
+    "",
+    "# 1) FASTQ from ENA (public, no key).",
+  ];
+  const sheet = ["sample,fastq_1,fastq_2"];
+  for (const i of ok) {
+    const files = i.fastq_ftp!.split(";").map(ftpUrl);
+    const names = files.map((u) => u.split("/").pop() ?? u);
+    files.forEach((u, n) => lines.push(`curl -s -L -o "$FASTQ_DIR/${names[n]}" "${u}"`));
+    sheet.push([i.accession, `fastq/${names[0]}`, names[1] ? `fastq/${names[1]}` : ""].join(","));
+  }
+  if (skipped) lines.push(`# skipped ${skipped} item(s) without fastq_ftp`);
+  lines.push(
+    "",
+    "# 2) Samplesheet (local paths). Single-end runs: add --single_end below.",
+    "cat > \"$SHEET\" <<'EOF'",
+    ...sheet,
+    "EOF",
+    "",
+    "# 3) Run.",
+    'nextflow run nf-core/ampliseq -profile "$EXEC_PROFILE" \\',
+    '  --input "$SHEET" --outdir "$OUTDIR"',
+    "",
+  );
+  return lines.join("\n") + "\n";
+}

@@ -58,6 +58,7 @@ export function toCollectionItem(r: V2Run): CollectionItem {
     country: r.country,
     study_accession: r.study_accession,
     study_title: r.study_title,
+    library_strategy: r.library_strategy,
   };
 }
 

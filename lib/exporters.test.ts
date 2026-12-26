@@ -1,6 +1,9 @@
 // lib/exporters.test.ts
 import { describe, expect, it } from "vitest";
-import { toCurlScript, toSamplesheet, toSraToolsScript } from "./exporters";
+import {
+  ampliconStats, toAmpliseqRunScript, toAmpliseqSamplesheet,
+  toCurlScript, toSamplesheet, toSraToolsScript,
+} from "./exporters";
 import type { CollectionItem } from "./collection";
 
 const run = (acc: string, ftp: string | null = `ftp.sra/${acc}/${acc}_1.fastq.gz;ftp.sra/${acc}/${acc}_2.fastq.gz`): CollectionItem => ({
@@ -26,5 +29,37 @@ describe("exporters", () => {
   });
   it("skips runs without fastq_ftp with a comment", () => {
     expect(toCurlScript([run("ERR9", null)])).toContain("skipped 1");
+  });
+});
+
+const runS = (acc: string, strategy: string | null, ftp: string | null = `ftp.sra/${acc}/${acc}_1.fastq.gz;ftp.sra/${acc}/${acc}_2.fastq.gz`): CollectionItem => ({
+  ...run(acc, ftp), library_strategy: strategy,
+});
+
+describe("amplicon exporters", () => {
+  it("ampliconStats counts the amplicon family and share", () => {
+    const stats = ampliconStats([
+      runS("SRR1", "AMPLICON"), runS("SRR2", "16S rRNA-seq"),
+      runS("SRR3", "WGS"), runS("SRR4", null),
+    ]);
+    expect(stats.amplicon).toBe(2);
+    expect(stats.known).toBe(3);
+    expect(stats.total).toBe(4);
+  });
+  it("ampliseq samplesheet is clean CSV with accession sample IDs", () => {
+    const csv = toAmpliseqSamplesheet([run("SRR1")]);
+    expect(csv.split("\n")[0]).toBe("sample,fastq_1,fastq_2");
+    expect(csv).toContain("SRR1,https://ftp.sra/SRR1/SRR1_1.fastq.gz,https://ftp.sra/SRR1/SRR1_2.fastq.gz");
+    expect(csv).not.toContain("#");
+  });
+  it("run script targets the chosen executor and runs ampliseq", () => {
+    const s = toAmpliseqRunScript([run("SRR1")], "slurm");
+    expect(s).toContain("EXEC_PROFILE=slurm");
+    expect(s).toContain("nextflow run nf-core/ampliseq");
+    expect(s).toContain("curl -s -L -o");
+    expect(s).toContain("sample,fastq_1,fastq_2");
+  });
+  it("run script maps local to the standard profile", () => {
+    expect(toAmpliseqRunScript([run("SRR1")], "local")).toContain("EXEC_PROFILE=standard");
   });
 });

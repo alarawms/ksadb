@@ -92,6 +92,7 @@ function QuickAdd({ record }: { record: RecordOut }) {
           country: null,
           study_accession: record.bioproject_accession,
           study_title: null,
+          library_strategy: record.library_strategy,
         };
       }
       const next = toggleItem(loadCollection(), item);
