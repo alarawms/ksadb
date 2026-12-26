@@ -4,7 +4,7 @@ services:
   d1-shim:
     build: ./d1-shim
     ports:
-      - "8789:8000"
+      - "127.0.0.1:8789:8000"
     volumes:
       - dbdata:/data
       - aggregates:/aggregates
@@ -14,7 +14,7 @@ services:
   embedder:
     build: ./embedder
     ports:
-      - "8790:8000"
+      - "127.0.0.1:8790:8000"
     volumes:
       - vecdata:/data
 
