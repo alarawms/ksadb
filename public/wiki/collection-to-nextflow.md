@@ -40,5 +40,5 @@ supports.
 
 The samplesheet columns are the *common denominator*; each pipeline maps
 them in its own params schema (nf-core pipelines document the mapping).
-KSADB provides the handoff, not the pipeline code — bring your own
-pipeline, or contribute one via the repo.
+KSADB provides the handoff, not the pipeline code. Bring your own pipeline,
+or contribute one via the repo.

@@ -1,6 +1,6 @@
 # How data reaches KSADB
 
-KSADB never accepts raw uploads — it is a *lens over public archives*. If
+KSADB never accepts raw uploads. It is a *lens over public archives*. If
 your data is deposited in ENA or NCBI SRA with the right tags, the nightly
 sync harvests it automatically.
 

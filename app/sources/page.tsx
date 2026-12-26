@@ -51,7 +51,7 @@ const SOURCES = [
     name: "FHRS curation backbone",
     role: "Value-added curation",
     detail:
-      "Institution harmonization and habitat corrections are overlay events on the FHRS backbone — originals stay frozen. The state of each mapping (curated / predicted / unmapped) is shown everywhere it's used.",
+      "Institution harmonization and habitat corrections are overlay events on the FHRS backbone; originals stay frozen. The state of each mapping (curated / predicted / unmapped) is shown everywhere it's used.",
     lands: "institutions.json states, curation ledger",
     url: "https://github.com/alarawms/fhrs",
   },

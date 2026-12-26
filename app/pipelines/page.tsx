@@ -15,28 +15,28 @@ const PIPELINES = [
     name: "nf-core/mag",
     url: "https://nf-co.re/mag",
     blurb:
-      "Metagenome assembly, binning and MAG quality assessment — the natural first step for environmental collections.",
+      "Metagenome assembly, binning and MAG quality assessment: the natural first step for environmental collections.",
     input: "paired & unpaired FASTQ",
   },
   {
     name: "nf-core/taxprofiler",
     url: "https://nf-co.re/taxprofiler",
     blurb:
-      "Taxonomic profiling with a consensus of several classifiers — robust for mixed Saudi desert and marine samples.",
+      "Taxonomic profiling with a consensus of several classifiers, robust for mixed Saudi desert and marine samples.",
     input: "paired or unpaired FASTQ",
   },
   {
     name: "nf-core/ampliseq",
     url: "https://nf-co.re/ampliseq",
     blurb:
-      "Amplicon workhorse: QC, primer removal, ASV/OTU clustering and taxonomy — for 16S/18S/ITS collections.",
+      "Amplicon workhorse: QC, primer removal, ASV/OTU clustering and taxonomy for 16S/18S/ITS collections.",
     input: "paired-end amplicon FASTQ",
   },
   {
     name: "nf-core/rnaseq",
     url: "https://nf-co.re/rnaseq",
     blurb:
-      "RNA-seq quantification and differential expression — for the human transcriptome subset.",
+      "RNA-seq quantification and differential expression for the human transcriptome subset.",
     input: "single or paired FASTQ",
   },
 ];

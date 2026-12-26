@@ -23,9 +23,8 @@ Every harmonized institution carries a state:
   institution evidence + unique match)
 - **unmapped** — shown raw, never guessed
 
-## Why this matters for a national catalog
+## Defensible by design
 
 A government sequencing database must be defensible: every derived field
 traces back to an immutable source. Overlays give Saudi institutions a
-voice in how their data is labeled without trusting a black box — and give
-the whole catalog an audit trail.
+voice in how their data is labeled without trusting a black box, and give the whole catalog an audit trail.
