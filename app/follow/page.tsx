@@ -44,14 +44,14 @@ export default function FollowPage() {
       const body = (await res.json().catch(() => ({}))) as { message?: string };
       if (!res.ok) {
         setStatus("error");
-        setMessage(body.message ?? "Something went wrong — please try again.");
+        setMessage(body.message ?? "Something went wrong. Please try again.");
         return;
       }
       setStatus("done");
       setMessage("You're on the list. Thanks for following KSADB.");
     } catch {
       setStatus("error");
-      setMessage("Network error — please try again.");
+      setMessage("Network error. Please try again.");
     }
   }
 
@@ -59,7 +59,7 @@ export default function FollowPage() {
     <div className="mx-auto max-w-xl">
       <h1 className="text-2xl font-bold tracking-tight">Follow KSADB</h1>
       <p className="mt-2 text-sm" style={{ color: "var(--text-dim)" }}>
-        Get an email when something new lands in the Saudi sequence database —
+        Get an email when something new lands in the Saudi sequence database:
         new data layers, features, and publication linkage. No spam, one-click
         unsubscribe, and we never share your address.
       </p>
@@ -114,7 +114,7 @@ export default function FollowPage() {
               </label>
             ))}
             <p className="text-xs" style={{ color: "var(--text-faint)" }}>
-              Pick any — or none, and we'll send everything.
+              Pick any, or none. We'll send everything.
             </p>
           </fieldset>
 

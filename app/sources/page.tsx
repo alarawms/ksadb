@@ -3,7 +3,7 @@
 export const metadata = {
   title: "Data sources — KSADB",
   description:
-    "The sources KSADB harvests from, how often, and what lands where — the provenance ledger for the Saudi genomic sequencing catalog.",
+    "The sources KSADB harvests from, how often, and what lands where: the provenance ledger for the Saudi genomic sequencing catalog.",
 };
 
 const SOURCES = [
@@ -19,7 +19,7 @@ const SOURCES = [
     name: "NCBI SRA",
     role: "Secondary intake",
     detail:
-      "Runinfo plus esearch/esummary for runs ENA misses. Note: NCBI tags zero Saudi runs before 2012 — the archive-tagged corpus starts 2011-12-13.",
+      "Runinfo plus esearch/esummary for runs ENA misses. Note: NCBI tags zero Saudi runs before 2012; the archive-tagged corpus starts 2011-12-13.",
     lands: "v1 runs (deduplicated against ENA)",
     url: "https://www.ncbi.nlm.nih.gov/sra",
   },
@@ -35,7 +35,7 @@ const SOURCES = [
     name: "OpenAlex",
     role: "Publications & citations",
     detail:
-      "The weekly literature job links Saudi BioProjects to published works and sums their citations (O9: 327/730 projects linked, 474 papers, ~20k citations). OpenAlex is open metadata — no paywall, no API key.",
+      "The weekly literature job links Saudi BioProjects to published works and sums their citations (O9: 327/730 projects linked, 474 papers, ~20k citations). OpenAlex is open metadata: no paywall, no API key.",
     lands: "publications.json aggregate → Insights, Follow digests",
     url: "https://openalex.org",
   },
@@ -97,8 +97,8 @@ export default function SourcesPage() {
         <p className="font-semibold">The provenance rule</p>
         <p className="mt-2 text-[var(--text-dim)]">
           Catalogued data keeps its ENA/NCBI source terms. KSADB's own layer
-          — harmonized institution names, curation states, publication links
-          — is labeled as such everywhere it appears and auditable through
+          (harmonized institution names, curation states, publication links
+          ) is labeled as such everywhere it appears and auditable through
           the overlay ledger. The platform code is GNU GPL-3.0-or-later; see
           the{" "}
           <a

@@ -15,7 +15,7 @@ export default function SubmitPage() {
       <header className="space-y-2">
         <h1 className="text-2xl font-bold">Data submission</h1>
         <p className="max-w-3xl text-sm text-[var(--text-dim)]">
-          KSADB does not accept raw uploads — it is a lens over public
+          KSADB does not accept raw uploads. It is a lens over public
           archives, and the reads stay where they belong. If your data is
           deposited in ENA or NCBI SRA with the right tags, the nightly sync
           harvests it automatically. Three paths in, depending on what you
@@ -35,7 +35,7 @@ export default function SubmitPage() {
             </li>
             <li>
               Tag <code className="font-mono text-xs">country = SA</code> on
-              the sample — that is what KSADB filters on. Untagged Saudi runs
+              the sample; that is what KSADB filters on. Untagged Saudi runs
               are invisible to every view.
             </li>
             <li>
@@ -56,8 +56,8 @@ export default function SubmitPage() {
             us via{" "}
             <Link href="/your-work" className="link">
               Tell us about your work
-            </Link>{" "}
-            — institution onboarding on the FHRS curation backbone is the
+            </Link>.
+            Institution onboarding on the FHRS curation backbone is the
             next step, and early requests shape it.
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function SubmitPage() {
           <h2 className="font-semibold">Corrections & enrichments</h2>
           <p className="text-sm text-[var(--text-dim)]">
             Fixes to KSADB's value-added layer (institution names, habitat
-            labels) are <strong>overlay events</strong> — the original
+            labels) are <strong>overlay events</strong>. The original
             archive values are never mutated. If a mapping is wrong or a
             habitat is mislabeled, open an issue on the repo or tell us via
             the work form; curation lands as a recorded event with
@@ -82,10 +82,10 @@ export default function SubmitPage() {
           <li>Scientific organism name on every sample (<code className="font-mono text-xs">scientific_name</code>)</li>
           <li>
             <code className="font-mono text-xs">collection_date</code> in a
-            parseable form (ISO 8601 preferred — free text is normalized
+            parseable form (ISO 8601 preferred; free text is normalized
             best-effort and counted as unparsable otherwise)
           </li>
-          <li>A BioProject that groups related runs — KSADB links studies to publications weekly</li>
+          <li>A BioProject that groups related runs; KSADB links studies to publications weekly</li>
         </ul>
         <p className="mt-3">
           <Link href="/wiki?e=submitting-to-ksadb" className="link">

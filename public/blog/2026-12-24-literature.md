@@ -1,6 +1,6 @@
 # The catalog learns to cite itself
 
-KSADB now links Saudi BioProjects to the publications they produced — and
+KSADB now links Saudi BioProjects to the publications they produced, and
 to the citations those publications earned.
 
 ## The numbers (weekly refresh)

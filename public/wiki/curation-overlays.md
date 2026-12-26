@@ -1,7 +1,7 @@
 # Curation overlays: corrections that never rewrite history
 
-KSADB's value-added layer — harmonized institution names, habitat labels,
-publication links — is built as **overlay events**, not edits.
+KSADB's value-added layer (harmonized institution names, habitat labels,
+publication links) is built as **overlay events**, not edits.
 
 ## The rule
 
@@ -18,12 +18,12 @@ publication links — is built as **overlay events**, not edits.
 
 Every harmonized institution carries a state:
 
-- **curated** — a human confirmed the mapping
-- **predicted** — a rule or model proposed it (fast path: strong
+- **curated**: a human confirmed the mapping
+- **predicted**: a rule or model proposed it (fast path: strong
   institution evidence + unique match)
-- **unmapped** — shown raw, never guessed
+- **unmapped**: shown raw, never guessed
 
-## Defensible by design
+## Traceable and auditable
 
 A government sequencing database must be defensible: every derived field
 traces back to an immutable source. Overlays give Saudi institutions a

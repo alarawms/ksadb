@@ -2,13 +2,13 @@
   {
     "slug": "what-is-ksadb",
     "title": "What KSADB is",
-    "summary": "The open catalog of Saudi genomic sequencing — what it is, what it isn't, and how it's licensed.",
+    "summary": "The open catalog of Saudi genomic sequencing: what it is, what it isn't, and how it's licensed.",
     "updated": "2026-12-25"
   },
   {
     "slug": "run-sample-study",
     "title": "Runs, samples, studies",
-    "summary": "The ENA data model in nested objects — and where each lands in KSADB.",
+    "summary": "The ENA data model in nested objects, and where each lands in KSADB.",
     "updated": "2026-12-25"
   },
   {
@@ -26,7 +26,7 @@
   {
     "slug": "curation-overlays",
     "title": "Curation overlays",
-    "summary": "Corrections that never rewrite history — the overlay rule and curation states.",
+    "summary": "Corrections that never rewrite history: the overlay rule and curation states.",
     "updated": "2026-12-25"
   }
 ]

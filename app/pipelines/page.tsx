@@ -42,14 +42,14 @@ const PIPELINES = [
 ];
 
 const PROFILES: [string, string][] = [
-  ["slurm", "SLURM clusters — most university and national HPC"],
+  ["slurm", "SLURM clusters: most university and national HPC"],
   ["singularity", "SLURM + Singularity/Apptainer containers (no root)"],
   ["pbs", "PBS/Torque clusters"],
   ["lsf", "LSF clusters"],
   ["k8s", "Kubernetes namespaces"],
-  ["awsbatch", "AWS Batch — cloud without managing nodes"],
+  ["awsbatch", "AWS Batch: cloud without managing nodes"],
   ["google", "Google Parallel Engine"],
-  ["docker", "Docker — local machines and CI"],
+  ["docker", "Docker: local machines and CI"],
 ];
 
 export default function PipelinesPage() {
@@ -60,7 +60,7 @@ export default function PipelinesPage() {
         <p className="max-w-3xl text-sm text-[var(--text-dim)]">
           A KSADB collection is a saved selection of runs with their ENA FTP
           paths. Export it as a Nextflow samplesheet and the same collection
-          can feed any pipeline on any compute environment — SLURM, SGE, PBS,
+          can feed any pipeline on any compute environment: SLURM, SGE, PBS,
           LSF, Kubernetes, AWS Batch or Google Parallel Engine, with Docker,
           Singularity or Apptainer containers. KSADB provides the handoff;
           the pipelines belong to their communities.
@@ -112,7 +112,7 @@ export default function PipelinesPage() {
         <ol className="list-decimal space-y-2 pl-5 text-sm">
           <li>
             <span className="font-semibold">Build the collection.</span> Add
-            runs from Search, Samples or Pathogens — the nav badge counts
+            runs from Search, Samples or Pathogens; the nav badge counts
             them. Group by study to catch accidental replicates before
             export.
           </li>
@@ -123,7 +123,7 @@ export default function PipelinesPage() {
               run_accession, fastq_1, fastq_2, organism, study_accession, note
             </code>
             . Items without <code className="rounded border px-1 py-0.5 font-mono text-xs" style={{ background: "var(--surface-2)", borderColor: "var(--border)" }}>fastq_ftp</code>{" "}
-            are skipped and counted — never silently dropped.
+            are skipped and counted, never silently dropped.
           </li>
           <li>
             <span className="font-semibold">Run anywhere.</span> Nextflow
@@ -153,7 +153,7 @@ export default function PipelinesPage() {
             ))}
           </ul>
           <p className="mt-3 text-xs text-[var(--text-dim)]">
-            Profile names follow each pipeline's own conventions — nf-core
+            Profile names follow each pipeline's own conventions. nf-core
             pipelines ship most of them; check the pipeline's documentation
             for the exact set it supports.
           </p>
@@ -164,7 +164,7 @@ export default function PipelinesPage() {
         <p className="font-semibold">The honest boundary</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--text-dim)]">
           <li>
-            KSADB does not host, vet or version pipeline code — bring your
+            KSADB does not host, vet or version pipeline code. Bring your
             own, or contribute one via the repo.
           </li>
           <li>
@@ -173,7 +173,7 @@ export default function PipelinesPage() {
           </li>
           <li>
             Reads stay in the public archives. Pipelines fetch them from ENA
-            FTP by accession — nothing transits KSADB.
+            FTP by accession; nothing transits KSADB.
           </li>
         </ul>
         <p className="mt-3">

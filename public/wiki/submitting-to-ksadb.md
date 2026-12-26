@@ -22,11 +22,11 @@ sync harvests it automatically.
 - Scientific organism name on every sample (`scientific_name`)
 - `collection_date` in a parseable form (ISO 8601 preferred; free text is
   normalized best-effort and counted as unparsable otherwise)
-- A BioProject that groups related runs — KSADB links studies to
+- A BioProject that groups related runs; KSADB links studies to
   publications weekly (OpenAlex)
 
 ## Corrections
 
 Corrections to KSADB's *value-added* layer (institution names, habitat
-labels) are overlay events on the FHRS curation backbone — the original
+labels) are overlay events on the FHRS curation backbone; the original
 archive values are never mutated. See the wiki entry on curation overlays.

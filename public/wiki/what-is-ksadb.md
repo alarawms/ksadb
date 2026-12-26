@@ -11,13 +11,13 @@ publication linkage, and sampling timelines.
 - **Not a sequence repository.** No raw reads are stored here. KSADB exports
   accessions; the reads stay in the public archives (ENA FTP, NCBI SRA).
 - **Not the source of truth.** The ENA/NCBI archives are. KSADB is a lens
-  over them — a faster, cleaner way to ask "what has Saudi Arabia sequenced?"
+  over them, a faster and cleaner way to ask "what has Saudi Arabia sequenced?"
 
 ## Scope
 
 Every view is filtered to `country = SA`. The archive-tagged Saudi corpus
 starts 2011-12-13; samples *collected* earlier exist but were published
-later — publication time is not collection time.
+later. Publication time is not collection time.
 
 ## License
 

@@ -55,7 +55,7 @@ export default function YourWorkPage() {
       <header className="space-y-2">
         <h1 className="text-2xl font-bold">Tell us about your work</h1>
         <p className="max-w-3xl text-sm text-[var(--text-dim)]">
-          Using Saudi genomic data — running a pipeline on an HPC cluster,
+          Using Saudi genomic data: running a pipeline on an HPC cluster,
           curating a collection, building on the open aggregates? Tell us.
           It shapes what the catalog builds next, and it's the first step
           toward personal workspaces.
@@ -97,7 +97,7 @@ export default function YourWorkPage() {
           </div>
           <div>
             <label className={label} htmlFor="yw-acc">Accessions or collection reference (optional)</label>
-            <textarea id="yw-acc" className="input w-full font-mono text-xs" rows={2} value={form.accessions} onChange={set("accessions")} placeholder="SRR1234567, SRR1234568 — or a link to a collection you saved" data-1p-ignore />
+            <textarea id="yw-acc" className="input w-full font-mono text-xs" rows={2} value={form.accessions} onChange={set("accessions")} placeholder="SRR1234567, SRR1234568, or a link to a collection you saved" data-1p-ignore />
           </div>
           <div>
             <label className={label} htmlFor="yw-notes">About the work</label>
@@ -109,14 +109,14 @@ export default function YourWorkPage() {
               href={ghUrl}
               target="_blank"
               rel="noreferrer"
-              onClick={() => setSent("Opening GitHub — the issue is public; review it before posting.")}
+              onClick={() => setSent("Opening GitHub. The issue is public; review it before posting.")}
             >
               Open as GitHub issue
             </a>
             <a
               className="btn"
               href={mailUrl}
-              onClick={() => setSent("Opening your email client — this message stays private.")}
+              onClick={() => setSent("Opening your email client. This message stays private.")}
             >
               Email it instead
             </a>
@@ -144,7 +144,7 @@ export default function YourWorkPage() {
               citation trail for data you've used.
             </p>
             <p className="text-sm text-[var(--text-dim)]">
-              No accounts exist yet — and none will be built on a guess.
+              No accounts exist yet, and none will be built on a guess.
               Tell us about your work and you'll be first in line when the
               slot opens.
             </p>
@@ -155,20 +155,17 @@ export default function YourWorkPage() {
               <li>
                 <a className="link" href="https://ksadb.malarawi.sa/pipelines" target="_blank" rel="noreferrer">
                   Pipelines
-                </a>{" "}
-                — bring a collection to any HPC or cloud
+                </a>: bring a collection to any HPC or cloud
               </li>
               <li>
                 <a className="link" href="https://ksadb.malarawi.sa/data" target="_blank" rel="noreferrer">
                   Open data
-                </a>{" "}
-                — every aggregate, downloadable
+                </a>: every aggregate, downloadable
               </li>
               <li>
                 <a className="link" href="https://ksadb.malarawi.sa/submit" target="_blank" rel="noreferrer">
                   Data submission
-                </a>{" "}
-                — get your data into the catalog
+                </a>: get your data into the catalog
               </li>
             </ul>
           </div>

@@ -12,13 +12,13 @@ Sea, 2019–2021". A study groups many samples.
 
 A sample (SAMEA…) is one physical specimen or environment draw: one coral
 fragment, one soil core, one patient swab. Samples carry the *collection
-metadata* — collection date, latitude/longitude, habitat, host.
+metadata*: collection date, latitude/longitude, habitat, host.
 
 ## Run
 
 A run (SRR…/ERR…) is one sequencing instrument's output for one sample (or
 a pool): "30M reads on Illumina NovaSeq, paired-end". A sample can have
-many runs — different libraries, depths, instruments.
+many runs: different libraries, depths, instruments.
 
 ## Where each lands in KSADB
 
