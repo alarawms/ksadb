@@ -29,6 +29,7 @@ deploy/ops/
   ms01/fuseki/
     run.sh                 recreate fuseki-ksadb container (docker run; tailnet :3033)
     kg-reload.sh           TDB2 full reload from data/*.ttl + restart + verify
+    rotate-password.sh     rotate the Fuseki admin password (stores in ~/dev/fhrs/.env)
     base/config.ttl        Fuseki server config (stock)
     base/shiro.ini         auth config — PASSWORD PLACEHOLDER; real value on ms01 only
   ms01/ksadb/
