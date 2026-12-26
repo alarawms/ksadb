@@ -1,0 +1,25 @@
+services:
+  d1-shim:
+    restart: unless-stopped
+  embedder:
+    restart: unless-stopped
+  pages:
+    image: localhost/ksadb-pages:latest
+    container_name: ksadb-pages
+    working_dir: /srv/deploy/podman/pages-root
+    command: wrangler pages dev out --ip 0.0.0.0 --port 8788
+    volumes:
+      - /home/alarawms/docker/ksadb/repo:/srv
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8788:8788"
+    depends_on:
+      - d1-shim
+      - embedder
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    external: true

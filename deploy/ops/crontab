@@ -1,0 +1,16 @@
+# GB10 crontab — KSADB / FHRS ops (snapshot 2026-12-26).
+# Install on GB10:  crontab deploy/ops/crontab
+# Paths assume the standard layout (~/dev/fhrs, ~/ksadb). flock guards keep
+# overlapping runs from stacking; logs land next to each script.
+
+# 04:30 — FHRS nightly curation (limit 1500). Brings up the compose db+api,
+# waits for Postgres, then curates. Corrections are overlays; originals frozen.
+30 4 * * * cd /home/alarawms/dev/fhrs && docker compose up -d db api >> build/compose-up.log 2>&1; for i in $(seq 1 30); do docker exec fhrs-db-1 pg_isready -U fhrs >/dev/null 2>&1 && break; sleep 2; done; flock -n build/curate.lock .venv/bin/fhrs-curate --limit 1500 >> build/curate-nightly.log 2>&1
+
+# 05:00 — KG nightly: fhrs-rdf exports Postgres -> TTL, scp to ms01
+# fuseki/data-staging/, atomic mv into data/, kg-reload.sh (TDB2 bulk load).
+0 5 * * * cd /home/alarawms/dev/fhrs && flock -n build/kg-nightly.lock timeout 2400 bash scripts/kg-nightly.sh >> build/kg-nightly.log 2>&1
+
+# 05:15 — KSADB KG gap reports against the live Fuseki store (tailnet).
+# Output: ~/ksadb/scripts/gaps-summary.json
+15 5 * * * cd /home/alarawms/ksadb && python3 scripts/kg-gaps.py --out scripts/gaps-summary.json >> scripts/kg-gaps.log 2>&1
