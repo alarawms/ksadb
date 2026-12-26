@@ -4,6 +4,14 @@ import { useState } from "react";
 
 type Status = "idle" | "sending" | "done" | "error";
 
+/** Interest tags offered at signup — mirrors INTEREST_TAGS in the endpoint. */
+const INTERESTS: [string, string][] = [
+  ["data", "New data layers"],
+  ["features", "New features"],
+  ["publications", "Publication linkage"],
+  ["pipelines", "Pipeline tools"],
+];
+
 /**
  * /follow — email signup for KSADB updates.
  *
@@ -15,6 +23,13 @@ export default function FollowPage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [interests, setInterests] = useState<string[]>([]);
+
+  function toggleInterest(tag: string) {
+    setInterests((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
+    );
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -24,7 +39,7 @@ export default function FollowPage() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, source: "follow-page" }),
+        body: JSON.stringify({ email, source: "follow-page", interests }),
       });
       const body = (await res.json().catch(() => ({}))) as { message?: string };
       if (!res.ok) {
@@ -77,6 +92,31 @@ export default function FollowPage() {
               disabled={status === "sending"}
             />
           </div>
+
+          <fieldset className="space-y-2">
+            <legend className="mb-1 block text-sm font-medium">
+              What do you want to hear about?
+            </legend>
+            {INTERESTS.map(([tag, label]) => (
+              <label
+                key={tag}
+                className="flex items-center gap-2 text-sm"
+                style={{ color: "var(--text-dim)" }}
+              >
+                <input
+                  type="checkbox"
+                  checked={interests.includes(tag)}
+                  onChange={() => toggleInterest(tag)}
+                  className="h-4 w-4"
+                  style={{ accentColor: "var(--accent)" }}
+                />
+                {label}
+              </label>
+            ))}
+            <p className="text-xs" style={{ color: "var(--text-faint)" }}>
+              Pick any — or none, and we'll send everything.
+            </p>
+          </fieldset>
 
           {/* Honeypot — visually hidden from users, irresistible to bots. */}
           <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">

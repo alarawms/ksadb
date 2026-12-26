@@ -5,6 +5,9 @@ export interface Env {
   AGGREGATES: R2Bucket;
   STUDIES_INDEX: VectorizeIndex;
   AI: Ai;
+  // Bearer token gating GET /api/admin/followers (CSV export). Set in
+  // Pages settings; unset = route stays dark (404).
+  FOLLOWER_EXPORT_TOKEN?: string;
   // Local-stack seams (podman compose); unset = production bindings.
   AI_BASE_URL?: string;
   VECTORIZE_BASE_URL?: string;

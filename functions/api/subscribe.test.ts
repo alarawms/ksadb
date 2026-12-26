@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { normalizeEmail, sanitizeSource } from "./subscribe";
+import { normalizeEmail, sanitizeSource, sanitizeInterests } from "./subscribe";
 import { onRequestPost as subscribePost } from "./subscribe";
 
 function stubDb() {
@@ -47,6 +47,20 @@ describe("sanitizeSource", () => {
   });
 });
 
+describe("sanitizeInterests", () => {
+  it("accepts an array and keeps only known tags", () => {
+    expect(sanitizeInterests(["data", "spam", "features"])).toBe("data,features");
+  });
+  it("accepts a comma string and dedupes", () => {
+    expect(sanitizeInterests("publications, data, publications")).toBe("publications,data");
+  });
+  it("defaults to empty (send everything) for junk", () => {
+    expect(sanitizeInterests(undefined)).toBe("");
+    expect(sanitizeInterests(42)).toBe("");
+    expect(sanitizeInterests(["nope"])).toBe("");
+  });
+});
+
 describe("POST /api/subscribe", () => {
   it("stores a valid signup and reports success", async () => {
     const { db, runs } = stubDb();
@@ -61,7 +75,7 @@ describe("POST /api/subscribe", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
     expect(runs[0].sql).toContain("INSERT OR IGNORE INTO followers");
-    expect(runs[0].binds).toEqual(["reader@example.com", "linkedin"]);
+    expect(runs[0].binds).toEqual(["reader@example.com", "linkedin", ""]);
   });
 
   it("rejects a missing or invalid email without touching D1", async () => {
@@ -91,7 +105,21 @@ describe("POST /api/subscribe", () => {
       env: { DB: db },
     } as never);
     expect(res.status).toBe(200);
-    expect(runs[0].binds).toEqual(["a@b.com", "footer"]);
+    expect(runs[0].binds).toEqual(["a@b.com", "footer", ""]);
+  });
+
+  it("stores interest tags alongside email and source", async () => {
+    const { db, runs } = stubDb();
+    const res = await subscribePost({
+      request: new Request("http://x/api/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: "a@b.com", interests: ["data", "pipelines"] }),
+      }),
+      env: { DB: db },
+    } as never);
+    expect(res.status).toBe(200);
+    expect(runs[0].binds).toEqual(["a@b.com", "follow-page", "data,pipelines"]);
   });
 
   it("honeypot: filled company field returns success but writes nothing", async () => {

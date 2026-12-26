@@ -34,6 +34,22 @@ export function sanitizeSource(raw: unknown): string {
   return cleaned.slice(0, 32) || "follow-page";
 }
 
+const INTEREST_TAGS = ["data", "features", "publications", "pipelines"] as const;
+
+/** Interest tags: accept an array or a comma string; keep only known tags,
+ *  dedupe, store as a comma list. "" = no preference = send everything. */
+export function sanitizeInterests(raw: unknown): string {
+  const parts = Array.isArray(raw)
+    ? raw.map((p) => String(p))
+    : typeof raw === "string"
+      ? raw.split(",")
+      : [];
+  const kept = parts
+    .map((p) => p.trim().toLowerCase())
+    .filter((p): p is string => (INTEREST_TAGS as readonly string[]).includes(p));
+  return [...new Set(kept)].join(",");
+}
+
 async function readBody(request: Request): Promise<Record<string, unknown> | null> {
   const ct = request.headers.get("content-type") ?? "";
   try {
@@ -80,12 +96,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const source = sanitizeSource(body.source ?? new URL(request.url).searchParams.get("src"));
+  const interests = sanitizeInterests(body.interests);
 
   try {
     await env.DB.prepare(
-      "INSERT OR IGNORE INTO followers (email, source) VALUES (?, ?)",
+      "INSERT OR IGNORE INTO followers (email, source, interests) VALUES (?, ?, ?)",
     )
-      .bind(email, source)
+      .bind(email, source, interests)
       .run();
   } catch {
     // D1 write failure (closed quota, missing table) — never a 500 at the
