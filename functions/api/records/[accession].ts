@@ -30,10 +30,19 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
       let study_title: string | null = null;
       let study_abstract: string | null = null;
       if (bp) {
-        const st = await env.DB.prepare(
-          "SELECT title, abstract FROM studies WHERE accession = ?"
-        ).bind(bp).first<{ title: string | null; abstract: string | null }>();
-        if (st) { study_title = st.title; study_abstract = st.abstract; }
+        // Title may live in the v2 studies table or the v1 bioprojects table;
+        // abstract only exists in studies. Coalesce so a title is shown whenever
+        // either store has one. Empty strings count as absent.
+        const [st, bpr] = await Promise.all([
+          env.DB.prepare(
+            "SELECT title, abstract FROM studies WHERE accession = ?"
+          ).bind(bp).first<{ title: string | null; abstract: string | null }>(),
+          env.DB.prepare(
+            "SELECT title FROM bioprojects WHERE bioproject_accession = ?"
+          ).bind(bp).first<{ title: string | null }>(),
+        ]);
+        study_title = st?.title || bpr?.title || null;
+        study_abstract = st?.abstract || null;
       }
       return json({
         ...row,

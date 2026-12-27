@@ -228,12 +228,14 @@ function RunInner() {
         </dl>
       )}
 
-      {record.study_title && (
+      {(record.study_title || record.study_abstract) && (
         <div className="card space-y-2 p-4">
           <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Study</h3>
-          <p className="text-sm">
-            {bp ? <Link className="link" href={`/project?id=${bp}`}>{record.study_title}</Link> : record.study_title}
-          </p>
+          {record.study_title && (
+            <p className="text-sm">
+              {bp ? <Link className="link" href={`/project?id=${bp}`}>{record.study_title}</Link> : record.study_title}
+            </p>
+          )}
           {record.study_abstract && (
             <p className="text-sm text-[var(--text-dim)]">{record.study_abstract}</p>
           )}
