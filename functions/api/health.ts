@@ -63,6 +63,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       data_as_of: dataAsOf,
       freshness: staleness(dataAsOf, Date.now()),
       checks,
+      build: "diag-lazyfix-probe-1",
     });
   });
 };
