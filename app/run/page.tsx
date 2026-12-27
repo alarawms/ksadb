@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 import { toCollectionItem } from "@/components/RunTableV2";
 import {
@@ -12,6 +12,8 @@ import { useQuery } from "@/lib/useQuery";
 import type { RecordOut, SearchResponse, V2SearchResponse } from "@/lib/api";
 import { formatBases, formatMb } from "@/lib/format";
 import { RunsTable } from "@/components/RunsTable";
+import { PapersList } from "@/components/PapersList";
+import type { SampleMetaRow } from "@/lib/exporters";
 
 export default function RunPage() {
   return (
@@ -116,6 +118,31 @@ function QuickAdd({ record }: { record: RecordOut }) {
 function RunInner() {
   const id = useSearchParams().get("id");
   const { data: record, error } = useQuery<RecordOut>(id ? `/records/${id}` : null);
+  const [sampleMeta, setSampleMeta] = useState<SampleMetaRow | null>(null);
+
+  // Sample-level descriptive fields (tissue, host, collection date, coords)
+  // live in the samples table; fetch them for this one run via the batch
+  // sample-metadata endpoint. Supplementary — degrade silently on failure.
+  useEffect(() => {
+    const acc = record?.run_accession;
+    if (!acc) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/v2/sample-metadata", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ accessions: [acc] }),
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { items?: SampleMetaRow[] };
+        if (!cancelled && Array.isArray(data.items) && data.items.length) {
+          setSampleMeta(data.items[0]);
+        }
+      } catch { /* degrade: no sample card */ }
+    })();
+    return () => { cancelled = true; };
+  }, [record?.run_accession]);
 
   if (!id) return <p>No run accession given.</p>;
   if (error) return <p style={{ color: "var(--danger)" }}>{error}</p>;
@@ -184,6 +211,36 @@ function RunInner() {
           <Field label="Organization" value={record.organization_name ?? "—"} />
         </dl>
       </div>
+
+      {sampleMeta && (sampleMeta.tissue || sampleMeta.host || sampleMeta.tax_id != null ||
+        sampleMeta.country || sampleMeta.region || sampleMeta.collection_date || sampleMeta.lat_lon) && (
+        <dl className="card space-y-2 p-4">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Sample</h3>
+          <div className="grid gap-2 md:grid-cols-2">
+            {sampleMeta.tissue && <Field label="Tissue" value={sampleMeta.tissue} />}
+            {sampleMeta.host && <Field label="Host" value={sampleMeta.host} />}
+            {sampleMeta.tax_id != null && <Field label="Tax id" value={<span className="font-mono">{sampleMeta.tax_id}</span>} />}
+            {sampleMeta.country && <Field label="Country" value={sampleMeta.country} />}
+            {sampleMeta.region && <Field label="Region" value={sampleMeta.region} />}
+            {sampleMeta.collection_date && <Field label="Collection date" value={sampleMeta.collection_date} />}
+            {sampleMeta.lat_lon && <Field label="Coordinates" value={<span className="font-mono">{sampleMeta.lat_lon}</span>} />}
+          </div>
+        </dl>
+      )}
+
+      {record.study_title && (
+        <div className="card space-y-2 p-4">
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Study</h3>
+          <p className="text-sm">
+            {bp ? <Link className="link" href={`/project?id=${bp}`}>{record.study_title}</Link> : record.study_title}
+          </p>
+          {record.study_abstract && (
+            <p className="text-sm text-[var(--text-dim)]">{record.study_abstract}</p>
+          )}
+        </div>
+      )}
+
+      <PapersList bioproject={bp} />
 
       <RelatedRuns title={bp ? `Same BioProject (${bp})` : "Same BioProject"}
         query={bp ? `/search?bioproject=${bp}&page_size=10` : null} exclude={record.run_accession} />

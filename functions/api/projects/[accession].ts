@@ -14,7 +14,7 @@ const V2_RUN_COLUMNS =
   "r.submitted_date AS published_dt";
 
 const V2_PROJECT_SQL =
-  "SELECT st.accession, st.title, sub.center_name AS institution_name " +
+  "SELECT st.accession, st.title, st.abstract, sub.center_name AS institution_name " +
   "FROM studies st LEFT JOIN submitters sub ON sub.id = st.submitter_id " +
   "WHERE st.accession = ?";
 
@@ -30,7 +30,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   const acc = String(params.accession);
   return cachedDetail(request, async () => {
     const project = await env.DB.prepare(
-      "SELECT * FROM bioprojects WHERE bioproject_accession = ?"
+      "SELECT bp.*, st.abstract AS abstract FROM bioprojects bp " +
+      "LEFT JOIN studies st ON st.accession = bp.bioproject_accession " +
+      "WHERE bp.bioproject_accession = ?"
     ).bind(acc).first();
     if (project) {
       const { results } = await env.DB.prepare(
@@ -40,7 +42,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
       return json({ ...project, runs: results });
     }
     const study = await env.DB.prepare(V2_PROJECT_SQL).bind(acc).first<{
-      accession: string; title: string | null; institution_name: string | null;
+      accession: string; title: string | null; abstract: string | null;
+      institution_name: string | null;
     }>();
     if (!study) {
       return json({ error: "project not found", message: `Project ${acc} not found.` }, 404);
@@ -53,6 +56,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     return json({
       bioproject_accession: study.accession,
       title: study.title,
+      abstract: study.abstract,
       institution_name: study.institution_name,
       runs_count: results.length,
       total_bases,

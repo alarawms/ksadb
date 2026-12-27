@@ -10,7 +10,9 @@ const V2_FALLBACK_SQL = `
   SELECT r.run_accession, r.biosample_accession, r.bytes AS total_bases,
          r.spots AS total_spots, r.platform, r.instrument_model,
          r.library_strategy, r.library_source, r.submitted_date AS published_dt,
-         s.organism, s.country AS geo_loc_name, sub.center_name
+         s.organism, s.country AS geo_loc_name, sub.center_name,
+         r.study_accession AS bioproject_accession,
+         st.title AS study_title, st.abstract AS study_abstract
   FROM ena_runs r
   LEFT JOIN samples s ON s.biosample_accession = r.biosample_accession
   LEFT JOIN studies st ON st.accession = r.study_accession
@@ -24,8 +26,19 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
       `SELECT ${RECORD_COLUMNS} FROM runs WHERE run_accession = ?`
     ).bind(acc).first();
     if (row) {
+      const bp = (row as { bioproject_accession?: string | null }).bioproject_accession;
+      let study_title: string | null = null;
+      let study_abstract: string | null = null;
+      if (bp) {
+        const st = await env.DB.prepare(
+          "SELECT title, abstract FROM studies WHERE accession = ?"
+        ).bind(bp).first<{ title: string | null; abstract: string | null }>();
+        if (st) { study_title = st.title; study_abstract = st.abstract; }
+      }
       return json({
         ...row,
+        study_title,
+        study_abstract,
         ncbi_url: `https://www.ncbi.nlm.nih.gov/sra/${acc}`,
         ena_url: `https://www.ebi.ac.uk/ena/browser/view/${acc}`,
       });
@@ -35,8 +48,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     const year = v2.published_dt ? Number(String(v2.published_dt).slice(0, 4)) : null;
     return json({
       run_accession: v2.run_accession,
-      bioproject_accession: null,
+      bioproject_accession: v2.bioproject_accession ?? null,
       biosample_accession: v2.biosample_accession ?? null,
+      study_title: v2.study_title ?? null,
+      study_abstract: v2.study_abstract ?? null,
       total_bases: v2.total_bases ?? null,
       platform: v2.platform ?? null,
       instrument_model: v2.instrument_model ?? null,

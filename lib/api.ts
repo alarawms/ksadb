@@ -48,6 +48,8 @@ export interface RecordOut extends RunItem {
   file_size_mb: number | null;
   organization_name: string | null;
   library_source: string | null;
+  study_title: string | null;
+  study_abstract: string | null;
   ncbi_url: string;
   ena_url: string;
 }
@@ -69,6 +71,7 @@ export interface InstitutionListResponse {
 export interface ProjectOut {
   bioproject_accession: string;
   title: string | null;
+  abstract: string | null;
   institution_name: string | null;
   runs_count: number;
   total_bases: number;
@@ -144,6 +147,15 @@ export interface PublicationProject {
   institution?: string | null;
   papers: PublicationPaper[];
   error?: string;
+}
+/** Slim per-project slice of the publications aggregate (see
+ *  /api/v2/publications/[bioproject]). */
+export interface PubLookup {
+  bioproject: string;
+  found: boolean;
+  title?: string | null;
+  institution?: string | null;
+  papers: PublicationPaper[];
 }
 export interface PublicationsAgg {
   generated_at?: string;

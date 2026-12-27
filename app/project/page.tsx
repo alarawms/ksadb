@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { useQuery } from "@/lib/useQuery";
 import type { ProjectOut } from "@/lib/api";
 import { RunsTable } from "@/components/RunsTable";
+import { PapersList } from "@/components/PapersList";
 
 export default function ProjectPage() {
   return (
@@ -27,11 +28,15 @@ function ProjectInner() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{project.bioproject_accession}</h1>
       {project.title && <p className="text-dim">{project.title}</p>}
+      {project.abstract && (
+        <p className="mt-2 text-sm text-dim">{project.abstract}</p>
+      )}
       <p className="text-sm text-dim">
         {project.runs_count.toLocaleString()} runs ·{" "}
         {(project.total_bases / 1e9).toLocaleString(undefined, { maximumFractionDigits: 1 })} Gb
         {project.institution_name ? ` · ${project.institution_name}` : ""}
       </p>
+      <PapersList bioproject={project.bioproject_accession} />
       <div className="overflow-x-auto card">
         <RunsTable runs={project.runs} />
       </div>
