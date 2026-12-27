@@ -13,6 +13,13 @@ Scope: enrich the KSADB corpus with external ontology vocabulary (ENVO,
 NCBI Taxonomy, later Uberon/DO) **without ever mutating original data** —
 all enrichment lands as FHRS overlay events, per the standing owner rule.
 
+## Progress log
+
+- **2026-12-27 — detail-view enrichment (shipped + verified; commits 4563f97, 69f9c89).** `/run` now shows a Sample card (sample-level metadata — tissue, host, tax id, geo, collection date — via `/api/v2/sample-metadata`), a Study section (title + abstract), and Linked publications (O9's aggregate, served through a slim `/api/v2/publications/[bioproject]` endpoint so detail views never pull the 309 KB whole file). `/project` shows the study abstract + the same publications list. The Study section advances O6 (source description) at run and project level. Everything surfaces data the catalog already holds — no new hot-path D1 reads, originals stay frozen.
+- **2026-12-27 — FR-9 community curation flags (roadmap; commit 35aefec).** Added to `docs/PRD.md` as a future feature: a user flags a bioproject / sample / study for curation review (with a reason), and a curator triage queue works the flags. Blocked on user logins + a user space (PRD §5). Same overlay discipline — a flag is a review request, never a silent edit.
+
+Both advances serve the one goal: a curated, ontology-enriched, FAIR knowledge graph for Saudi genomic data — KSADB as the public discovery surface, FHRS as the curation backbone.
+
 ## 1. Goal
 
 The corpus's highest-value discovery axis is currently trapped in free
