@@ -58,6 +58,15 @@ describe("pickDataAsOf", () => {
     ).toBe("2026-12-20");
   });
 
+  it("falls back to the record date when every sync watermark is absent", () => {
+    // prod shape: v2/v1 watermarks and sync_runs all null, only the newest
+    // record date (MAX published_dt) present — the star-push seed case that
+    // used to leave data_as_of null while stats still served rows
+    expect(
+      pickDataAsOf([null, null, null, "2026-12-26 03:23:43"]),
+    ).toBe("2026-12-26");
+  });
+
   it("ignores malformed values instead of throwing", () => {
     expect(pickDataAsOf(["not-a-date", "2026-12-20"])).toBe("2026-12-20");
     expect(pickDataAsOf(["garbage"])).toBeNull();
