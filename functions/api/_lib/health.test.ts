@@ -67,6 +67,19 @@ describe("pickDataAsOf", () => {
     ).toBe("2026-12-26");
   });
 
+  it("normalizes ISO timestamps from R2 object upload times", () => {
+    // the health handler feeds obj.uploaded.toISOString() (…T…Z form)
+    expect(pickDataAsOf(["2026-12-27T13:00:00.000Z"])).toBe("2026-12-27");
+  });
+
+  it("carries data_as_of from the R2 upload time when every D1 lookup is null", () => {
+    // quota-closed shape: D1 reads throw, every candidate null, only the R2
+    // aggregate upload timestamp survives — data_as_of must still be set
+    expect(
+      pickDataAsOf([null, null, null, null, "2026-12-26T03:23:43.000Z"]),
+    ).toBe("2026-12-26");
+  });
+
   it("ignores malformed values instead of throwing", () => {
     expect(pickDataAsOf(["not-a-date", "2026-12-20"])).toBe("2026-12-20");
     expect(pickDataAsOf(["garbage"])).toBeNull();
