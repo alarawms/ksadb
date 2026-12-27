@@ -134,6 +134,11 @@ MoSCoW: **M**ust (Phase 0) · **S**hould (Phase 1) · **C**ould (Phase 2).
 - FR-8.4 **C** Partner API: stable `/api/v2`, optional API keys, documented OpenAPI spec.
 - FR-8.5 **C** Monthly digest Worker ("KSA sequencing this month") — free cron triggers.
 
+### FR-9 Community curation flags (Future — blocked on user accounts)
+- FR-9.1 **C** Users can flag a bioproject, sample, or study for curation review — "this looks wrong", "annotation needed", "follow up with the submitter" — with a short reason. A flag is a write event tied to an account, not a change to the record.
+- FR-9.2 **C** Curator triage queue: a private view of flagged records with reason and status, for the owner to work through. The human side of the FHRS curation overlay — originals stay frozen; a flag is a review request, never a silent edit.
+- FR-9.3 **C** Prerequisite: user logins and a user space, explicitly out of scope today (§5). Until those exist a flag cannot be tied to an accountable identity, so this stays roadmap-only.
+
 ## 7. Non-functional requirements
 
 ### NFR-1 Free-tier budget (the core constraint)
@@ -252,6 +257,7 @@ Verify current limits in the CF dashboard; figures as commonly published for the
 | **0 — this branch** | FR-2, FR-3, FR-4, FR-5, FR-6 + harvester + tests | All tests green; preview deploy verifies on CF |
 | **1** | FR-2.3, FR-7.1–7.4, sync alerting, analytics (C), AA audit | v1 write reduction measured in D1 metrics |
 | **2** | FR-8.x (downloads, DOI, Arabic, partner API, digest) | Public interest signals (analytics, citations) |
+| **3 — future** | FR-9.x community curation flags (users flag bioprojects / samples / studies for review) | User logins + user space shipped (out of scope today, §5) |
 
 ## 14. Risks & mitigations
 

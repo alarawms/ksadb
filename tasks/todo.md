@@ -83,3 +83,6 @@ Kanban goal card: board `ksadb` (persistent record; executed by Sanad in-session
 
 ## Phase 2 backlog (blocked on owner answers, PRD §15)
 - [ ] FR-8.1 downloads (format decision) · FR-8.2 DOI · FR-8.3 Arabic (depth) · FR-8.4 partner API (demand) · FR-8.5 digest
+
+## Future (blocked on user logins + user space — PRD §5 / FR-9)
+- [ ] FR-9.x community curation flags — a user flags a bioproject / sample / study for curation review (with a reason); a curator triage queue works the flags. Roadmap-only until user auth + a user space exist; originals stay frozen, a flag is a review request not an edit.
