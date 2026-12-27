@@ -60,3 +60,14 @@ nav:
   - Home: index.md
   - Tutorials:
       - "Amplicon runs: from search to pipeline": tutorials/amplicon-getting-started.md
+  - Wiki:
+      - "What KSADB is": wiki/what-is-ksadb.md
+      - "Runs, samples, studies": wiki/run-sample-study.md
+      - "How data reaches KSADB": wiki/submitting-to-ksadb.md
+      - "From a collection to any HPC or cloud": wiki/collection-to-nextflow.md
+      - "Curation overlays: corrections that never rewrite history": wiki/curation-overlays.md
+  - Blog:
+      - "All posts": blog/index.md
+      - "Sequencing is the easy part": blog/2026-12-26-purpose.md
+      - "Red Sea Instrument: the KSADB redesign": blog/2026-12-25-redesign.md
+      - "The catalog learns to cite itself": blog/2026-12-24-literature.md
