@@ -408,9 +408,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.command == "seed":
-        _deliver(rows_from_csv(args.csv), mode="seed")
+        _deliver(_lazy("rows_from_csv")(args.csv), mode="seed")
     elif args.command == "push-d1":
-        _deliver(rows_from_csv(args.from_csv), mode="seed")
+        _deliver(_lazy("rows_from_csv")(args.from_csv), mode="seed")
     elif args.command == "pull-v2":
         cmd_pull_v2(args)
     elif args.command == "refresh-v1":
@@ -423,7 +423,7 @@ def main(argv=None):
         cmd_embed()
     else:
         _load_curation_rules()
-        _deliver(pull_rows(), mode="pull")
+        _deliver(_lazy("pull_rows")(), mode="pull")
 
 
 if __name__ == "__main__":
