@@ -1,0 +1,41 @@
+name: docs-deploy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs-site/**'
+      - '.github/workflows/docs-deploy.yml'
+  workflow_dispatch:
+
+# Builds the MkDocs Material site in docs-site/ and publishes it to its own
+# Cloudflare Pages project, independent of the Next.js app. deploy.yml
+# paths-ignores docs-site/, so a content-only push never rebuilds the main app.
+#
+# The ksadb-docs Pages project is created on first run if it does not exist.
+# The custom domain (docs.ksadb.malarawi.sa) is attached in the Cloudflare
+# dashboard afterwards (wrangler v4 has no "pages domain" command); until then
+# the site serves at the project's pages.dev URL.
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material
+      - name: Build site
+        working-directory: docs-site
+        run: mkdocs build --strict --site-dir "$RUNNER_TEMP/ksadb-docs"
+      - name: Create Pages project (if missing)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages project create ksadb-docs --production-branch main || true
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/ksadb-docs" --project-name=ksadb-docs

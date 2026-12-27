@@ -2,6 +2,10 @@ name: deploy
 on:
   push:
     branches: [main]
+    # Docs live in docs-site/ and deploy on their own schedule (docs-deploy.yml).
+    # A push that only touches docs-site/ must not rebuild the Next.js app.
+    paths-ignore:
+      - 'docs-site/**'
 jobs:
   test:
     runs-on: ubuntu-latest
