@@ -177,7 +177,7 @@ export default function PipelinesPage() {
           </li>
         </ul>
         <p className="mt-3">
-          <Link href="/wiki?e=collection-to-nextflow" className="link">
+          <Link href="https://docs.ksadb.malarawi.sa/wiki/collection-to-nextflow/" className="link">
             Wiki: collection → Nextflow, in full →
           </Link>
         </p>

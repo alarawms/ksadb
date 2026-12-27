@@ -88,7 +88,7 @@ export default function SubmitPage() {
           <li>A BioProject that groups related runs; KSADB links studies to publications weekly</li>
         </ul>
         <p className="mt-3">
-          <Link href="/wiki?e=submitting-to-ksadb" className="link">
+          <Link href="https://docs.ksadb.malarawi.sa/wiki/submitting-to-ksadb/" className="link">
             Wiki: the full intake path →
           </Link>
         </p>

@@ -61,6 +61,7 @@ nav:
   - Tutorials:
       - "Amplicon runs: from search to pipeline": tutorials/amplicon-getting-started.md
   - Wiki:
+      - "Overview": wiki/index.md
       - "What KSADB is": wiki/what-is-ksadb.md
       - "Runs, samples, studies": wiki/run-sample-study.md
       - "How data reaches KSADB": wiki/submitting-to-ksadb.md
