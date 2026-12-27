@@ -70,5 +70,4 @@ nav:
   - Blog:
       - "All posts": blog/index.md
       - "Sequencing is the easy part": blog/2026-12-26-purpose.md
-      - "Red Sea Instrument: the KSADB redesign": blog/2026-12-25-redesign.md
       - "The catalog learns to cite itself": blog/2026-12-24-literature.md
