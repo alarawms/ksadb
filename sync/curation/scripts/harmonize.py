@@ -260,10 +260,21 @@ def main():
         rl = raw.lower()
         if "kaimrc" in rl or "king abdullah international medical" in rl:
             return "King Abdullah International Medical Research Center"
+        # The KAIMRC genomics group surfaces as a PI-name list in NCBI
+        # Submitter_Organization; the committed map pinned it to KAIMRC.
+        if "asayil alghamdi" in rl or "sherif edris" in rl:
+            return "King Abdullah International Medical Research Center"
         return None
 
     CORRECTIONS = {
         "American University of Kuwait": "Abdullah Al Salem University",
+        # RSRC sub-center compound -> parent KAUST canonical (the keyword
+        # dict already treats Red Sea Research Center as a KAUST sub-centre).
+        "Red Sea Research Center, King Abdullah University of Science and Technology":
+            "King Abdullah University of Science and Technology",
+        # raw-key echo with alias suffix -> clean canonical (committed-map value)
+        "Center of Excellence- Sustainability and Food Security;COE-SFS":
+            "Center of Excellence for Sustainability and Food Security",
     }
     n_corr = n_unk = 0
     for raw, v in out.items():

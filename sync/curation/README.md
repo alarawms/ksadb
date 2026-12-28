@@ -9,14 +9,20 @@ facets with curated/predicted states) in
 
 | file | what |
 |---|---|
-| `institution-harmonization.json` | raw center_name → `{canonical, state, is_institution, confidence, saudi_runs}` |
+| `center-name-map.json` | raw center_name (incl. `SUB…` IDs) → `{canonical, state, is_institution, is_saudi, confidence}` — applied at sync time |
+| `institution-harmonization.json` | richer committed artifact: resolved names → `{canonical, state, is_institution, confidence, saudi_runs, note}` |
 | `submitter-resolution.json` | D1 `submitters.id` → `{org, via}` (BioProject-resolved) |
+| `saudi-canonicals.json` | the curated Saudi canonical set driving `is_saudi` (not derivable from run counts) |
+| `scripts/extract_submitters.py` | step 0: pull the submitter corpus from the ms01 D1 replica |
 | `scripts/resolve_submitters.py` | step 1: resolve `SUB…` IDs → organization |
 | `scripts/harmonize.py` | step 2: dictionary + LLM + consolidation + corrections |
+| `scripts/build_center_name_map.py` | step 3: derive the map + harmonization artifacts |
 
 `state`: `curated` = deterministic dictionary match; `predicted` = LLM-resolved
 (review recommended). `is_institution=false` flags companies / consortia /
-named individuals that are not institutes.
+named individuals that are not institutes. `is_saudi` is a curated property
+of the canonical name — extend `saudi-canonicals.json` (or flip the flag in
+the curation console) when a new canonical is Saudi-linked.
 
 ## The resolution problem
 
@@ -61,13 +67,30 @@ refusals become `state=unresolved` rather than polluting the canonical space.
 
 ## Regenerating
 
-Scripts are one-shot curation tools (not part of the nightly sync). They need:
+Full chain (not part of the nightly sync):
 
-- the **ms01 D1 replica** (read-only, `immutable=1`) for the submitter extract;
-- internet access to NCBI eutils (batched, cached in `resolved-cache.json`);
-- the local **vLLM** endpoint (`FHRS_LLM_BASE_URL`, default `:11434`).
+```sh
+# step 0 — corpus extract (needs the ms01 D1 replica; read-only, immutable=1)
+python3 sync/curation/scripts/extract_submitters.py        # -> scripts/submitters-extract.json
+
+# step 1 — SUB-ID resolution (needs NCBI eutils; cached in resolved-cache.json)
+python3 sync/curation/scripts/resolve_submitters.py        # -> scripts/resolved-institutions.json
+
+# step 2 — harmonization (needs the local vLLM endpoint, FHRS_LLM_BASE_URL, default :11434)
+python3 sync/curation/scripts/harmonize.py                 # -> scripts/harmonized-institutions.json
+
+# step 3 — derive the committed artifacts
+python3 sync/curation/scripts/build_center_name_map.py \
+    --baseline /path/to/previous/center-name-map.json      # -> center-name-map.json + institution-harmonization.json
+```
 
 `harmonize.py` is incremental — it resumes from `harmonized-partial.json`, so
 re-running after a partial failure is cheap. Corrections live inline in
 `harmonize.py` (`raw_correction` / `CORRECTIONS`); add a raw-keyed entry to fix
 a newly-spotted error, never edit the model output by hand.
+
+`--baseline` freezes previously curated entries: when the prior map says
+`curated` for a key but the new harmonization run only *predicted* it (LLM
+sampling variance between runs), the committed curated fact wins. A fresh
+dictionary hit always takes over — deterministic beats frozen. LLM output
+alone never overwrites a curated fact.

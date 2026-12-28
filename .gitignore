@@ -20,3 +20,6 @@ deploy/podman/.local-sql/
 deploy/podman/pages-root/out/
 .dev.vars
 scripts/*.log
+
+# curation runtime intermediates (derived, never committed)
+sync/curation/scripts/*.json
