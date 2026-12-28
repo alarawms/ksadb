@@ -97,6 +97,9 @@ export default function DataPage() {
             Honest numbers: where a field is unparseable (e.g. free-text collection
             dates), the count is reported as unparsed — never silently dropped.
           </li>
+          <li>
+            Powered by <strong>DeepCARES</strong> digital brain.
+          </li>
         </ul>
       </section>
 
