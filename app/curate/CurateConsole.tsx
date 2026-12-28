@@ -4,10 +4,12 @@
 //
 // Curators work the queue: approve a proposed canonical (covering every raw
 // variant), reject it, or edit the name before approving. Unmapped names get
-// mapped by hand or confirmed to stay raw. Decisions are staged in this
-// browser (localStorage) and exported as a versioned patch file — the
-// center-name map itself is never edited here (overlay rule: corrections
-// travel as proposals with provenance, and a maintainer applies them).
+// mapped by hand or confirmed to stay raw. When the curation API is
+// configured, the console loads live state and decisions save straight to
+// the server (R2 overlay + append-only patch ledger); otherwise everything
+// stages in this browser and exports as a patch file. Either way the
+// center-name map is never edited here — corrections travel as patches
+// with provenance.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -33,6 +35,20 @@ const MAP_BASE = {
 };
 
 type Tab = "predicted" | "unmapped" | "decided";
+type Mode = "boot" | "login" | "live" | "offline";
+type SaveStatus = "idle" | "pending" | "saving" | "saved" | "error";
+
+/** Shape of GET /api/curate/state */
+interface CurateState {
+  map: CenterNameMap;
+  source: "base" | "overlay";
+  overlay_stale: boolean;
+  overlay: { generated_at?: string } | null;
+  patches: { key: string; size: number; uploaded: string }[];
+  stats: { total: number; curated: number; predicted: number; unmapped: number; saudi: number };
+  base: { generated_at: string; entries: number };
+  user: string;
+}
 
 const KIND_COLOR: Record<DecisionKind, string> = {
   approved: "var(--accent)",
@@ -57,16 +73,24 @@ function KindBadge({ kind }: { kind: DecisionKind }) {
 }
 
 export function CurateConsole() {
-  const predictedGroups = useMemo(() => buildGroups(MAP, "predicted"), []);
-  const unmappedGroups = useMemo(() => buildGroups(MAP, "unmapped"), []);
+  const [mode, setMode] = useState<Mode>("boot");
+  const [liveMap, setLiveMap] = useState<CenterNameMap | null>(null);
+  const [sessionUser, setSessionUser] = useState<string | null>(null);
+  const [serverInfo, setServerInfo] = useState<CurateState | null>(null);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+
+  const activeMap = liveMap ?? MAP;
+  const predictedGroups = useMemo(() => buildGroups(activeMap, "predicted"), [activeMap]);
+  const unmappedGroups = useMemo(() => buildGroups(activeMap, "unmapped"), [activeMap]);
   const predictedKeySet = useMemo(
     () =>
       new Set(
-        Object.entries(MAP.center_names)
+        Object.entries(activeMap.center_names)
           .filter(([, v]) => v.state === "predicted")
           .map(([k]) => k),
       ),
-    [],
+    [activeMap],
   );
 
   const [tab, setTab] = useState<Tab>("predicted");
@@ -111,6 +135,137 @@ export function CurateConsole() {
       updatedAt: new Date().toISOString(),
     });
   }, [decisions, curator, loaded]);
+
+  // ── live curation API ───────────────────────────────────────────────
+  const decisionsRef = useRef(decisions);
+  decisionsRef.current = decisions;
+  const curatorRef = useRef(curator);
+  curatorRef.current = curator;
+  const activeMapRef = useRef(activeMap);
+  activeMapRef.current = activeMap;
+  const saveTimerRef = useRef<number | null>(null);
+
+  const loadState = async (): Promise<CurateState | null> => {
+    try {
+      const res = await fetch("/api/curate/state", { cache: "no-store" });
+      if (res.status === 401) {
+        setMode("login");
+        return null;
+      }
+      if (!res.ok) throw new Error(`state fetch failed (${res.status})`);
+      const body = (await res.json()) as CurateState;
+      setLiveMap(body.map);
+      setServerInfo(body);
+      return body;
+    } catch (e) {
+      setMsg({
+        text: `Live state unavailable: ${e instanceof Error ? e.message : String(e)}`,
+        kind: "warn",
+      });
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/curate/session", { cache: "no-store" });
+        if (cancelled) return;
+        if (res.status === 404) {
+          setMode("offline");
+          return;
+        }
+        if (!res.ok) throw new Error(`session check failed (${res.status})`);
+        const body = (await res.json()) as { authed?: boolean; user?: string | null };
+        if (body.authed) {
+          setSessionUser(body.user ?? null);
+          setMode("live");
+          await loadState();
+        } else {
+          setMode("login");
+        }
+      } catch {
+        if (!cancelled) setMode("offline");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const saveNow = async () => {
+    setSaveStatus("saving");
+    try {
+      const patch = buildPatch(
+        activeMapRef.current,
+        decisionsRef.current,
+        curatorRef.current.trim() || sessionUser || null,
+        new Date().toISOString(),
+      );
+      const res = await fetch("/api/curate/save", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      if (res.status === 401) {
+        setMode("login");
+        setSaveStatus("idle");
+        return;
+      }
+      const body = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        message?: string;
+        base_drift?: boolean;
+        patch_base_generated_at?: string | null;
+      };
+      if (!res.ok || !body.ok) {
+        throw new Error(body.message ?? body.error ?? `save failed (${res.status})`);
+      }
+      setSaveStatus("saved");
+      setSavedAt(new Date().toISOString());
+      if (body.base_drift && body.patch_base_generated_at) {
+        setStaleBase(body.patch_base_generated_at);
+      }
+      await loadState();
+    } catch (e) {
+      setSaveStatus("error");
+      setMsg({
+        text: `Save failed: ${e instanceof Error ? e.message : String(e)}`,
+        kind: "warn",
+      });
+    }
+  };
+
+  // decisions change → debounce a save 2s after the last action
+  useEffect(() => {
+    if (mode !== "live") return;
+    if (!Object.keys(decisions).length) return;
+    setSaveStatus((s) => (s === "saving" ? s : "pending"));
+    if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = window.setTimeout(() => {
+      void saveNow();
+    }, 2000);
+    return () => {
+      if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [decisions, mode]);
+
+  const logout = async () => {
+    try {
+      await fetch("/api/curate/logout", { method: "POST" });
+    } catch {
+      // best effort — the client state below is what matters
+    }
+    setMode("login");
+    setLiveMap(null);
+    setServerInfo(null);
+    setSessionUser(null);
+    setSaveStatus("idle");
+  };
 
   // ── derived views ────────────────────────────────────────────────────
   const activeGroups = tab === "predicted" ? predictedGroups : tab === "unmapped" ? unmappedGroups : [];
@@ -285,7 +440,7 @@ export function CurateConsole() {
       setMsg({ text: "No decisions staged yet", kind: "warn" });
       return;
     }
-    const patch = buildPatch(MAP, decisions, curator, new Date().toISOString());
+    const patch = buildPatch(activeMap, decisions, curator, new Date().toISOString());
     const blob = new Blob([JSON.stringify(patch, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -312,7 +467,7 @@ export function CurateConsole() {
         let applied = 0;
         let skipped = 0;
         for (const d of p.decisions) {
-          if (!d || typeof d.center_name !== "string" || !(d.center_name in MAP.center_names)) {
+          if (!d || typeof d.center_name !== "string" || !(d.center_name in activeMap.center_names)) {
             skipped += 1;
             continue;
           }
@@ -456,6 +611,28 @@ export function CurateConsole() {
 
   const pct = progress.predGroupsDone + progress.unmappedDecided;
   const totalUnits = predictedGroups.length + unmappedGroups.length;
+  const shownBase = mode === "live" && serverInfo ? serverInfo.base : MAP_BASE;
+
+  if (mode === "boot") {
+    return (
+      <div className="card py-10 text-center text-sm text-[var(--text-dim)]">
+        Checking curation session…
+      </div>
+    );
+  }
+
+  if (mode === "login") {
+    return (
+      <LoginCard
+        onAuthed={(user) => {
+          setSessionUser(user);
+          setCurator((c) => (c.trim() ? c : user));
+          setMode("live");
+          void loadState();
+        }}
+      />
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -464,11 +641,19 @@ export function CurateConsole() {
         <div>
           <h1 className="text-xl font-bold">Curation console</h1>
           <p className="mt-0.5 text-xs text-[var(--text-dim)]">
-            Snapshot {MAP_BASE.generated_at.slice(0, 10)} · {MAP_BASE.entries} center names ·{" "}
+            Snapshot {shownBase.generated_at.slice(0, 10)} · {shownBase.entries} center names ·{" "}
             {predictedGroups.length} predicted groups · {unmappedGroups.length} unmapped
+            {mode === "live" && serverInfo && (
+              <span className="ml-2">
+                · {serverInfo.source === "overlay" ? "live overlay" : "base map"}
+              </span>
+            )}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {mode === "live" && (
+            <SaveBadge status={saveStatus} savedAt={savedAt} onRetry={() => void saveNow()} />
+          )}
           <input
             className="input w-44"
             placeholder="Curator name"
@@ -495,8 +680,35 @@ export function CurateConsole() {
           <button className="btn" onClick={resetSession}>
             Reset
           </button>
+          {mode === "live" && (
+            <button
+              className="btn"
+              onClick={logout}
+              title={`Signed in as ${sessionUser ?? "admin"}`}
+            >
+              Sign out
+            </button>
+          )}
         </div>
       </header>
+
+      {mode === "offline" && (
+        <div className="card text-xs" style={{ borderColor: "var(--sunset)" }}>
+          <span className="text-[var(--sunset)]">
+            Curation API not configured on this deployment — local mode. Decisions stage in this
+            browser; export a patch for a maintainer to apply.
+          </span>
+        </div>
+      )}
+
+      {mode === "live" && serverInfo?.overlay_stale && (
+        <div className="card text-xs" style={{ borderColor: "var(--sunset)" }}>
+          <span className="text-[var(--sunset)]">
+            The saved overlay was derived from an older map snapshot, so the console shows the
+            current base map. Any new decision re-derives the overlay on the new base.
+          </span>
+        </div>
+      )}
 
       {staleBase && (
         <div className="card text-xs" style={{ borderColor: "var(--sunset)" }}>
@@ -618,6 +830,29 @@ export function CurateConsole() {
               </button>
             </div>
           ))}
+          {mode === "live" && serverInfo && (
+            <div
+              className="flex flex-wrap items-center gap-2 px-3 py-2 text-[11px] text-[var(--text-dim)]"
+              style={{ borderTop: "1px solid var(--border)" }}
+            >
+              <span>
+                Server: {serverInfo.patches.length} patch{serverInfo.patches.length === 1 ? "" : "s"} on file
+              </span>
+              <span>·</span>
+              <span>
+                {serverInfo.stats.curated} curated / {serverInfo.stats.predicted} predicted /{" "}
+                {serverInfo.stats.unmapped} unmapped
+              </span>
+              {serverInfo.overlay?.generated_at && (
+                <>
+                  <span>·</span>
+                  <span>
+                    overlay {serverInfo.overlay.generated_at.slice(0, 16).replace("T", " ")} UTC
+                  </span>
+                </>
+              )}
+            </div>
+          )}
         </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
@@ -627,7 +862,9 @@ export function CurateConsole() {
               {filtered.length === 0 && (
                 <p className="px-2 py-6 text-center text-sm text-[var(--text-dim)]">
                   {activeGroups.length === 0
-                    ? "Queue clear — every group has a decision. Export to hand it off."
+                    ? mode === "live"
+                      ? "Queue clear — every group has a decision and is saved."
+                      : "Queue clear — every group has a decision. Export to hand it off."
                     : "No matches for this filter."}
                 </p>
               )}
@@ -803,9 +1040,9 @@ export function CurateConsole() {
       {/* footer */}
       <p className="text-[11px] text-[var(--text-dim)]">
         j/k navigate · a approve · r reject · e edit name · u undo · / search · 1–3 tabs.
-        Decisions are staged in this browser and exported as a{" "}
-        <span className="mono">ksadb-curation-decisions/v1</span> patch — the map itself is never
-        edited here; a maintainer applies exported patches.
+        {mode === "live"
+          ? "Decisions save to the server automatically; every save is recorded as a ksadb-curation-decisions/v1 patch in the ledger. The map itself is never edited here."
+          : "Decisions are staged in this browser and exported as a ksadb-curation-decisions/v1 patch — the map itself is never edited here; a maintainer applies exported patches."}
       </p>
     </div>
   );
@@ -831,5 +1068,119 @@ function KindBadgeInline({ kind }: { kind: DecisionKind }) {
     <span className="font-medium" style={{ color: KIND_COLOR[kind] }}>
       {kind}
     </span>
+  );
+}
+
+function SaveBadge({
+  status,
+  savedAt,
+  onRetry,
+}: {
+  status: SaveStatus;
+  savedAt: string | null;
+  onRetry: () => void;
+}) {
+  const label =
+    status === "saving"
+      ? "Saving…"
+      : status === "pending"
+        ? "Unsaved changes"
+        : status === "error"
+          ? "Save failed · retry"
+          : savedAt
+            ? `Saved ${savedAt.slice(11, 16)} UTC`
+            : "Live";
+  const color =
+    status === "error"
+      ? "var(--danger)"
+      : status === "saved"
+        ? "var(--accent)"
+        : status === "saving" || status === "pending"
+          ? "var(--sunset)"
+          : "var(--text-dim)";
+  return (
+    <button
+      className="badge cursor-pointer"
+      style={{ color, borderColor: `color-mix(in srgb, ${color} 45%, transparent)` }}
+      onClick={onRetry}
+      title="Click to save now"
+    >
+      {label}
+    </button>
+  );
+}
+
+function LoginCard({ onAuthed }: { onAuthed: (user: string) => void }) {
+  const [user, setUser] = useState("");
+  const [pass, setPass] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    if (!user.trim() || !pass) {
+      setErr("User and password are required.");
+      return;
+    }
+    setBusy(true);
+    setErr(null);
+    try {
+      const res = await fetch("/api/curate/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ user: user.trim(), pass }),
+      });
+      const body = (await res.json()) as { ok?: boolean; user?: string; error?: string };
+      if (res.status === 404) {
+        setErr(
+          "The curation API is not configured on this deployment (CURATE_USER / CURATE_PASS env vars are unset).",
+        );
+        return;
+      }
+      if (!res.ok || !body.ok) {
+        setErr(res.status === 401 ? "Invalid user or password." : body.error ?? "Login failed.");
+        return;
+      }
+      onAuthed(body.user ?? user.trim());
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="card mx-auto max-w-sm space-y-3 py-8">
+      <div>
+        <h1 className="text-lg font-bold">Curation sign-in</h1>
+        <p className="mt-1 text-xs text-[var(--text-dim)]">
+          Admin credentials for the KSADB curation console.
+        </p>
+      </div>
+      <input
+        className="input w-full"
+        placeholder="User"
+        autoComplete="username"
+        value={user}
+        onChange={(e) => setUser(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && void submit()}
+      />
+      <input
+        className="input w-full"
+        type="password"
+        placeholder="Password"
+        autoComplete="current-password"
+        value={pass}
+        onChange={(e) => setPass(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && void submit()}
+      />
+      {err && (
+        <p className="text-xs" style={{ color: "var(--danger)" }}>
+          {err}
+        </p>
+      )}
+      <button className="btn-accent w-full" onClick={() => void submit()} disabled={busy}>
+        {busy ? "Signing in…" : "Sign in"}
+      </button>
+    </div>
   );
 }

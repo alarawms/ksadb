@@ -8,6 +8,11 @@ export interface Env {
   // Bearer token gating GET /api/admin/followers (CSV export). Set in
   // Pages settings; unset = route stays dark (404).
   FOLLOWER_EXPORT_TOKEN?: string;
+  // Curation console auth (functions/api/curate/*). Unset = every curate
+  // route stays dark (404). The session signing key is derived from
+  // CURATE_PASS, so rotating it invalidates all sessions.
+  CURATE_USER?: string;
+  CURATE_PASS?: string;
   // Local-stack seams (podman compose); unset = production bindings.
   AI_BASE_URL?: string;
   VECTORIZE_BASE_URL?: string;

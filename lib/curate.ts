@@ -19,7 +19,21 @@ export interface MapEntry {
 }
 
 export interface CenterNameMap {
-  _meta: { generated_at: string; purpose?: string; counts?: Record<string, number> };
+  _meta: {
+    generated_at: string;
+    purpose?: string;
+    counts?: Record<string, number>;
+    entries?: number;
+    /** provenance of the last applied curator decision patch (apply_decisions.py / save endpoint) */
+    last_patch?: {
+      curator: string | null;
+      exported_at: string;
+      applied_at: string;
+      base_generated_at: string | null;
+      decisions_applied: number;
+      by_kind: Record<string, number>;
+    };
+  };
   center_names: Record<string, MapEntry>;
 }
 

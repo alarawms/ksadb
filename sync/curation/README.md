@@ -94,3 +94,47 @@ a newly-spotted error, never edit the model output by hand.
 sampling variance between runs), the committed curated fact wins. A fresh
 dictionary hit always takes over — deterministic beats frozen. LLM output
 alone never overwrites a curated fact.
+
+## Live curation API (web-console writes)
+
+The `/curate` console can save decisions straight to the server instead of
+exporting patch files. Four Pages Functions (`functions/api/curate/`) back it:
+
+| Route                  | Method | Purpose                                              |
+| ---------------------- | ------ | ---------------------------------------------------- |
+| `/api/curate/session`  | GET    | is this browser signed in?                           |
+| `/api/curate/login`    | POST   | `{user, pass}` → signed session cookie (7 days)      |
+| `/api/curate/state`    | GET    | live map: R2 overlay when present and current, else the bundled base |
+| `/api/curate/save`     | POST   | apply a `ksadb-curation-decisions/v1` patch to the base → write overlay + ledger |
+
+**Configure:** set `CURATE_USER` and `CURATE_PASS` in the Pages environment
+(dashboard → Settings → Environment variables, or
+`wrangler pages secret put`). While either is unset every curate route answers
+404 and the console falls back to local-only staging + export. The session
+signing key is derived from `CURATE_PASS`, so rotating the password
+invalidates all sessions.
+
+**Storage** (R2, `ksadb-aggregates` bucket):
+
+- `curation/overlay.json` — the derived live map (base + latest full patch).
+- `curation/patches/<stamp>-<curator>.json` — append-only ledger; every
+  saved patch is kept for provenance.
+
+Saves always apply to the **bundled base map**, never to the current overlay:
+the overlay is a pure function of (base, latest patch), so saves are
+idempotent and undo is honest — drop a decision and re-save, and its effect
+is gone. When a new base map is committed (regeneration), overlays built on
+the old base are invalidated automatically and the console shows the new
+base until the curator re-saves.
+
+**The committed map stays the frozen base.** To reflect live curation in
+the repo and the public site, run the maintainer applier on the ledger
+patch and commit:
+
+```sh
+python3 sync/curation/scripts/apply_decisions.py --patch <patch.json> --ledger
+```
+
+The CLI applier and the `/save` endpoint share semantics: approved / edited /
+mapped → curated with the decided canonical; rejected → unmapped with a null
+canonical; `is_saudi` / `is_institution` come from the decision.
