@@ -14,6 +14,8 @@ export interface MapEntry {
   state: CurationState;
   is_institution: boolean;
   is_saudi: boolean;
+  /** model confidence for predicted entries (absent for curated/unmapped) */
+  confidence?: number | null;
 }
 
 export interface CenterNameMap {

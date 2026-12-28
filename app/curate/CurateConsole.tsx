@@ -677,6 +677,20 @@ export function CurateConsole() {
                   {selected.is_saudi && (
                     <span className="badge badge-accent">Saudi-linked</span>
                   )}
+                  {selected.entries[0]?.entry.state === "predicted" &&
+                   selected.entries[0]?.entry.confidence != null && (
+                    <span
+                      className={
+                        selected.entries[0].entry.confidence < 0.6
+                          ? "badge badge-warn"
+                          : "badge"
+                      }
+                      title="Model confidence for this prediction"
+                    >
+                      confidence {selected.entries[0].entry.confidence.toFixed(2)}
+                      {selected.entries[0].entry.confidence < 0.6 ? " · low" : ""}
+                    </span>
+                  )}
                   {selected.non_institution > 0 && (
                     <span className="badge badge-warn">
                       {selected.non_institution} non-institutional variant
