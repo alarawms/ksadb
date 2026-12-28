@@ -1,4 +1,5 @@
 import { Env, json } from "../_lib/db";
+import { rateLimit, rateLimitedResponse } from "../_lib/ratelimit";
 
 interface VecMatch {
   id: string;
@@ -81,8 +82,19 @@ async function vectorQuery(env: Env, vector: number[]): Promise<VecMatch[]> {
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  const { query } = (await request.json()) as { query?: string };
-  if (!query || !query.trim()) return json({ error: "query required" }, 400);
+  // Public semantic-search endpoint: rate-limit per IP and cap query size —
+  // the embedder call is the expensive part; unbounded queries are free compute.
+  const rl = await rateLimit(request, "semantic", 20);
+  if (!rl.allowed) return rateLimitedResponse("semantic", rl.retryAfterSec);
+  let body: { query?: unknown };
+  try {
+    body = (await request.json()) as { query?: unknown };
+  } catch {
+    return json({ error: "bad_request", message: "JSON body required." }, 400);
+  }
+  const query = typeof body?.query === "string" ? body.query : "";
+  if (!query.trim()) return json({ error: "query required" }, 400);
+  if (query.length > 500) return json({ error: "query too long (max 500)" }, 400);
   try {
     const vector = await embedQuery(env, query.trim());
     const matches = await vectorQuery(env, vector);

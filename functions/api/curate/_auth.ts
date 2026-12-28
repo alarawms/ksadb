@@ -113,3 +113,17 @@ export function setSessionCookie(token: string, secure: boolean): string {
 export function clearSessionCookie(): string {
   return `${COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`;
 }
+
+/**
+ * Constant-time string comparison. Cloudflare Workers has no
+ * crypto.timingSafeEqual; fold lengths and per-char codes so timing does not
+ * reveal the first differing position. charCodeAt past the end yields NaN → 0.
+ */
+export function timingSafeStringEqual(a: string, b: string): boolean {
+  let r = a.length ^ b.length;
+  const n = Math.max(a.length, b.length);
+  for (let i = 0; i < n; i++) {
+    r |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return r === 0;
+}

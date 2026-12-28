@@ -41,6 +41,10 @@ def sql_literal(v) -> str:
     if isinstance(v, bool):
         return "1" if v else "0"
     if isinstance(v, (int, float)):
+        # NaN/±inf are not valid SQL literals — they'd push garbage or fail;
+        # store NULL instead.
+        if isinstance(v, float) and (v != v or v == float("inf") or v == float("-inf")):
+            return "NULL"
         return repr(v)
     if isinstance(v, datetime):
         return "'" + v.strftime("%Y-%m-%d %H:%M:%S") + "'"
@@ -121,23 +125,43 @@ class D1Client:
         self.http = http
 
     def execute(self, statements: list[str]) -> None:
-        resp = self.http.post(
-            self.url, headers=self.headers,
-            json={"batch": [{"sql": s} for s in statements]}, timeout=120,
-        )
-        if resp.status_code >= 400:
-            # Surface the D1 error body — a bare HTTPError hides the actual
-            # cause (quota code 7500, schema errors) behind "400 Bad Request".
-            raise D1Error(
-                f"D1 HTTP {resp.status_code} on batch of {len(statements)}: "
-                f"{resp.text[:400]} | first stmt: {statements[0][:120]}"
-            )
-        body = resp.json()
-        if not body.get("success"):
-            raise D1Error(f"D1 query failed: {body.get('errors')}")
-        for result in body.get("result", []):
-            if not result.get("success"):
-                raise D1Error(f"D1 statement failed: {result.get('error')}")
+        """POST the batch; retry transient failures (5xx/429/network) with
+        exponential backoff. 4xx (quota 7500, schema errors) are permanent —
+        fail fast without burning retries."""
+        import time as _time
+        last_error = None
+        for attempt in range(3):
+            try:
+                resp = self.http.post(
+                    self.url, headers=self.headers,
+                    json={"batch": [{"sql": s} for s in statements]}, timeout=120,
+                )
+            except Exception as exc:
+                last_error = exc
+                if attempt < 2:
+                    _time.sleep(2 ** (attempt + 1))
+                    continue
+                raise D1Error(f"D1 request failed after 3 attempts: {exc}") from exc
+            if resp.status_code >= 400:
+                # Surface the D1 error body — a bare HTTPError hides the actual
+                # cause (quota code 7500, schema errors) behind "400 Bad Request".
+                err = D1Error(
+                    f"D1 HTTP {resp.status_code} on batch of {len(statements)}: "
+                    f"{resp.text[:400]} | first stmt: {statements[0][:120]}"
+                )
+                if (resp.status_code >= 500 or resp.status_code == 429) and attempt < 2:
+                    last_error = err
+                    _time.sleep(2 ** (attempt + 1))
+                    continue
+                raise err
+            body = resp.json()
+            if not body.get("success"):
+                raise D1Error(f"D1 query failed: {body.get('errors')}")
+            for result in body.get("result", []):
+                if not result.get("success"):
+                    raise D1Error(f"D1 statement failed: {result.get('error')}")
+            return
+        raise last_error  # pragma: no cover — loop always returns or raises
 
 
 def push_rows(rows: list[dict], *, mode: str = "push", account_id=None,

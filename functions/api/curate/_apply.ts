@@ -43,7 +43,7 @@ export function applyPatch(base: CenterNameMap, patch: DecisionPatch, nowIso: st
 
   for (const d of patch.decisions ?? []) {
     const key = d?.center_name;
-    if (typeof key !== "string" || !(key in centerNames)) {
+    if (typeof key !== "string" || !Object.prototype.hasOwnProperty.call(centerNames, key)) {
       if (typeof key === "string") skipped.push(key);
       continue;
     }

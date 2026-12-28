@@ -8,7 +8,12 @@ const MAX_EXPORT_ROWS = 50_000;
 
 function csvCell(v: unknown): string {
   if (v == null) return "";
-  const s = String(v);
+  let s = String(v);
+  // OWASP CSV injection: prefix formula triggers with '. Pure numeric values
+  // (including negatives) are data, not formulas — leave them untouched.
+  if (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-\d+(\.\d+)?$/.test(s))) {
+    s = "'" + s;
+  }
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 

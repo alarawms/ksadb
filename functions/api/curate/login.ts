@@ -6,6 +6,7 @@ import {
   createSession,
   curateConfigured,
   setSessionCookie,
+  timingSafeStringEqual,
 } from "./_auth";
 
 /**
@@ -33,7 +34,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (typeof user !== "string" || typeof pass !== "string" || !user || !pass) {
     return json({ error: "bad_request", message: "user and pass required." }, 400);
   }
-  if (user !== env.CURATE_USER || pass !== env.CURATE_PASS) {
+  // Constant-time credential comparison (Workers lacks crypto.timingSafeEqual).
+  if (!timingSafeStringEqual(user, env.CURATE_USER ?? "") ||
+      !timingSafeStringEqual(pass, env.CURATE_PASS ?? "")) {
     return json({ error: "invalid_credentials" }, 401);
   }
 
