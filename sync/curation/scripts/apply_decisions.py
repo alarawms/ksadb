@@ -95,6 +95,9 @@ def main():
 
     meta = map_doc.setdefault("_meta", {})
     meta["generated_at"] = now
+    counts = meta.setdefault("counts", {})
+    counts["center_names"] = len(center_names)
+    counts["by_state"] = {k: st.get(k, 0) for k in ("predicted", "curated", "unmapped")}
     meta["last_patch"] = {
         "file": Path(args.patch).name,
         "curator": patch.get("curator"),

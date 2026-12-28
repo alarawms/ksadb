@@ -5,9 +5,9 @@
   "counts": {
    "center_names": 1488,
    "by_state": {
-    "predicted": 946,
-    "curated": 300,
-    "unmapped": 242
+    "predicted": 0,
+    "curated": 1173,
+    "unmapped": 315
    },
    "submitters": 1488,
    "frozen_curated": 0
