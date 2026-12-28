@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-23T06:21:52+00:00",
+ "generated_at": "2026-12-28T05:15:58+00:00",
  "endpoint": "http://100.123.139.125:3033/ksadb/sparql",
  "gaps": [
   {
    "id": "g1_tier_coverage",
    "name": "Tier coverage",
    "status": "gap",
-   "interpretation": "108236 samples: A=78644 B=2075 C=27517 (25.4% pending curation)",
+   "interpretation": "108258 samples: A=78666 B=2075 C=27517 (25.4% pending curation)",
    "action": "Tier C volume drives the nightly fhrs-curate batches.",
    "data": {
-    "A": 78644,
+    "A": 78666,
     "B": 2075,
     "C": 27517
    }
@@ -17,19 +17,19 @@
   {
    "id": "g2_curation_queue",
    "name": "Effective curation queue (overlay-aware)",
-   "status": "gap",
-   "interpretation": "27417 samples still pending; applied overlays: approve_geo=98, flag_for_review=2",
+   "status": "ok",
+   "interpretation": "0 samples still pending; applied overlays: approve_geo=27449, flag_for_review=430",
    "action": "Nightly fhrs-curate --limit 500 works the queue down; flag_for_review events need human resolution via the API.",
    "data": {
-    "queue": 27417,
+    "queue": 0,
     "applied_actions": [
      {
       "action": "approve_geo",
-      "n": "98"
+      "n": "27449"
      },
      {
       "action": "flag_for_review",
-      "n": "2"
+      "n": "430"
      }
     ]
    }
@@ -130,7 +130,7 @@
    "id": "g4_temporal_coverage",
    "name": "Temporal coverage",
    "status": "gap",
-   "interpretation": "16778/149120 samples have no collection date; year range 1760–2922",
+   "interpretation": "16778/149142 samples have no collection date; year range 1760–2922",
    "action": "Missing dates block temporal facets in the UI and temporal gap analysis; chase via submitter metadata where possible.",
    "data": {
     "missing_date": 16778,
@@ -645,7 +645,7 @@
      },
      {
       "year": "2024",
-      "n": "12224"
+      "n": "12246"
      },
      {
       "year": "2025",
@@ -693,8 +693,8 @@
    "interpretation": "100.0% of FHRS-plane samples carry a taxon link (KSADB-plane enrichment samples carry taxId literals, a different series)",
    "action": "Unlinked scientificName strings are the alias-curation work queue for the NCBI taxon plane.",
    "data": {
-    "total": "108236",
-    "linked": "108236",
+    "total": "108258",
+    "linked": "108258",
     "top_untaxed": []
    }
   },
@@ -714,11 +714,11 @@
    "id": "g7_linkage_density",
    "name": "Linkage density & dangling refs",
    "status": "ok",
-   "interpretation": "1652/1652 study references resolve to materialized FHRS study entities; 774 KSADB study entities (referenced from runs); 0 overlay events point at missing samples; 5000 source events under 32617 PROV entities",
+   "interpretation": "1653/1653 study references resolve to materialized FHRS study entities; 774 KSADB study entities (referenced from runs); 0 overlay events point at missing samples; 5000 source events under 60396 PROV entities",
    "action": "Study plane materialized; dangling overlays would signal an export bug (none expected).",
    "data": {
-    "study_refs": "1652",
-    "study_resolved": "1652",
+    "study_refs": "1653",
+    "study_resolved": "1653",
     "ksadb_studies": "774",
     "dangling_overlays": 0,
     "source_events": "5000"
@@ -728,13 +728,13 @@
    "id": "g8_overlay_health",
    "name": "Overlay-plane health",
    "status": "ok",
-   "interpretation": "Curation events by status: applied=100, open=27517",
+   "interpretation": "Curation events by status: applied=27879, open=27517",
    "action": "Open events are the ingest queue markers; applied events are the correction plane. A spike in errors would signal guard bypass.",
    "data": {
     "by_status": [
      {
       "status": "applied",
-      "n": "100"
+      "n": "27879"
      },
      {
       "status": "open",
@@ -747,10 +747,10 @@
    "id": "g9_study_completeness",
    "name": "Study completeness",
    "status": "gap",
-   "interpretation": "2426 study entities (FHRS 1652 + KSADB 774); 0 unreferenced by any sample/run; 16296/47117 runs lack geo resolution (no lat/latLon on the linked sample). ENVO/publication coverage pending star-schema support.",
+   "interpretation": "2427 study entities (FHRS 1653 + KSADB 774); 0 unreferenced by any sample/run; 16296/47117 runs lack geo resolution (no lat/latLon on the linked sample). ENVO/publication coverage pending star-schema support.",
    "action": "Reconcile unreferenced studies; source collection dates/coords for geo-unresolved runs.",
    "data": {
-    "studies_total": 2426,
+    "studies_total": 2427,
     "studies_ksadb": 774,
     "studies_unreferenced": 0,
     "runs_geo_unresolved": 16296,
@@ -834,8 +834,8 @@
   }
  ],
  "counts": {
-  "ok": 3,
-  "gap": 8,
+  "ok": 4,
+  "gap": 7,
   "pending": 1,
   "error": 0
  }
