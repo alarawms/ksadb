@@ -23,3 +23,8 @@ scripts/*.log
 
 # curation runtime intermediates (derived, never committed)
 sync/curation/scripts/*.json
+
+# local build-swap artifacts and secret backups (never commit)
+.dev.vars.bak*
+out.new/
+out.old/
