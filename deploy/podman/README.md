@@ -166,3 +166,16 @@ Functions read the `*_BASE_URL` seams from `.dev.vars` (see
   remote-proxy session in wrangler 4) — use `deploy/podman/pages-root` instead.
 - If sync hits `https://api.cloudflare.com` despite the compose env seams, the
   `sync` image predates the seams — rebuild: `podman compose -f deploy/podman/compose.yml build sync`.
+
+## GB10 inference split (2026-12-28)
+
+Curation/semantic **inference** (embedding via `AI_BASE_URL`) runs on GB10:
+image `ksadb-embedder-gb10` (built from `deploy/podman/embedder/`, bge-small-en-v1.5
+baked in), container port 8000 → host **8790**, reached by ms01 over tailnet at
+`http://100.76.129.115:8790`. The **vector store** (`VECTORIZE_BASE_URL`) stays on
+ms01's local embedder — inference and storage are split on purpose.
+ms01 wiring: `pages-root/.dev.vars` sets `AI_BASE_URL=http://100.76.129.115:8790`
+(`VECTORIZE_BASE_URL` untouched), and `~/docker-compose/ksadb/ms01-override.yml`
+sets the same `AI_BASE_URL` on the `sync` service so nightly `sync embed` also
+infers on GB10. Restart `ksadb-pages` after changing `.dev.vars` (wrangler reads
+it at startup).
